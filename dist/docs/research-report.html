@@ -1,0 +1,167 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>What can a buyer learn from a spike in attention? · Hype Ledger</title><link rel="stylesheet" href="../style.css"><style>article{max-width:85ch;margin:30px auto}article h1{font-size:clamp(45px,5vw,80px)}article p{margin:12px 0}article table,pre{display:block;overflow:auto}article a{overflow-wrap:anywhere}</style></head><body><div class="shell"><header><a href="../index.html">Hype Ledger.</a><a style="font:16px Arial;letter-spacing:0" href="../index.html#research">Research desk</a></header><article><h1 id="what-can-a-buyer-learn-from-a-spike-in-attention">What can a
+buyer learn from a spike in attention?</h1>
+<p><em>Hype Ledger research note · English Wikipedia · January 2016
+through December 2025</em></p>
+<p>In May 2017, an English Wikipedia article about fidget spinners
+received 2.31 million views. By July, its daily reading rate had fallen
+to about 37% of May's. A buyer might have read that decline as a reason
+to stop ordering. Retail evidence complicates the decision. NPD later
+placed the sales peak for the wider family of fidget toys at the end of
+June. A shop's margins depended on who actually bought one, the price
+they paid and whether stock arrived in time. A pageview answers none of
+those questions by itself. <a
+href="https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Fidget_spinner/monthly/20170401/20170831">Pageview
+observations</a> · <a
+href="https://www.prweb.com/releases/toy_sales_globally_and_in_the_u_s_both_grow_by_1_percent_in_2017_reports_the_npd_group/prweb15132897.htm">NPD
+year-end review</a></p>
+<h2 id="cohort-and-measurements">Cohort and measurements</h2>
+<p>The archive follows 24 deliberately selected titles, eight each in
+toys, kitchen products and digital culture. Of 2,880 possible
+title-months, the API returned 2,697 raw observations. It continued
+returning data for the Air fryer title after its May 2023 merge, so 32
+values from the transition month onward are preserved in the raw column
+and excluded from the comparable series. This leaves <strong>2,665
+comparable measurements</strong> and 16 titles with complete ten-year
+histories. Each topic counts once in the summary. The archive captures
+repeat requests to English Wikipedia worldwide. It cannot identify
+individual shoppers or their location. <a
+href="../data/topics.csv">Cohort</a> · <a
+href="https://doc.wikimedia.org/generated-data-platform/aqs/analytics-api/concepts/page-views.html">Source
+policy</a></p>
+<p>The observed peak is the month with the most views per calendar day,
+over all available comparable months. Retention is the mean of monthly
+daily rates in months four, five and six after the observed peak,
+divided by the peak rate. Median retention was <strong>38.9% across 22
+eligible articles</strong>. The dataset ends too soon for a full
+follow-up on Matcha or Rainbow Loom. For GoPro and Dalgona coffee, the
+maximum falls in the first comparable month, so the earlier rise is
+outside the data.</p>
+<h2 id="three-commercial-cases">Three commercial cases</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Article</th>
+<th>Peak monthly rate</th>
+<th style="text-align: right;">Retention, months 4–6</th>
+<th>Separately documented outcome</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Fidget spinner</td>
+<td>May 2017, 74,614 views/day</td>
+<td style="text-align: right;">7.8%</td>
+<td>NPD placed the wider fidget-toy sales high at the end of June in its
+tracked markets.</td>
+</tr>
+<tr class="even">
+<td>Nintendo Switch</td>
+<td>March 2017, 26,979 views/day</td>
+<td style="text-align: right;">28.5%</td>
+<td>Nintendo shipped 2.74m consoles worldwide through March 2017 and
+reported global hardware sales of 15.05m units in the following fiscal
+year.</td>
+</tr>
+<tr class="odd">
+<td>Air fryer</td>
+<td>November 2018, 4,445 views/day</td>
+<td style="text-align: right;">43.7%</td>
+<td>NPD recorded 25.6m U.S. unit purchases over January 2020–December
+2021.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>What the spinner buyer knew.</strong> By 5 June 2017, May's
+measurement window had closed. An Ohio wholesaler had publicly described
+a delayed reorder, while a Michigan retailer had described stockouts.
+These anecdotes indicate both demand and supply risk. They do not
+determine a new store's order size. The subsequent drop in readership
+and NPD's later category review belong on the reveal side of the
+decision. <a href="evidence.html">Dated contemporary reporting and later
+releases</a></p>
+<p><strong>What the console launch tells us.</strong> Nintendo Switch
+readership dipped below half its March 2017 daily rate in April and
+stayed below half in May. Nintendo's subsequent fiscal-year total
+documents a substantial flow of hardware sales after that attention
+spike. For a retailer considering accessories, the missing link is how
+many local Switch owners buy a case, at what price and when. <a
+href="https://www.nintendo.co.jp/ir/pdf/2017/170428_2e.pdf">Nintendo
+launch briefing</a> · <a
+href="https://www.nintendo.co.jp/ir/pdf/2018/180426e.pdf">Fiscal-year
+unit sales</a></p>
+<p><strong>Why the appliance curve ends.</strong> November 2018
+attracted 133,362 views in 30 days. December drew 136,999 in 31 days.
+November's daily rate was marginally higher. NPD's 25.6m U.S. sales
+total covered a different, later 24-month interval and cannot identify
+its busiest month. After the article merged into Convection oven on 5
+May 2023, the old page title measured a different entry point. Calling
+that drop a collapse in sales would be a false commercial finding. <a
+href="https://www.prweb.com/releases/over-25-million-air-fryers-sold-the-last-two-years-making-it-a-must-have-kitchen-appliance-850781321.html">NPD
+release</a> · <a
+href="https://en.wikipedia.org/w/index.php?title=Air_fryer&amp;action=history&amp;year=2023&amp;month=5">Article
+history</a></p>
+<h2 id="sensitivity-to-two-choices">Sensitivity to two choices</h2>
+<p><strong>How long is a month?</strong> Using raw monthly counts
+instead of per-day rates changes the peak date for three of the 24
+articles. Air fryer and AirPods move from November to December, and
+Google Glass moves from February to March. The remaining 21 peak in the
+same month.</p>
+<p><strong>When does the clock start?</strong> Moving the start from
+January 2016 to January 2019 changes the observed peak for 13 titles.
+Pokémon Go, Fidget spinner and Nintendo Switch have the three highest
+peak daily rates in the full window. In the shorter window the three are
+Dalgona coffee, Minecraft and Bubble tea. Fidget spinner's highest
+remaining rate is 3,965 views per day in January 2024, just 5.3% of its
+2017 high.</p>
+<h2 id="what-the-result-can-support">What the result can support</h2>
+<p>The archive's best use is to expose a decision's dependence on
+timing. A buyer can ask what happens to cash if the stock arrives a
+month later or if only half the units sell at the original price. A
+numerical answer requires explicit cost and customer-demand assumptions.
+These three sales records provide specific commercial context. They
+cannot estimate a stable conversion from Wikipedia readership to product
+demand.</p>
+<p>The selection favours recognizable products with English-language
+articles. Products that never earned an article, quiet commercial
+failures and phenomena known mainly under local-language names are
+underrepresented. Some articles cover whole product families. Others
+cover a company or a single device. Cases were selected with hindsight.
+These figures describe the 24 chosen titles and supply no estimate of
+how often a new viral product will succeed.</p>
+<p>To reproduce the source checks, run the acquisition and build
+commands in the repository. The download receipts retain the
+observations and their original URLs. The three daily reconciliation
+checks compare individual days with the matching monthly responses in
+the same underlying Wikimedia system. <a href="../data/raw.zip">Raw API
+cache</a> · <a href="../data/build_archive.txt">Offline data
+builder</a></p>
+<h3 id="rerun-the-sensitivity-checks">Rerun the sensitivity checks</h3>
+<p>From the repository root, run
+<code>python scripts/build_archive.py</code> followed by this Python
+example. Only months eligible for comparison enter either peak
+calculation.</p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> json</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> statistics <span class="im">import</span> mean, median</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> <span class="bu">open</span>(<span class="st">&quot;dist/data/archive.json&quot;</span>) <span class="im">as</span> archive_file:</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    archive <span class="op">=</span> json.load(archive_file)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>months <span class="op">=</span> archive[<span class="st">&quot;months&quot;</span>]</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>retentions <span class="op">=</span> []</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>count_date_changes <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>window_date_changes <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> topic <span class="kw">in</span> archive[<span class="st">&quot;topics&quot;</span>]:</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>    rate <span class="op">=</span> topic[<span class="st">&quot;daily&quot;</span>]</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>    eligible <span class="op">=</span> [i <span class="cf">for</span> i, value <span class="kw">in</span> <span class="bu">enumerate</span>(rate) <span class="cf">if</span> value <span class="kw">is</span> <span class="kw">not</span> <span class="va">None</span>]</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>    rate_peak <span class="op">=</span> <span class="bu">max</span>(eligible, key<span class="op">=</span><span class="kw">lambda</span> i: rate[i])</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>    count_peak <span class="op">=</span> <span class="bu">max</span>(eligible, key<span class="op">=</span><span class="kw">lambda</span> i: topic[<span class="st">&quot;raw&quot;</span>][i])</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>    later <span class="op">=</span> [i <span class="cf">for</span> i <span class="kw">in</span> eligible <span class="cf">if</span> months[i] <span class="op">&gt;=</span> <span class="st">&quot;2019-01&quot;</span>]</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>    later_peak <span class="op">=</span> <span class="bu">max</span>(later, key<span class="op">=</span><span class="kw">lambda</span> i: rate[i])</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>    count_date_changes <span class="op">+=</span> count_peak <span class="op">!=</span> rate_peak</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>    window_date_changes <span class="op">+=</span> later_peak <span class="op">!=</span> rate_peak</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>    follow_up <span class="op">=</span> rate[rate_peak <span class="op">+</span> <span class="dv">4</span>:rate_peak <span class="op">+</span> <span class="dv">7</span>]</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="bu">len</span>(follow_up) <span class="op">==</span> <span class="dv">3</span> <span class="kw">and</span> <span class="bu">all</span>(v <span class="kw">is</span> <span class="kw">not</span> <span class="va">None</span> <span class="cf">for</span> v <span class="kw">in</span> follow_up):</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>        retentions.append(mean(follow_up) <span class="op">/</span> rate[rate_peak])</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(count_date_changes, window_date_changes, <span class="bu">len</span>(retentions), median(retentions))</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a><span class="co"># 3, 13, 22, 0.38853</span></span></code></pre></div>
+</article></div></body></html>

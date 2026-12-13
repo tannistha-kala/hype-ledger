@@ -1,0 +1,50 @@
+[
+  {
+    "year": 2018,
+    "views": 3025540,
+    "sell_in_m": 15.05,
+    "direction": "Base"
+  },
+  {
+    "year": 2019,
+    "views": 2306454,
+    "sell_in_m": 16.95,
+    "direction": "Opposite"
+  },
+  {
+    "year": 2020,
+    "views": 2242852,
+    "sell_in_m": 21.03,
+    "direction": "Opposite"
+  },
+  {
+    "year": 2021,
+    "views": 2868798,
+    "sell_in_m": 28.82,
+    "direction": "Same"
+  },
+  {
+    "year": 2022,
+    "views": 2123776,
+    "sell_in_m": 23.06,
+    "direction": "Same"
+  },
+  {
+    "year": 2023,
+    "views": 1927397,
+    "sell_in_m": 17.97,
+    "direction": "Same"
+  },
+  {
+    "year": 2024,
+    "views": 2003367,
+    "sell_in_m": 15.7,
+    "direction": "Opposite"
+  },
+  {
+    "year": 2025,
+    "views": 1983238,
+    "sell_in_m": 10.8,
+    "direction": "Same"
+  }
+]

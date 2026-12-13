@@ -1,0 +1,65 @@
+[
+  {
+    "topic": "Fidget spinner",
+    "date": "2017-05-10",
+    "title": "An importer waits for a repeat order",
+    "url": "https://www.vice.com/en/article/fidget-spinner-wholesale-economics/",
+    "summary": "An Ohio wholesaler told VICE he sold roughly 20,000 spinners in April and that his 10,000-unit reorder had been delayed. He already had overseas suppliers through his phone repair business.",
+    "kind": "Contemporary reporting",
+    "geography": "Ohio, United States; supplier in China"
+  },
+  {
+    "topic": "Fidget spinner",
+    "date": "2017-05-17",
+    "title": "A toy shop reports frequent stockouts",
+    "url": "https://www.houstonchronicle.com/business/economy/article/Fidget-spinners-the-hit-toy-that-spun-out-of-11154383.php",
+    "summary": "A Michigan shop owner told the Associated Press he could sell up to 150 spinners on a busy day and frequently ran out. That was one location’s experience.",
+    "kind": "Contemporary reporting",
+    "geography": "Oxford, Michigan, United States"
+  },
+  {
+    "topic": "Fidget spinner",
+    "date": "2017-08-02",
+    "title": "NPD publishes its first-half toy results",
+    "url": "https://www.prweb.com/releases/global_toy_sales_grew_by_3_percent_in_the_first_half_of_2017_reports_the_npd_group/prweb14566126.htm",
+    "summary": "NPD identified spinners as a growth driver in All Other Toys, a broad category whose sales rose 10% in the first half of 2017. The percentage covers the entire category.",
+    "kind": "Retail research release",
+    "geography": "Markets tracked by NPD across North America, Europe and Australia"
+  },
+  {
+    "topic": "Fidget spinner",
+    "date": "2018-01-25",
+    "title": "NPD dates the high point for fidget toys",
+    "url": "https://www.prweb.com/releases/toy_sales_globally_and_in_the_u_s_both_grow_by_1_percent_in_2017_reports_the_npd_group/prweb15132897.htm",
+    "summary": "NPD placed the sales peak for fidget toys at the end of June 2017 in its year-end review. This is a family of products across 12 tracked markets. The readership series covers one English-language article.",
+    "kind": "Retail research release",
+    "geography": "12 markets tracked by NPD"
+  },
+  {
+    "topic": "Nintendo Switch",
+    "date": "2017-04-28",
+    "title": "Nintendo reports launch shipments",
+    "url": "https://www.nintendo.co.jp/ir/pdf/2017/170428_2e.pdf",
+    "summary": "Nintendo shipped 2.74 million Switch consoles worldwide through March 2017. It separately reported that U.S. consumers bought over 900,000 that month, citing NPD. The figures cover different markets and stages of distribution.",
+    "kind": "Company investor briefing",
+    "geography": "Worldwide shipments; United States retail sell-through"
+  },
+  {
+    "topic": "Nintendo Switch",
+    "date": "2018-04-26",
+    "title": "Nintendo reports a full fiscal year of Switch sales",
+    "url": "https://www.nintendo.co.jp/ir/pdf/2018/180426e.pdf",
+    "summary": "Nintendo reported global hardware unit sales of 15.05 million Switch consoles for the fiscal year ended March 31, 2018. The launch month belongs to the previous fiscal year.",
+    "kind": "Company financial results",
+    "geography": "Worldwide"
+  },
+  {
+    "topic": "Air fryer",
+    "date": "2022-01-28",
+    "title": "Two years of air fryer purchases",
+    "url": "https://www.prweb.com/releases/over-25-million-air-fryers-sold-the-last-two-years-making-it-a-must-have-kitchen-appliance-850781321.html",
+    "summary": "NPD retail tracking recorded 25.6 million U.S. air fryer purchases during January 2020 through December 2021. The release gives a two-year category total without monthly or brand-level margins.",
+    "kind": "Retail research release",
+    "geography": "United States"
+  }
+]

@@ -1,0 +1,35 @@
+[
+  {
+    "asset": "spinner-red.webp",
+    "original_title": "Fidget spinner red, cropped.jpg",
+    "author": "Árni Dagur",
+    "licence": "CC0",
+    "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Fidget_spinner_red,_cropped.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/f/f3/Fidget_spinner_red%2C_cropped.jpg",
+    "source_sha256": "b5bef11b46cc56622f3703deee11c37d3bbe602bf374046b03019fce6625a051",
+    "changes": "Normalized orientation, resized and converted to WebP."
+  },
+  {
+    "asset": "spinner-cutout.webp",
+    "original_title": "Fidget spinner red, cropped.jpg",
+    "author": "Árni Dagur",
+    "licence": "CC0",
+    "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Fidget_spinner_red,_cropped.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/f/f3/Fidget_spinner_red%2C_cropped.jpg",
+    "source_sha256": "b5bef11b46cc56622f3703deee11c37d3bbe602bf374046b03019fce6625a051",
+    "changes": "Normalized orientation, masked background and bearing openings, resized and converted to WebP."
+  },
+  {
+    "asset": "switch.webp",
+    "original_title": "Nintendo-Switch-wJoyCons-BlRd-Standing-FL.jpg",
+    "author": "Evan-Amos",
+    "licence": "Public domain",
+    "licence_url": "https://commons.wikimedia.org/wiki/File:Nintendo-Switch-wJoyCons-BlRd-Standing-FL.jpg#Licensing",
+    "source": "https://commons.wikimedia.org/wiki/File:Nintendo-Switch-wJoyCons-BlRd-Standing-FL.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/8/88/Nintendo-Switch-wJoyCons-BlRd-Standing-FL.jpg",
+    "source_sha256": "97a7d109e164d849942f8abfaae3398df8ea9aa85e49b6da6019ca37ccd34f69",
+    "changes": "Normalized orientation, resized and converted to WebP."
+  }
+]

@@ -1,0 +1,78 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Historical Twins methods · Hype Ledger</title><link rel="stylesheet" href="../style.css"><style>article{max-width:85ch;margin:30px auto}article h1{font-size:clamp(45px,5vw,80px)}article p{margin:12px 0}article table,pre{display:block;overflow:auto}article a{overflow-wrap:anywhere}</style></head><body><div class="shell"><header><a href="../index.html">Hype Ledger.</a><a style="font:16px Arial;letter-spacing:0" href="../index.html#research">Research desk</a></header><article><h1 id="historical-twins-methods">Historical Twins methods</h1>
+<p>The input is a monthly series of mean daily English Wikipedia article
+pageviews. The archive retains monthly counts separately. An eligible
+window has all observations present and a positive mean. A recorded zero
+is valid within such a window. The code validates the continuous monthly
+calendar and checks topic identities, non-negative rates and
+lengths.</p>
+<h2 id="what-the-distance-measures">What the distance measures</h2>
+<p>For a length-L window, divide each observation by the mean of that
+window. Calculate the square root of the average squared difference
+between corresponding scaled values in the two windows. Every calendar
+month receives the same weight. A smaller distance means that the two
+paths had more similar relative levels at the same positions. Distance
+carries no probability interpretation. It ignores scale, penalises large
+deviations and remains sensitive to timing.</p>
+<p><strong>Full-period comparisons</strong> use the same complete
+calendar interval for both topics. Available starts are January 2016,
+2019 and 2023, all ending at the archive boundary. An incomplete subject
+receives an empty result. These comparisons can use years of future
+observations relative to any earlier decision.</p>
+<p><strong>As-of comparisons</strong> use the six-month query ending at
+a June or December cutoff. A historical donor supplies a complete
+six-month run plus an observed following month, all available by that
+cutoff. Only the six months enter distance ranking. The target cannot
+donate to itself. Keep the best run per other topic and the three
+closest distinct topics overall. Equal distances within one topic
+resolve to the earliest matching window. Each match identifies both date
+ranges, both endpoint changes and the distance. A zero starting level
+leaves endpoint percentage change undefined.</p>
+<p><strong>Alternative methods considered.</strong> Feature vectors
+could rank growth, retention and volatility but require weights and
+rules for unavailable features. A pair of runs can grow by exactly the
+same amount with wildly different intervening months. Cosine measures
+direction in vector space; scaled RMSE instead gives the typical gap in
+relative-level units. Dynamic time warping permits shifting an event in
+time, even when a month of supplier delay matters. Clustering introduces
+choices about the number and interpretation of groups. These are design
+assessments. Empirical comparisons in this release cover
+aligned-distance methods and the two controls below.</p>
+<h2 id="chronological-check">Chronological check</h2>
+<ol type="1">
+<li>Freeze the donor library at December 2022. Both the donor history
+and the next-month outcome must fit inside the library.</li>
+<li>Forecast the next month from the December 2022 origin and then every
+third month. Query observations can update with time. The donor library
+stays frozen.</li>
+<li>Multiply the target’s own trailing mean by the donor's subsequent
+observation divided by its window mean. The single-donor prediction uses
+the closest match. The three-donor prediction uses the median of three
+different topics’ implied predictions.</li>
+<li>Evaluate the same cases against carrying forward the last month and
+using the observed value 12 months before the target. Exclude cases
+without a complete query, actual, seasonal comparator or three eligible
+peers.</li>
+<li>Compute absolute miss divided by the query-window mean, then average
+across eligible topic-origin cases. Report six- and twelve-month
+versions separately. Their denominators differ between rows. Compare
+methods <strong>within each row</strong>. The case-level CSVs include
+unscaled forecasts, actuals and denominators so the calculation can be
+inspected.</li>
+</ol>
+<p>The cohort was chosen retrospectively. Source records were retrieved
+later and may include revisions. Repeated forecasts for one topic are
+correlated. This tests attention one month ahead in eligible windows,
+and gives no direct measurement of future sales. Comparing multiple
+window lengths on the same holdout is exploratory. A fresh period is
+needed to confirm any apparent advantage.</p>
+<h2 id="reproduce">Reproduce</h2>
+<p>Run <code>python ledger/twins.py</code> after building
+<code>dist/data/archive.json</code>. It writes
+<code>dist/data/twins.json</code> and
+<code>dist/data/backtest-6.csv</code> and <code>backtest-12.csv</code>.
+The optional <code>--source</code> and <code>--output</code> arguments
+support rerunning on independent files. The script uses the Python
+standard library only. Run
+<code>python -m unittest discover -s tests -p test_twins.py -v</code>
+for the targeted regression checks.</p>
+</article></div></body></html>
