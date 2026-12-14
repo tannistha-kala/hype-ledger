@@ -86,10 +86,10 @@ report=f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><base href
 <p>Nintendo provides a longer test. Between FY2018 and FY2020, annual Switch article views fell 25.9% while annual hardware sell-in rose from roughly 15.05 million to 21.03 million units. In three of seven annual comparisons, the measures moved in opposite directions. Sell-in includes shipments to retailers and direct sales. It cannot tell us what a particular shop sold.</p>
 <h2>Could similar histories improve a readership forecast?</h2>
 <table><thead><tr><th>History used</th><th>Three matches</th><th>Repeat last month</th><th>Same month last year</th></tr></thead>
-<tbody><tr><td>6 months</td><td>21.97%</td><td>21.52%</td><td>35.97%</td></tr>
-<tr class="focus"><td>12 months</td><td>20.18%</td><td>22.20%</td><td>33.01%</td></tr></tbody></table>
-<p class="small">278 forecasts per window, 2023–25. Lower is better. Each absolute miss is divided by the average daily rate in its input window. Compare within rows. The winning method changes with the window.</p>
-<p class="small note">The sample covers 24 selected titles and 2,665 comparable months from 2016–25. Visits can repeat. Only 22 titles have a full six-month follow-up. The median retention across those titles was 38.9%.</p>
+<tbody><tr><td>6 months</td><td>23.02%</td><td>21.62%</td><td>41.29%</td></tr>
+<tr class="focus"><td>12 months</td><td>23.49%</td><td>22.37%</td><td>37.17%</td></tr></tbody></table>
+<p class="small">589 forecasts per window, 2023–25. Lower is better. Each absolute miss is divided by the average daily rate in its input window. Compare within rows. Repeating last month wins in both rows.</p>
+<p class="small note">The 50 titles cover 5,585 comparable monthly observations in 2016–25. Median retention was 40.4% across 48 eligible titles. The twelve-month model won on the original 24 titles alone.</p>
 <p class="small"><a href="{base}#archive">Wikimedia archive</a> &nbsp; / &nbsp; <a href="{base}docs/evidence.html">NPD and press record</a> &nbsp; / &nbsp; <a href="{base}#case">Nintendo reconciliation</a> &nbsp; / &nbsp; <a href="{base}#twins">Forecast tests</a></p>
 </section><section>{banner(2)}
 <h1>How much stock can a $600 shop risk?</h1>

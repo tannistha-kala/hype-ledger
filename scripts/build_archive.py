@@ -5,13 +5,14 @@ import hashlib
 import json
 from pathlib import Path
 from shutil import copyfile
+from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
 ROOT=Path(__file__).resolve().parents[1]
 DATA=ROOT/'data'
 RAW=DATA/'raw'
 OUT=ROOT/'dist'/'data'
 MONTHS=[f'{y}-{m:02}' for y in range(2016,2026) for m in range(1,13)]
-CHECKS={'spinner':'2017-05','switch':'2017-03','airfryer':'2020-12'}
+CHECKS={'spinner':'2017-05','switch':'2017-03','airfryer':'2020-12','maggi':'2020-04','crocs':'2023-09','whatsapp':'2021-01'}
 
 
 def cached(stem):
@@ -29,6 +30,11 @@ def dump(file, value):
 def main():
     OUT.mkdir(parents=True,exist_ok=True)
     topics=list(csv.DictReader((DATA/'topics.csv').read_text().splitlines()))
+    for key, group in [('identities',topics[:24]),('identities-extra',topics[24:])]:
+        pages=cached(key)[0]['query']
+        redirects={r['from']:r['to'] for r in pages.get('redirects',[])}
+        assert redirects==({'Air fryer':'Convection oven'} if key=='identities' else {})
+        assert {p['title'].replace(' ','_') for p in pages['pages'].values() if 'missing' not in p} == {'Convection_oven' if t['id']=='airfryer' else t['article'] for t in group}
     origins, checks=[],[]
     with (OUT/'monthly.csv').open('w', newline='') as stream:
         writer=csv.writer(stream)
@@ -77,6 +83,11 @@ def main():
     dump(OUT/'sources.json',origins)
     dump(OUT/'verification.json',checks)
     copyfile(DATA/'evidence.json',OUT/'evidence.json')
+    copyfile(DATA/'topics.csv',OUT/'topics.csv')
+    copyfile(__file__,OUT/'build_archive.txt')
+    with ZipFile(OUT/'raw.zip','w') as z:
+        for path in sorted(RAW.glob('*.json')):
+            z.writestr(ZipInfo('raw/'+path.name),path.read_bytes(),compress_type=ZIP_DEFLATED)
 
 
 if __name__=='__main__':

@@ -47,9 +47,24 @@ For June 2018, the closest as-of match to the fidget-spinner article was Pokémo
 
 | Query window | Eligible cases | One donor | Median of three | Last month | Same month last year |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Six months | 278 | 25.77% | 21.97% | **21.52%** | 35.97% |
-| Twelve months | 278 | 22.12% | **20.18%** | 22.20% | 33.01% |
+| Six months | 589 | 27.07% | 23.02% | **21.62%** | 41.29% |
+| Twelve months | 589 | 27.39% | 23.49% | **22.37%** | 37.17% |
 
-Each row contains 278 eligible one-month forecasts across 24 topics, with target months from January 2023 to October 2025. Read across a row, because the error denominator changes when you change the window. The six-month peers narrowly lost to carrying forward the last observation. The twelve-month version did better on this cohort; a fresh evaluation period would be needed to check whether its advantage repeats.
+Each row contains 589 eligible one-month forecasts across 50 topics, with target months from January 2023 to October 2025. Read across a row, because the error denominator changes when you change the window. Carrying forward the last observation had the smallest mean error in each row. This ranking held when we omitted the errors for any single title, keeping all forecasts fixed.
 
-For the spinner in January 2023, three peers predicted about **515 daily views** and the archive recorded **533**. Carrying December forward predicted **472**. In April, the three peers predicted **775**, March carried forward predicted **689**, and the article recorded **525**. A historical match can improve one call and worsen the next.
+Using six months of history for the spinner in January 2023, three peers predicted about **515 daily views** and the archive recorded **533**. Carrying December forward predicted **472**. In April, the three peers predicted **759**, March carried forward predicted **689**, and the article recorded **525**. A historical match can improve one call and worsen the next.
+
+## What changed when the archive grew?
+
+A larger archive changes two things. There are more histories to match against and more titles on which to test the forecasts. To separate them, keep the original targets fixed first. Then score the additional titles on their own.
+
+| History | Targets | Cases | Three matches from 24 | Three matches from 50 | Last month |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Six months | Original 24 | 278 | 21.97% | 22.41% | 21.52% |
+| Six months | Added 26 | 311 | — | 23.57% | 21.72% |
+| Twelve months | Original 24 | 278 | 20.18% | 20.75% | 22.20% |
+| Twelve months | Added 26 | 311 | — | 25.93% | 22.52% |
+
+With twelve months of inputs, adding more candidate histories made the model a little worse on the same cases. It still won on the original 24. The reversal came when the new titles entered the test. A fresh sample would be needed to tell whether the result holds more broadly.
+
+Download the paired [six-month forecasts](../data/paired-6.csv) and [twelve-month forecasts](../data/paired-12.csv). The original study made no forecasts for the additional titles.

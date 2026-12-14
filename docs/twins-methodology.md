@@ -22,6 +22,10 @@ For a length-L window, divide each observation by the mean of that window. Calcu
 
 The cohort was chosen retrospectively. Source records were retrieved later and may include revisions. Repeated forecasts for one topic are correlated. This tests attention one month ahead in eligible windows, and gives no direct measurement of future sales. Comparing multiple window lengths on the same holdout is exploratory. A fresh period is needed to confirm any apparent advantage.
 
+## Expanding the sample
+
+Run the 24-title backtest again using only the IDs in data/core24.txt. Pair each result with its 50-title equivalent by title and target month. Check that both runs agree on the actual, window mean and last reading. Calculate the two errors over those identical targets and separately score the added titles under the expanded model. The cutoff and forecast dates stay fixed. Since the original results were known before expansion, this is an exploratory comparison.
+
 ## Reproduce
 
-Run `python ledger/twins.py` after building `dist/data/archive.json`. It writes `dist/data/twins.json` and `dist/data/backtest-6.csv` and `backtest-12.csv`. The optional `--source` and `--output` arguments support rerunning on independent files. The script uses the Python standard library only. Run `python -m unittest discover -s tests -p test_twins.py -v` for the targeted regression checks.
+Run `python ledger/twins.py` after building `dist/data/archive.json`. It writes `dist/data/twins.json` and `dist/data/backtest-6.csv` and `backtest-12.csv`. Run `python scripts/robustness.py` to regenerate the paired forecasts, sensitivity checks and summary data for the site. The optional `--source` and `--output` arguments support rerunning on independent files. The script uses the Python standard library only. Run `python -m unittest discover -s tests -p test_twins.py -v` for the targeted regression checks.

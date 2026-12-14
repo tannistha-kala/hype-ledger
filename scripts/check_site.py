@@ -40,6 +40,9 @@ with sync_playwright() as s:
 
     go('home')
     assert p.locator('#readout b').all_text_contents() == ['63.5%', '32.4%', '7.8%']
+    assert p.locator('#compare option').count() == 48
+    p.select_option('#compare','crocs')
+    assert '65.4%' in p.inner_text('#readout')
     p.select_option('#compare', 'matcha')
     assert p.is_visible('.nodata')
     p.locator('#month').press('Home')
@@ -50,7 +53,13 @@ with sync_playwright() as s:
     assert p.inner_text('#entry h2') == 'AirPods'
     p.click('details.atlas summary')
     p.select_option('#sort-atlas','ret')
-    assert p.locator('.atlas .stripe').count() == 24
+    assert p.locator('.atlas .stripe').count() == 50
+    assert '40.4%' in p.inner_text('#atlas-rows')
+    for group in ['Toy cupboard','Kitchen shelf','Digital culture','Social apps','Fashion & footwear']:
+        p.select_option('#atlas-group',group)
+        assert p.locator('.atlas .stripe').count() == 10
+    assert '39.5%' in p.inner_text('#atlas-rows')
+    assert 'Crocs' in p.locator('.atlas .stripe').first.inner_text()
     p.fill('#search', 'zzzz')
     assert 'No matching' in p.inner_text('#entry')
     p.fill('#search', 'bubble')
@@ -77,6 +86,17 @@ with sync_playwright() as s:
     p.locator('nav a[href="#twins"]').click()
     p.wait_for_selector('#subject')
     assert not p.is_visible('#nav')
+    assert p.locator('#subject option').count()==50
+    assert '25.93%' in p.inner_text('#pool-comparison')
+    p.select_option('#subject','maggi')
+    assert 'Maggi' in p.inner_text('main h2')
+    go('archive')
+    p.click('details.atlas summary')
+    p.select_option('#atlas-group','Social apps')
+    assert p.locator('.atlas .stripe').count()==10
+    assert p.evaluate('document.documentElement.scrollWidth <= innerWidth+1')
+    p.locator('.stripe[href="#archive/tiktok"]').click()
+    p.wait_for_selector('#entry h2:text("TikTok")')
     for file in Path("dist/docs").glob('*.html'):
         p.goto(url+'docs/'+file.name)
         p.evaluate("document.fonts.ready")

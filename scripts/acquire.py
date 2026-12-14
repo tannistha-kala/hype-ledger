@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / 'data' / 'raw'
 AGENT = os.getenv('HYPE_LEDGER_USER_AGENT', 'HypeLedger/1.0 (https://tannisthakala.netlify.app/) urllib')
 API = 'https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/'
-CHECKS = {'spinner':'201705', 'switch':'201703', 'airfryer':'202012'}
+CHECKS = {'spinner':'201705', 'switch':'201703', 'airfryer':'202012','maggi':'202004','crocs':'202309','whatsapp':'202101'}
 
 
 def fetch(stem, url):
@@ -58,9 +58,10 @@ def main():
             end=calendar.monthrange(int(month[:4]),int(month[4:]))[1]
             title=quote(t['article'],safe='')
             fetch('check-'+t['id'],f'{API}{title}/daily/{month}01/{month}{end}')
-    params={'action':'query','format':'json','titles':'|'.join(t['article'] for t in topics),
-            'prop':'pageprops','ppprop':'wikibase_item','redirects':'1'}
-    fetch('identities','https://en.wikipedia.org/w/api.php?'+urlencode(params))
+    for key, group in [('identities',topics[:24]),('identities-extra',topics[24:])]:
+        params={'action':'query','format':'json','titles':'|'.join(t['article'] for t in group),
+                'prop':'pageprops','ppprop':'wikibase_item','redirects':'1'}
+        fetch(key,'https://en.wikipedia.org/w/api.php?'+urlencode(params))
     params={'action':'query','format':'json','titles':'Air fryer','prop':'revisions',
             'rvstart':'2023-05-07T00:00:00Z','rvend':'2023-05-01T00:00:00Z',
             'rvprop':'ids|timestamp|comment','rvlimit':'max'}

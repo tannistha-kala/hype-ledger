@@ -4,7 +4,7 @@ Each download has its own unit of observation. Blank readership cells represent 
 
 ## Article records
 
-[Monthly panel](../data/monthly.csv) has 2,880 rows, one for every pairing of a selected article and a calendar month from January 2016 through December 2025.
+[Monthly panel](../data/monthly.csv) has 6,000 rows, one for every pairing of a selected article and a calendar month from January 2016 through December 2025.
 
 | Field | Meaning |
 |---|---|
@@ -13,13 +13,13 @@ Each download has its own unit of observation. Blank readership cells represent 
 | month | Calendar month, YYYY-MM, UTC |
 | raw_views | Wikimedia’s returned user pageviews across access channels, worldwide |
 | views_per_day | Monthly count divided by the calendar days in that month, when eligible |
-| status | 2,665 comparable, 183 unobserved and 32 excluded_after_merge |
+| status | 5,585 comparable, 383 unobserved and 32 excluded_after_merge |
 
 The Air fryer article merged in May 2023. All 32 subsequent monthly slots including May retain the returned raw values but exclude the daily rate. Months in which a new article first appeared can be partial. [Source URLs and checksums](../data/sources.json) document the extract.
 
 ## Readership forecasts
 
-The [six-month](../data/backtest-6.csv) and [twelve-month](../data/backtest-12.csv) files each contain 278 eligible one-month forecasts. All level and forecast columns measure average daily pageviews.
+The [six-month](../data/backtest-6.csv) and [twelve-month](../data/backtest-12.csv) files each contain 589 eligible one-month forecasts. All level and forecast columns measure average daily pageviews.
 
 | Field | Meaning |
 |---|---|
@@ -30,6 +30,10 @@ The [six-month](../data/backtest-6.csv) and [twelve-month](../data/backtest-12.c
 | last, seasonal | Rate in the origin month and rate twelve months before the target |
 
 For each row, divide the absolute difference between the forecast and actual by level. Average these ratios to obtain the reported error. The two input windows have different denominators.
+
+## Original and expanded samples
+
+The paired files for [six months](../data/paired-6.csv) and [twelve months](../data/paired-12.csv) hold the same 278 title and target-month pairs from the original sample. The columns peers24 and peers50 give the median of the three closest matches from each pool of titles. The target article cannot match itself. Actual, level and last stay fixed. The [comparison summary](../data/cohorts.json) reports the scaled errors on the paired sample and separately on 311 additional cases per window.
 
 ## Nintendo Switch
 

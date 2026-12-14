@@ -8,7 +8,7 @@ This independent, AI-assisted research project by Tannistha Kala combines a deca
 
 ## Three findings worth checking
 
-* **A forecast can lose to a simple rule.** Across 278 eligible one-month forecasts, a three-match approach had 20.18% scaled error with twelve months of history, compared with 22.20% for repeating the latest reading. With six months the simpler method won. [Inspect the backtest](docs/twins-methodology.md).
+* **A forecast can lose to a simple rule.** A twelve-month matching model beat the last reading on the original 24 titles. With 50 titles across five collections and 589 eligible forecasts, the simpler rule won with 22.37% scaled error against 23.49% for the model. [Compare the two samples](docs/twins-learning.md). [Inspect the backtest](docs/twins-methodology.md).
 * **Attention and sales diverged.** From FY2018 to FY2020, Nintendo Switch pageviews fell 25.9% while annual hardware sell-in rose roughly 39.7%. The two measures moved in opposite directions in three of seven annual comparisons. [Check the fiscal years](dist/data/switch.csv) against [Nintendo’s cumulative figures on page 22](https://www.nintendo.co.jp/ir/pdf/2026/261106e.pdf#page=22).
 * **The loss budget changes the order.** On hypothetical terms, a $600 shop that can tolerate a $100 loss selects 96 units. Accepting up to $154 allows 146. The model evaluates 181 quantities across twelve cases using a minimax regret rule. [Reconcile the cash by hand](https://tannistha-kala.github.io/hype-ledger/docs/order-policy.html).
 
@@ -41,7 +41,7 @@ python -m unittest discover -s tests -v
 python -m http.server 8000 --directory dist
 ~~~
 
-Open http://localhost:8000. The 19 tests include all 2,172 case profits, every selectable loss limit and full ledger checks. The static website ships with the computed data, local fonts and illustrations. See dist/media for asset attribution and licenses.
+Open http://localhost:8000. The tests include all 2,172 case profits, every selectable loss limit and full ledger checks. The static website ships with the computed data, local fonts and illustrations. See dist/media for asset attribution and licenses.
 
 ## Reproduce the calculations offline
 

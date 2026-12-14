@@ -20,7 +20,7 @@ let panel,
   tw,
   version = 0;
 const get = (k) =>
-  (cache[k] ??= fetch("data/" + k + ".json")
+  (cache[k] ??= fetch("data/" + k + ".json?v=50")
     .then((r) => {
       if (!r.ok) throw Error(k);
       return r.json();
@@ -107,7 +107,7 @@ function arch() {
     head(
       "The collection",
       "The attention archive",
-      "Twenty-four toys, foods and technologies, traced through a decade of readership on English Wikipedia.",
+      "Five collections of ten titles each. Follow English Wikipedia readership from 2016 to 2025, from Barbie and Maggi to Crocs and TikTok.",
     ) +
     atlas() +
     `<div class="fields"><label class="field">Search the archive<input id="search" type="search" placeholder="Try matcha" value="${esc(state.search)}"></label>${select(
@@ -189,7 +189,24 @@ function entry() {
     labs.map((m, j) => [m, fmt(raw[j]), fmt(daily[j])]),
   )}</details>${sources.length ? "<h2>Commercial record</h2>" + evidence(sources) : ""}<p><a href="${esc(t.url)}">Source response</a> · <a href="data/monthly.csv" download>Download the panel</a></p>`;
 }
-let checks;
+let checks, cohorts;
+const errorPct = (v) => (100 * v).toFixed(2) + "%";
+function poolComparison() {
+  const rows = ["6", "12"].flatMap((k) => {
+    const c = cohorts[k];
+    return [
+      [k + " months", "Original 24", c.n, errorPct(c.peers24), errorPct(c.peers50), errorPct(c.last)],
+      [k + " months", "Added 26", c.added.n, "—", errorPct(c.added.three), errorPct(c.added.last)],
+    ];
+  });
+  return `<section class="robust" id="pool-comparison"><span class="k">From 24 to 50</span>
+  <h2>Why did the result change?</h2>
+  <p>First, keep the original 278 forecasts in each test and give the model more histories to choose from. With twelve months of input, its average error rose from ${errorPct(cohorts["12"].peers24)} to ${errorPct(cohorts["12"].peers50)}. It still beat the simple rule on those same cases.</p>
+  <p>Then score the 311 forecasts for the new titles. Repeating last month’s figure worked better on this group by enough to reverse the overall result.</p>
+  ${table(["History", "Titles tested", "Cases", "24-title pool", "50-title pool", "Last month"],rows)}
+  <p class="sub">Each pool uses the median prediction from three other titles. The original study made no forecasts for the new titles. These are retrospective tests of readership. They cannot establish how many units a shop will sell.</p>
+  <div class="actions"><a href="data/paired-6.csv" download>Paired forecasts · 6 months</a><a href="data/paired-12.csv" download>Paired forecasts · 12 months</a></div></section>`;
+}
 function scoringExhibit() {
   const points = (x) => (x > 0 ? "+" : "") + (100 * x).toFixed(2) + " pp";
   const results = ["6", "12"].map((k) => {
@@ -229,7 +246,7 @@ function scoringExhibit() {
     )
     .join("");
   return `<section class="robust"><span class="k">Sensitivity check</span><h2>Could one title change the result?</h2>
-    <p>Remove one title’s forecast errors at a time, keeping all predictions fixed. The six-month ranking can flip. With twelve months of input, the three-peer model has a lower average error in all 24 recalculations.</p>
+    <p>Remove one title’s forecast errors at a time, keeping all predictions fixed. Repeating last month’s reading still wins in every one of the 50 recalculations for each lookback.</p>
     ${table(["Lookback", "Titles where peers win", "Range after omitting one title", "Ranking flips?"], results)}
     <p class="sub">The gap is peer error minus last-reading error in percentage points. Negative values favour peers. This checks the influence of each title on the score. The models were never retrained, and both windows use the same test period.</p>
     ${breakdown}</section>`;
@@ -289,7 +306,7 @@ function twins() {
     `<div class="fields">${select(
       "subject",
       "Subject",
-      panel.topics.map((t) => [t.id, t.name]),
+      [...panel.topics].sort((a,b) => a.name.localeCompare(b.name)).map((t) => [t.id, t.name]),
       state.subject,
     )}${select(
       "mode",
@@ -308,15 +325,15 @@ function twins() {
             state.cut,
           )
         : select("window", "Whole window", windows, state.window)
-    }</div>${info}<section class="paper"><h2>Did the match help?</h2><p>Across ${tw.backtest["6"].n} held-out forecasts, repeating the latest reading edged out the six-month analogue model. Extending the lookback to twelve months changed the ranking.</p>${table(
+    }</div>${info}<section class="paper"><h2>Did the match help?</h2><p>For each lookback, we tested ${tw.backtest["6"].n} one-month forecasts from January 2023 to October 2025. Repeating the latest reading beat both alternatives shown here.</p>${table(
       ["Lookback", "Three analogues", "Latest month", "Year-ago month"],
       ["6", "12"].map((k) => [
         k + " months",
-        pct(tw.backtest[k].errors.three),
-        pct(tw.backtest[k].errors.last),
-        pct(tw.backtest[k].errors.seasonal),
+        errorPct(tw.backtest[k].errors.three),
+        errorPct(tw.backtest[k].errors.last),
+        errorPct(tw.backtest[k].errors.seasonal),
       ]),
-    )}<p class="sub">Lower is better. Error is the absolute miss divided by the subject’s average rate over the input window. Compare methods within a row.</p></section>${scoringExhibit()}`
+    )}<p class="sub">Lower is better. Error is the absolute miss divided by the subject’s average rate over the input window. Compare methods within a row.</p></section>${poolComparison()}${scoringExhibit()}`
   );
 }
 const choices = [
@@ -369,7 +386,7 @@ function research() {
       )
       .join(
         "",
-      )}</section><section><h2>Data and code</h2><a class="chapter" href="https://github.com/tannistha-kala/hype-ledger/archive/refs/heads/main.zip"><h3>Source code, tests and data · ZIP</h3></a><p>There are 2,697 observed topic-months. After excluding the affected air-fryer months, 2,665 are eligible for comparison.</p><div class="actions"><a class="btn" href="data/monthly.csv" download>Download the panel</a><a href="data/sources.json">Source register</a><a href="docs/dictionary.html">Data dictionary</a><a href="data/orders.csv">Inventory scenarios</a></div><div class="paper"><h2>About this edition</h2><p>Tannistha Kala’s independent, AI-assisted student project. The monthly records measure readership. A shop’s costs, demand and receipts are separate assumptions that you can change.</p></div><a href="media/credits.json">Photography credits</a> · <a href="media/font-credits.json">Type credits</a></section></div>`
+      )}</section><section><h2>Data and code</h2><a class="chapter" href="https://github.com/tannistha-kala/hype-ledger/archive/refs/heads/main.zip"><h3>Source code, tests and data · ZIP</h3></a><p>There are 5,617 observed topic-months. After excluding the affected air-fryer months, 5,585 are eligible for comparison.</p><div class="actions"><a class="btn" href="data/monthly.csv" download>Download the panel</a><a href="data/sources.json">Source register</a><a href="docs/dictionary.html">Data dictionary</a><a href="data/orders.csv">Inventory scenarios</a></div><div class="paper"><h2>About this edition</h2><p>Tannistha Kala’s independent, AI-assisted student project. The monthly records measure readership. A shop’s costs, demand and receipts are separate assumptions that you can change.</p></div><a href="media/credits.json">Photography credits</a> · <a href="media/font-credits.json">Type credits</a></section></div>`
   );
 }
 async function render() {
@@ -400,8 +417,8 @@ async function render() {
       }
       html = arch();
     } else if (r === "twins") {
-      [panel, tw, checks] = await Promise.all(
-        ["archive", "twins", "robustness"].map(get),
+      [panel, tw, checks, cohorts] = await Promise.all(
+        ["archive", "twins", "robustness", "cohorts"].map(get),
       );
       html = twins();
     } else if (r === "replay") html = await replay();
@@ -413,7 +430,7 @@ async function render() {
     else if (r === "research") html = research();
     else {
       [panel, metrics, tw] = await Promise.all(
-        ["archive", "metrics", "twins"].map(get),
+        ["archive", "metrics", "forecast"].map(get),
       );
       html = home();
     }
@@ -442,8 +459,11 @@ async function render() {
 }
 main.addEventListener("change", (e) => {
   const n = e.target;
-  if (n.id === "sort-atlas")
-    document.getElementById("atlas-rows").innerHTML = atlasRows(n.value);
+  if (["sort-atlas", "atlas-group"].includes(n.id))
+    document.getElementById("atlas-rows").innerHTML = atlasRows(
+      document.getElementById("sort-atlas").value,
+      document.getElementById("atlas-group").value,
+    );
   else if (n.name === "decision") {
     state.choice = n.value;
     document.querySelector("#seal").disabled = false;

@@ -6,9 +6,19 @@ In May 2017, an English Wikipedia article about fidget spinners received 2.31 mi
 
 ## Cohort and measurements
 
-The archive follows 24 deliberately selected titles, eight each in toys, kitchen products and digital culture. Of 2,880 possible title-months, the API returned 2,697 raw observations. It continued returning data for the Air fryer title after its May 2023 merge, so 32 values from the transition month onward are preserved in the raw column and excluded from the comparable series. This leaves **2,665 comparable measurements** and 16 titles with complete ten-year histories. Each topic counts once in the summary. The archive captures repeat requests to English Wikipedia worldwide. It cannot identify individual shoppers or their location. [Cohort](../data/topics.csv) · [Source policy](https://doc.wikimedia.org/generated-data-platform/aqs/analytics-api/concepts/page-views.html)
+The archive follows 50 deliberately selected titles, ten each in toys, kitchen products, digital culture, fashion and footwear, and social apps. The apps provide examples of attention cycles outside physical retail. Of 6,000 possible title-months, the API returned 5,617 raw observations. It continued returning data for the Air fryer title after its May 2023 merge, so 32 values from the transition month onward are preserved in the raw column and excluded from the comparable series. This leaves **5,585 comparable measurements** and 37 titles with complete ten-year histories. Each topic counts once in the summary. The archive captures repeat requests to English Wikipedia worldwide. It cannot identify individual shoppers or their location. [Cohort](../data/topics.csv) · [Source policy](https://doc.wikimedia.org/generated-data-platform/aqs/analytics-api/concepts/page-views.html)
 
-The observed peak is the month with the most views per calendar day, over all available comparable months. Retention is the mean of monthly daily rates in months four, five and six after the observed peak, divided by the peak rate. Median retention was **38.9% across 22 eligible articles**. The dataset ends too soon for a full follow-up on Matcha or Rainbow Loom. For GoPro and Dalgona coffee, the maximum falls in the first comparable month, so the earlier rise is outside the data.
+The observed peak is the month with the most views per calendar day, over all available comparable months. Retention is the mean of monthly daily rates in months four, five and six after the observed peak, divided by the peak rate. Median retention was **40.4% across 48 eligible articles**. The dataset ends too soon for a full follow-up on Matcha or Rainbow Loom. For GoPro and Dalgona coffee, the maximum falls in the first comparable month, so the earlier rise is outside the data.
+
+| Collection | Eligible titles | Median retention |
+| --- | ---: | ---: |
+| Digital culture | 10 | 44.9% |
+| Kitchen shelf | 9 | 42.3% |
+| Fashion & footwear | 10 | 39.5% |
+| Social apps | 10 | 36.2% |
+| Toy cupboard | 9 | 29.3% |
+
+Even within toys, the range runs from 7.8% for Fidget spinner to 69.7% for Rubik’s Cube. The median describes these particular articles. A toy buyer would need much more evidence to apply it to a new launch.
 
 ## Three commercial cases
 
@@ -26,17 +36,23 @@ The observed peak is the month with the most views per calendar day, over all av
 
 ## Sensitivity to two choices
 
-**How long is a month?** Using raw monthly counts instead of per-day rates changes the peak date for three of the 24 articles. Air fryer and AirPods move from November to December, and Google Glass moves from February to March. The remaining 21 peak in the same month.
+**How long is a month?** Using raw monthly counts instead of per-day rates changes the peak date for four of the 50 articles. Air fryer and AirPods move from November to December, Google Glass moves from February to March and WhatsApp moves from April 2024 to August 2022. The remaining 46 peak in the same month.
 
-**When does the clock start?** Moving the start from January 2016 to January 2019 changes the observed peak for 13 titles. Pokémon Go, Fidget spinner and Nintendo Switch have the three highest peak daily rates in the full window. In the shorter window the three are Dalgona coffee, Minecraft and Bubble tea. Fidget spinner's highest remaining rate is 3,965 views per day in January 2024, just 5.3% of its 2017 high.
+**When does the clock start?** Moving the start from January 2016 to January 2019 changes the observed peak for 20 titles. Pokémon Go, Instagram and Fidget spinner have the three highest peak daily rates in the full window. In the shorter window the three are Instagram, Barbie and TikTok. Fidget spinner's highest remaining rate is 3,965 views per day in January 2024, just 5.3% of its 2017 high.
+
+## Do more examples help predict attention?
+
+For the original 24 titles, matching a year of readership to three other histories beat repeating the latest reading. The advantage held when the model could choose matches from 50 titles on the same 278 forecasts. Its scaled error was 20.75% against 22.20% for the simple rule.
+
+For the 26 additions, the model missed by 25.93% on average against 22.52% for the simple rule across 311 forecasts. Combining the two groups reversed the ranking. The simpler rule won across 589 forecasts with both six and twelve months of history. See the [paired results](twins-learning.md) and [evaluation design](twins-methodology.md).
 
 ## What the result can support
 
 The archive's best use is to expose a decision's dependence on timing. A buyer can ask what happens to cash if the stock arrives a month later or if only half the units sell at the original price. A numerical answer requires explicit cost and customer-demand assumptions. These three sales records provide specific commercial context. They cannot estimate a stable conversion from Wikipedia readership to product demand.
 
-The selection favours recognizable products with English-language articles. Products that never earned an article, quiet commercial failures and phenomena known mainly under local-language names are underrepresented. Some articles cover whole product families. Others cover a company or a single device. Cases were selected with hindsight. These figures describe the 24 chosen titles and supply no estimate of how often a new viral product will succeed.
+The selection favours recognizable products with English-language articles. Products that never earned an article, quiet commercial failures and phenomena known mainly under local-language names are underrepresented. Some articles cover whole product families. Others cover a company or a single device. Cases were selected with hindsight. These figures describe the 50 chosen titles and supply no estimate of how often a new viral product will succeed.
 
-To reproduce the source checks, run the acquisition and build commands in the repository. The download receipts retain the observations and their original URLs. The three daily reconciliation checks compare individual days with the matching monthly responses in the same underlying Wikimedia system. [Raw API cache](../data/raw.zip) · [Offline data builder](../data/build_archive.txt)
+To reproduce the source checks, run the acquisition and build commands in the repository. The download receipts retain the observations and their original URLs. The six daily reconciliation checks compare individual days with the matching monthly responses in the same underlying Wikimedia system. [Raw API cache](../data/raw.zip) · [Offline data builder](../data/build_archive.txt)
 
 ### Rerun the sensitivity checks
 

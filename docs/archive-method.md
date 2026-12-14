@@ -6,7 +6,7 @@ An observed peak is the highest daily average within the window selected. If the
 
 Retention is the mean daily rate four, five and six months after the peak, divided by the peak. If those three rates are 30, 20 and 10 following a peak of 100, retention is 20%. Blank entries mean insufficient coverage. These definitions describe observed attention. They cannot determine what a shop sold.
 
-After the Air fryer title was merged into Convection oven in May 2023, its raw counts are retained in the download; the comparison series ends in April. Other articles can also be affected by title changes, redirects and news coverage. The selected 24 topics form a curated collection. It cannot estimate how often new products succeed.
+After the Air fryer title was merged into Convection oven in May 2023, its raw counts are retained in the download; the comparison series ends in April. Other articles can also be affected by title changes, redirects and news coverage. The 50 titles form five curated collections of ten. A collection’s median uses only titles with all three follow-up months available. It cannot estimate how often new products succeed.
 
 ## Additional measures
 
