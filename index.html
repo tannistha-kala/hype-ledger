@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="theme-color" content="#0b1016" />
+    <meta name="theme-color" content="#f7f4eb" />
     <meta
       name="description"
       content="How long does hype last? 50 attention histories across five collections, commercial case studies and a model of inventory risk by Tannistha Kala."
@@ -17,16 +17,16 @@
       content="From fidget spinners to Nintendo Switch, explore ten years of consumer attention and the cost of ordering too late."
     />
     <meta property="og:type" content="website" />
-    <link rel="icon" href="media/mark.svg" />
+    <link rel="icon" href="media/mark.svg?v=press1" />
     <link
       rel="preload"
-      href="media/title.woff2"
+      href="media/newsreader.woff2"
       as="font"
       type="font/woff2"
       crossorigin
     />
-    <link rel="stylesheet" href="style.css" />
-    <link rel="stylesheet" href="edition.css" />
+    <link rel="stylesheet" href="style.css?v=press1" />
+    <link rel="stylesheet" href="edition.css?v=press1" />
     <title>Hype Ledger · The economics of going viral</title>
   </head>
   <body>
@@ -34,30 +34,41 @@
       <a
         class="skip"
         href="#main"
-        onclick="event.preventDefault(); document.querySelector('main').focus()"
+        onclick="
+          event.preventDefault();
+          document.querySelector('main').focus();
+        "
         >Skip to research</a
       >
       <header class="mast">
-        <a class="logo" href="#home">Hype Ledger</a>
-        <div class="credit">
-          Consumer research by <strong>Tannistha Kala</strong>
-        </div>
-        <a class="read" href="brief.pdf">Analyst brief (PDF)</a>
+        <a class="logo" href="#home" aria-label="Hype Ledger home"
+          ><img width="35" height="29" src="media/mark.svg" alt="" />Hype
+          Ledger</a
+        >
         <nav aria-label="Main navigation" id="nav">
-          <a href="#home">Front page</a><a href="#archive">Archive</a
-          ><a href="#twins">Forecasts</a><a href="#replay">Buying replay</a
-          ><a href="#orders">Order strategy</a><a href="#lab">Simulator</a
-          ><a href="#research">Sources &amp; methods</a>
+          <a href="#home">Overview</a>
+          <a href="#archive">Archive</a>
+          <a href="#twins">Forecasts</a>
+          <a href="#replay">Buying game</a>
+          <a href="#orders">Order strategy</a>
+          <a href="#lab">Simulator</a>
+          <a href="#research">Research</a>
         </nav>
-        <a class="source" href="https://github.com/tannistha-kala/hype-ledger"
-          >GitHub
-          <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
-            <path
-              d="M2 10L10 2M3 2H10V9"
-              fill="none"
-              stroke="#ff8156"
-              stroke-width="1.5"
-            /></svg
+        <a
+          class="read"
+          href="brief.pdf"
+          aria-label="Read the analyst brief (PDF)"
+          >Analyst brief
+          <svg
+            viewBox="0 0 16 16"
+            width="15"
+            height="15"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.45"
+            aria-hidden="true"
+          >
+            <path d="M8 1v9m-4-4 4 4 4-4M2 10v4h12v-4" /></svg
         ></a>
         <button id="menu" aria-expanded="false" aria-controls="nav">
           Menu +
@@ -70,19 +81,25 @@
         >
       </main>
       <footer>
-        <span>Hype Ledger &nbsp; / &nbsp; Research by Tannistha Kala</span>
-        <span
-          ><a href="brief.pdf">Analyst brief</a> &nbsp; · &nbsp;
-          <a href="#research">Methods &amp; data</a> &nbsp; · &nbsp;
-          <a href="https://github.com/tannistha-kala/hype-ledger"
-            >Source code</a
-          ></span
-        >
+        <div>
+          <a class="logo" href="#home"
+            ><img src="media/mark.svg" width="29" height="24" alt="" />Hype
+            Ledger</a
+          >
+          <p>
+            Independent consumer research by <strong>Tannistha Kala</strong>
+          </p>
+        </div>
+        <div class="footlinks">
+          <a href="brief.pdf">Analyst brief (PDF)</a
+          ><a href="#research">Methods &amp; data</a
+          ><a href="https://github.com/tannistha-kala/hype-ledger">GitHub</a>
+        </div>
       </footer>
     </div>
-    <script src="shop.js"></script>
-    <script src="orders.js"></script>
-    <script src="cover.js?v=50"></script>
-    <script src="app.js?v=50"></script>
+    <script src="shop.js?v=press1"></script>
+    <script src="orders.js?v=press1"></script>
+    <script src="cover.js?v=press1"></script>
+    <script src="app.js?v=press1"></script>
   </body>
 </html>

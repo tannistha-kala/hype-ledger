@@ -40,5 +40,49 @@
     "source": "https://fontsource.org/fonts/barlow-condensed",
     "source_sha256": "3787a5a419171630e6890cfa47c4da067474d005cd0ff8dc11ec090fdc3ee2b8",
     "changes": "Latin subset, weight 700, served locally."
+  },
+  {
+    "asset": "newsreader.woff2",
+    "original_title": "newsreader",
+    "author": "Copyright 2020 The Newsreader Project Authors (http://github.com/productiontype/Newsreader) Newsreader-Italic[opsz,wght].ttf: Copyright 2020 The Newsreader Project Authors (http://github.com/productiontype/Newsreader)",
+    "licence": "SIL Open Font License 1.1",
+    "licence_url": "newsreader-OFL.txt",
+    "source": "https://fontsource.org/fonts/newsreader",
+    "original": "https://cdn.jsdelivr.net/npm/@fontsource-variable/newsreader@5.3.1/files/newsreader-latin-standard-normal.woff2",
+    "source_sha256": "6e4f2958c3a7c4a80acde4e5a679abe7e01bc1e30b92be3c7a8b696ef401d101",
+    "changes": "Unmodified Latin subset."
+  },
+  {
+    "asset": "newsreader-italic.woff2",
+    "original_title": "newsreader",
+    "author": "Copyright 2020 The Newsreader Project Authors (http://github.com/productiontype/Newsreader) Newsreader-Italic[opsz,wght].ttf: Copyright 2020 The Newsreader Project Authors (http://github.com/productiontype/Newsreader)",
+    "licence": "SIL Open Font License 1.1",
+    "licence_url": "newsreader-OFL.txt",
+    "source": "https://fontsource.org/fonts/newsreader",
+    "original": "https://cdn.jsdelivr.net/npm/@fontsource-variable/newsreader@5.3.1/files/newsreader-latin-standard-italic.woff2",
+    "source_sha256": "5dfcd10d24af8c82927ba57f7983dd997f7b200594c09c35a1b1ed9fc4597506",
+    "changes": "Unmodified Latin subset."
+  },
+  {
+    "asset": "ibm-plex-mono.woff2",
+    "original_title": "ibm-plex-mono",
+    "author": "Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-ThinItalic.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-ExtraLight.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-ExtraLightItalic.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-Light.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-LightItalic.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-Regular.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-Italic.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-Medium.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-MediumItalic.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-SemiBold.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-SemiBoldItalic.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-Bold.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-BoldItalic.ttf: Copyright 2017 IBM Corp. All rights reserved.",
+    "licence": "SIL Open Font License 1.1",
+    "licence_url": "ibm-plex-mono-OFL.txt",
+    "source": "https://fontsource.org/fonts/ibm-plex-mono",
+    "original": "https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono@5.3.2/files/ibm-plex-mono-latin-500-normal.woff2",
+    "source_sha256": "6e618344335cc436ffd25deba4f4cb5a60ca6c3a4832e67f236ca43922f74eea",
+    "changes": "Unmodified Latin subset."
+  },
+  {
+    "asset": "caveat.woff2",
+    "original_title": "caveat",
+    "author": "Copyright 2014 The Caveat Project Authors (https://github.com/googlefonts/caveat)",
+    "licence": "SIL Open Font License 1.1",
+    "licence_url": "caveat-OFL.txt",
+    "source": "https://fontsource.org/fonts/caveat",
+    "original": "https://cdn.jsdelivr.net/npm/@fontsource/caveat@5.3.1/files/caveat-latin-600-normal.woff2",
+    "source_sha256": "d51e2283010e661d9f3dafdc9ff4b82b2ebcb2f7aa43ca48a105f5f68d46cc32",
+    "changes": "Unmodified Latin subset."
   }
 ]

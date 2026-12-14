@@ -43,24 +43,7 @@ function orderGrid() {
 }
 
 // Use one common calendar, scale each article to its own high, and leave gaps blank.
-const palette = [
-  "#ff6f52",
-  "#ffa34d",
-  "#f7d36e",
-  "#96d692",
-  "#56daca",
-  "#61b8f7",
-  "#a99afa",
-];
-const featured = [
-  "spinner",
-  "switch",
-  "airpods",
-  "dalgona",
-  "bubble",
-  "squish",
-  "minecraft",
-];
+const palette = ["#af351b", "#105f68", "#875723", "#5c4b7f", "#487050"];
 function ridge(t, i, small = false) {
   const m = metrics[t.id]["2016"],
     color = palette[i % palette.length],
@@ -84,7 +67,7 @@ function ridge(t, i, small = false) {
     .join("");
   return `<svg viewBox="0 0 560 64" preserveAspectRatio="none" aria-hidden="true">
  <defs><pattern id="${key}" width="3" height="3" patternUnits="userSpaceOnUse"><path d="M1 0V3" stroke="${color}" stroke-opacity=".4"/></pattern></defs>
- <path d="M0 60H560" stroke="#414857" vector-effect="non-scaling-stroke"/>${paths}
+ <path d="M0 60H560" stroke="#ada797" vector-effect="non-scaling-stroke"/>${paths}
  <ellipse cx="${x(m.index)}" cy="6" rx="3.4" ry="4" fill="currentColor"/></svg>`;
 }
 function strip(t, i, small = false) {
@@ -100,12 +83,12 @@ function scoreChart() {
     .map(
       (k) =>
         `<div class="mono">${k} months of history</div>${[
-          ["last", "Last reading"],
+          ["last", "Last month"],
           ["three", "Three matches"],
         ]
           .map(([method, label]) => {
             const v = tw.backtest[k].errors[method];
-            return `<div class="score ${method}"><span>${label}</span><div><i style="width:${v * 400}%"></i></div>${(v * 100).toFixed(2)}%</div>`;
+            return `<div class="score ${method}"><span>${label}</span><div><i style="width:${v * 380}%"></i></div>${(v * 100).toFixed(2)}%</div>`;
           })
           .join("")}`,
     )
@@ -115,71 +98,159 @@ function collectionNames() {
   return [...new Set(panel.topics.map((t) => t.category))];
 }
 function compareOptions() {
-  return collectionNames().map((category) => {
-    const options = panel.topics
-      .filter((t) => t.category === category && !["spinner", "airpods"].includes(t.id))
-      .sort((a, b) => a.name.localeCompare(b.name))
-      .map((t) => `<option value="${t.id}" ${t.id === "bubble" ? "selected" : ""}>${esc(t.name)}</option>`)
-      .join("");
-    return `<optgroup label="${esc(category)}">${options}</optgroup>`;
-  }).join("");
+  return collectionNames()
+    .map((category) => {
+      const options = panel.topics
+        .filter(
+          (t) =>
+            t.category === category && !["spinner", "airpods"].includes(t.id),
+        )
+        .sort((a, b) => a.name.localeCompare(b.name))
+        .map(
+          (t) =>
+            `<option value="${t.id}" ${t.id === "bubble" ? "selected" : ""}>${esc(t.name)}</option>`,
+        )
+        .join("");
+      return `<optgroup label="${esc(category)}">${options}</optgroup>`;
+    })
+    .join("");
 }
 function atlas() {
   const groups = ["All", ...collectionNames()].map((x) => [x, x]);
   return `<details class="atlas"><summary>Compare all ${panel.topics.length} histories</summary>
   <p class="sub">Select a row to open its record. Each curve shows readership relative to its own peak. Retention measures the share of peak readership still there four to six months later. A dash means insufficient follow-up.</p>
   <div class="actions">${select("atlas-group", "Collection", groups, "All")}
-  ${select("sort-atlas","Sort by",[["date","Peak date"],["ret","Retention, highest first"],["peak","Highest daily average"]],"date")}</div>
+  ${select(
+    "sort-atlas",
+    "Sort by",
+    [
+      ["date", "Peak date"],
+      ["ret", "Retention, highest first"],
+      ["peak", "Highest daily average"],
+    ],
+    "date",
+  )}</div>
   <div id="atlas-rows">${atlasRows("date")}</div></details>`;
 }
 function atlasRows(key, group = "All") {
   const m = (t) => metrics[t.id]["2016"];
-  const list = panel.topics.filter((t) => group === "All" || t.category === group).sort((a, b) =>
-    key === "date"
-      ? m(a).index - m(b).index
-      : (m(b)[key] ?? -1) - (m(a)[key] ?? -1),
-  );
-  const rates = list.map((t) => m(t).ret).filter((r) => r != null).sort((a,b) => a-b);
+  const list = panel.topics
+    .filter((t) => group === "All" || t.category === group)
+    .sort((a, b) =>
+      key === "date"
+        ? m(a).index - m(b).index
+        : (m(b)[key] ?? -1) - (m(a)[key] ?? -1),
+    );
+  const rates = list
+    .map((t) => m(t).ret)
+    .filter((r) => r != null)
+    .sort((a, b) => a - b);
   const mid = Math.floor(rates.length / 2);
-  const median = rates.length % 2 ? rates[mid] : (rates[mid - 1] + rates[mid]) / 2;
+  const median =
+    rates.length % 2 ? rates[mid] : (rates[mid - 1] + rates[mid]) / 2;
   return `<p role="status">Median retention <b>${pct(median)}</b> across ${rates.length} of ${list.length} titles.</p>
   <div class="figureTitle"><span>2016–2025</span><span>Retention</span></div>${calendarAxis()}${list.map((t, i) => strip(t, i, true)).join("")}`;
 }
 
-function home() {
-  return `<div class="spread">
- <section class="leadStory">
- <h1>The shelf life of a craze</h1>
- <p class="dek">Four to six months after its peak, the AirPods article averaged <b>${pct(metrics.airpods["2016"].ret)}</b> of its peak daily views. The fidget spinner article averaged just <b>${pct(metrics.spinner["2016"].ret)}</b>.</p>
- <section class="compare" aria-label="Article comparisons">
- <div class="legend"><span>Share of peak daily pageviews</span><label>Compare with <select aria-label="Comparison article" id="compare">${compareOptions()}</select></label></div>
- <div id="curves"></div>
- <div class="track"><button id="avg">Show average</button><input type="range" min="0" max="12" step="1" value="5" id="month" aria-label="Months from peak"><output id="monthname" for="month"></output></div>
- <div id="readout" aria-live="polite"></div>
- <p class="source-note">English Wikipedia, 2016–2025. Month zero is each article’s busiest month by average daily views. The shaded band marks months four to six. <a href="#archive">Explore ${panel.topics.length} titles in ${collectionNames().length} collections</a></p>
- </section></section>
- <aside class="rail">
- <div class="leadfile"><img src="media/spinner-cutout.webp" alt="Red fidget spinner"><p class="date">June 5, 2017</p><h2><a href="#replay">Would you still buy fidget spinners?</a></h2><p>A Michigan shop keeps selling out. An Ohio wholesaler is waiting for 10,000 units. You have $600 and one order to place.</p><a class="readlink" href="#replay">Replay the decision</a></div>
- <div><h2><a href="#case">Nintendo sold more consoles as readership fell</a></h2>
- <p>Change over two years, FY2018 to FY2020</p>
- <a href="#case" class="diverge"><span>Pageviews <b>−25.9%</b></span><i></i><span>Hardware sell-in <b>+39.7%</b></span></a>
- <a class="readlink" href="#case">Examine eight fiscal years</a></div>
- </aside></div>
- <section class="split editorial"><div>
- <h2>What would a late shipment cost?</h2><p>Suppose a small retailer orders 100 toys. If they arrive today, the shop earns <b class="positive">$390</b>. If they arrive three months late, it loses <b class="negative">$41.50</b>. The supplier charges the same either way.</p>
- <p>The model tests 181 order sizes against 12 combinations of demand and delivery time. With a $600 budget and a $100 loss limit, the model picks 96 units.</p>
- <div class="actions"><a class="btn" href="#orders">Change the loss limit</a><a href="#lab/100/3">Trace the loss</a></div>
- <p class="sub">The table assumes first-month demand of 55 units, falling 25% per month. Buying 250 units requires $210 beyond the $600 budget.</p></div>${orderGrid()}</section>
- <section class="split editorial"><div>
- <h2>Does a similar past predict the next month?</h2><p>Matching a year of history worked well on the original 24 titles. Across all 50, repeating last month’s readership gave a smaller average error with both six and twelve months of history.</p><a href="#twins" class="readlink">Inspect ${tw.backtest["6"].n} forecasts per window</a></div>
- <div class="scorecard">${scoreChart()}<p class="sub">Mean absolute error scaled to each input window. Lower is better. Compare within each pair.</p></div></section>`;
+// A hypothetical 100-unit purchase, using the same cash assumptions as the simulator.
+function stockSlip() {
+  return `<div class="still">
+    <div class="till" aria-hidden="true">
+      <div class="ticket">
+        <div class="shopline">HYPE LEDGER</div>
+        <div class="stars">* * * &nbsp; ORDER ESTIMATE &nbsp; * * *</div>
+        <div class="issue"><span>05 JUN 2017</span><span>USD</span></div>
+        <div class="purchase"><span>FIDGET SPINNER</span><span>100 PCS</span></div>
+        <div><span>100 × $3.00</span><span>300.00</span></div>
+        <div><span>MARKETING</span><span>60.00</span></div>
+        <div class="balance"><span>TOTAL</span><span>$360.00</span></div>
+        <div class="remain"><span>CASH LEFT</span><span>$240.00</span></div>
+        <div class="barcode"></div>
+        <div class="serial">H L &nbsp; 0 5 &nbsp; 0 6 &nbsp; 2 0 1 7</div>
+      </div>
+    </div>
+    <div class="spinLayer">
+      <button class="spinner" type="button" aria-label="Spin the fidget spinner"><img fetchpriority="high" alt="" draggable="false" src="media/spinner-cutout.webp"></button>
+    </div>
+    <div class="price" aria-hidden="true"><span>UNIT COST</span><strong><sup>$</sup>3<sup>00</sup></strong></div>
+    <span aria-hidden="true" class="pen">Give it a spin
+      <svg viewBox="0 0 76 50" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path stroke-width="1.9" d="M73 46 C45 50 10 37 9 5 M3 19 Q6 12 9 4 L19 16"/></svg>
+    </span>
+  </div>`;
 }
+function home() {
+  return `<section class="coverStory">
+    <div class="storyText">
+      <div class="k">Consumer research <span></span> 2016–2025</div>
+      <h1>The shelf life<br>of a <i>craze</i></h1>
+      <p class="standfirst">In May 2017, fidget spinners drew 2.3 million views on English Wikipedia. You run a toy shop with $600. How many would you order?</p>
+      <p class="byline">By <strong>Tannistha Kala</strong> <span>December 2026</span></p>
+      <div class="actions"><a href="#replay" class="btn">${state.sealed ? "Review your order" : "Try the buying game"} <span aria-hidden="true" class="forward"></span></a>
+      <a href="#archive" class="readlink">Explore all ${panel.topics.length} trends</a></div>
+    </div>
+    ${stockSlip()}
+  </section>
+  <section class="spread" aria-labelledby="peak-question">
+    <div class="copy">
+      <div class="k">The attention archive</div>
+      <h2 id="peak-question">What lasted after the peak?</h2>
+      <p>Four to six months after their busiest month, the AirPods article still drew ${pct(metrics.airpods["2016"].ret)} of its peak daily views. The fidget spinner article drew just ${pct(metrics.spinner["2016"].ret)}.</p>
+      <div id="readout" aria-live="polite"></div>
+    </div>
+    <div class="compare">
+      <div class="legend"><span>Share of peak daily views</span><label>Compare with <select aria-label="Comparison article" id="compare">${compareOptions()}</select></label></div>
+      <div id="curves"></div>
+      <div class="track"><button id="avg">Show average</button><input type="range" min="0" max="12" step="1" value="5" id="month" aria-label="Months from peak"><output id="monthname" for="month"></output></div>
+      <p class="source-note">Each line starts at the article’s peak. The shaded area covers months four to six. English Wikipedia, 2016–2025. <a href="docs/archive-method.html">How it’s measured</a></p>
+    </div>
+  </section>
+  <section class="darkSpread">
+    <div class="copy">
+      <div class="k">Inventory risk</div>
+      <h2>The cost of being three months late</h2>
+      <p>A shop orders 100 toys. If the stock arrives today, the shop makes <b class="positive">$390</b>. A three-month delay turns that into a <b class="negative">$41.50 loss</b>. The supplier charges the same either way.</p>
+      <p>What if you could afford to lose $100 at most? The model tests 181 order sizes against 12 combinations of demand and delivery time.</p>
+      <div class="actions"><a class="btn" href="#orders">Set a loss limit <span aria-hidden="true" class="forward"></span></a><a href="#lab/100/3">Trace the loss</a></div>
+    </div>
+    <div>${orderGrid()}<p class="source-note">Simulated demand starts at 55 units and falls 25% each month. An order of 250 units exceeds the shop’s $600 budget by $210.</p></div>
+  </section>
+  <section class="dispatch">
+    <div class="insight">
+      <div class="k">Commercial case study</div>
+      <h2><a href="#case">Nintendo sold more consoles as readership fell</a></h2>
+      <div class="consoleStory"><img loading="lazy" src="media/switch.webp" alt="Nintendo Switch console">
+        <dl><dt>Pageviews</dt><dd class="negative">−25.9%</dd>
+        <dt>Hardware sell-in</dt><dd class="positive">+39.7%</dd></dl></div>
+      <p>From FY2018 to FY2020, these two signals moved in opposite directions. Which one would you use to order accessories?</p>
+      <a href="#case" class="readlink">Examine eight fiscal years <span aria-hidden="true" class="forward"></span></a>
+    </div>
+    <div class="insight">
+      <div class="k">Forecasts</div>
+      <h2><a href="#twins">Can similar histories predict next month?</a></h2>
+      <div class="scorecard">${scoreChart()}</div>
+      <p>Repeating the latest reading beat matching similar histories across 50 titles. The bars show average scaled error. Shorter is better.</p>
+      <a href="#twins" class="readlink">Check ${tw.backtest["6"].n} forecasts per window <span aria-hidden="true" class="forward"></span></a>
+    </div>
+  </section>`;
+}
+function wireSpinner() {
+  const spin = document.querySelector(".spinner");
+  if (!spin) return;
+  let rotation = 0;
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  spin.addEventListener("click", () => {
+    rotation += reduced.matches ? 36 : 1477;
+    spin.style.transform = "rotate(" + rotation + "deg)";
+  });
+}
+
 function initCover() {
+  wireSpinner();
   const find = (id) => document.getElementById(id),
     range = find("month"),
     chart = find("curves"),
     other = find("compare");
-  const colors = ["#54d9c6", "#ffad4b", "#ff674d"];
+  const colors = ["#105f68", "#975600", "#bc341b"];
   let data;
   let average = true;
   function draw() {
@@ -206,7 +277,7 @@ function initCover() {
     const grid = [0, 0.25, 0.5, 0.75, 1]
       .map(
         (v) =>
-          `<path d="M${L} ${y(v)} H${W - R}" stroke="#43484a" stroke-width=".8"/><text x="${L - 8}" y="${y(v) + 4}" text-anchor="end">${v * 100}%</text>`,
+          `<path d="M${L} ${y(v)} H${W - R}" stroke="#beb9ad" stroke-width=".8"/><text x="${L - 8}" y="${y(v) + 4}" text-anchor="end">${v * 100}%</text>`,
       )
       .join("");
     const ticks = [0, 2, 4, 6, 8, 10, 12]
@@ -221,7 +292,7 @@ function initCover() {
           `<path d="${values.map((v, j) => (v == null ? "" : (j && values[j - 1] != null ? "L" : "M") + x(j) + " " + y(v))).join(" ")}" stroke="${colors[i]}" fill="none" stroke-linejoin="round" stroke-width="2.8" ${i === 1 ? 'stroke-dasharray="6 3"' : ""}/>${values.map((v, j) => (v == null ? "" : `<circle cx="${x(j)}" cy="${y(v)}" r="2.6" fill="${colors[i]}"/>`)).join("")}`,
       )
       .join("");
-    chart.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Share of peak pageviews by month for ${data.map((d) => esc(d.t.name)).join(", ")}"><rect x="${x(4)}" y="${T}" width="${x(6) - x(4)}" height="${B - T}" fill="#394043" opacity=".55"/>${grid}${ticks}${lines}<g id="guide"></g></svg>`;
+    chart.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Share of peak pageviews by month for ${data.map((d) => esc(d.t.name)).join(", ")}"><rect x="${x(4)}" y="${T}" width="${x(6) - x(4)}" height="${B - T}" fill="#ebe1c8" opacity=".55"/>${grid}${ticks}${lines}<g id="guide"></g></svg>`;
     function set(j, mean = false) {
       average = mean;
       range.value = j;
@@ -234,12 +305,12 @@ function initCover() {
       range.setAttribute("aria-valuetext", find("monthname").textContent);
       find("guide").innerHTML = mean
         ? ""
-        : `<path d="M${x(n)} ${T}V${B}" stroke="white" stroke-dasharray="2 3"/>` +
+        : `<path d="M${x(n)} ${T}V${B}" stroke="currentColor" stroke-dasharray="2 3"/>` +
           data
             .map(({ values: v }, i) =>
               v[n] == null
                 ? ""
-                : `<circle cx="${x(n)}" cy="${y(v[n])}" r="5" stroke="${colors[i]}" stroke-width="3" fill="#171818"/>`,
+                : `<circle cx="${x(n)}" cy="${y(v[n])}" r="5" stroke="${colors[i]}" stroke-width="3" fill="#fff"/>`,
             )
             .join("");
       find("readout").innerHTML = data
