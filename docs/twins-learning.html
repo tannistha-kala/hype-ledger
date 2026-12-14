@@ -82,33 +82,94 @@ match.</p>
 <tbody>
 <tr class="odd">
 <td>Six months</td>
-<td style="text-align: right;">278</td>
-<td style="text-align: right;">25.77%</td>
-<td style="text-align: right;">21.97%</td>
-<td style="text-align: right;"><strong>21.52%</strong></td>
-<td style="text-align: right;">35.97%</td>
+<td style="text-align: right;">589</td>
+<td style="text-align: right;">27.07%</td>
+<td style="text-align: right;">23.02%</td>
+<td style="text-align: right;"><strong>21.62%</strong></td>
+<td style="text-align: right;">41.29%</td>
 </tr>
 <tr class="even">
 <td>Twelve months</td>
-<td style="text-align: right;">278</td>
-<td style="text-align: right;">22.12%</td>
-<td style="text-align: right;"><strong>20.18%</strong></td>
-<td style="text-align: right;">22.20%</td>
-<td style="text-align: right;">33.01%</td>
+<td style="text-align: right;">589</td>
+<td style="text-align: right;">27.39%</td>
+<td style="text-align: right;">23.49%</td>
+<td style="text-align: right;"><strong>22.37%</strong></td>
+<td style="text-align: right;">37.17%</td>
 </tr>
 </tbody>
 </table>
-<p>Each row contains 278 eligible one-month forecasts across 24 topics,
+<p>Each row contains 589 eligible one-month forecasts across 50 topics,
 with target months from January 2023 to October 2025. Read across a row,
-because the error denominator changes when you change the window. The
-six-month peers narrowly lost to carrying forward the last observation.
-The twelve-month version did better on this cohort; a fresh evaluation
-period would be needed to check whether its advantage repeats.</p>
-<p>For the spinner in January 2023, three peers predicted about
-<strong>515 daily views</strong> and the archive recorded
-<strong>533</strong>. Carrying December forward predicted
+because the error denominator changes when you change the window.
+Carrying forward the last observation had the smallest mean error in
+each row. This ranking held when we omitted the errors for any single
+title, keeping all forecasts fixed.</p>
+<p>Using six months of history for the spinner in January 2023, three
+peers predicted about <strong>515 daily views</strong> and the archive
+recorded <strong>533</strong>. Carrying December forward predicted
 <strong>472</strong>. In April, the three peers predicted
-<strong>775</strong>, March carried forward predicted
+<strong>759</strong>, March carried forward predicted
 <strong>689</strong>, and the article recorded <strong>525</strong>. A
 historical match can improve one call and worsen the next.</p>
+<h2 id="what-changed-when-the-archive-grew">What changed when the
+archive grew?</h2>
+<p>A larger archive changes two things. There are more histories to
+match against and more titles on which to test the forecasts. To
+separate them, keep the original targets fixed first. Then score the
+additional titles on their own.</p>
+<table>
+<thead>
+<tr class="header">
+<th>History</th>
+<th>Targets</th>
+<th style="text-align: right;">Cases</th>
+<th style="text-align: right;">Three matches from 24</th>
+<th style="text-align: right;">Three matches from 50</th>
+<th style="text-align: right;">Last month</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Six months</td>
+<td>Original 24</td>
+<td style="text-align: right;">278</td>
+<td style="text-align: right;">21.97%</td>
+<td style="text-align: right;">22.41%</td>
+<td style="text-align: right;">21.52%</td>
+</tr>
+<tr class="even">
+<td>Six months</td>
+<td>Added 26</td>
+<td style="text-align: right;">311</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">23.57%</td>
+<td style="text-align: right;">21.72%</td>
+</tr>
+<tr class="odd">
+<td>Twelve months</td>
+<td>Original 24</td>
+<td style="text-align: right;">278</td>
+<td style="text-align: right;">20.18%</td>
+<td style="text-align: right;">20.75%</td>
+<td style="text-align: right;">22.20%</td>
+</tr>
+<tr class="even">
+<td>Twelve months</td>
+<td>Added 26</td>
+<td style="text-align: right;">311</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">25.93%</td>
+<td style="text-align: right;">22.52%</td>
+</tr>
+</tbody>
+</table>
+<p>With twelve months of inputs, adding more candidate histories made
+the model a little worse on the same cases. It still won on the original
+24. The reversal came when the new titles entered the test. A fresh
+sample would be needed to tell whether the result holds more
+broadly.</p>
+<p>Download the paired <a href="../data/paired-6.csv">six-month
+forecasts</a> and <a href="../data/paired-12.csv">twelve-month
+forecasts</a>. The original study made no forecasts for the additional
+titles.</p>
 </article></div></body></html>

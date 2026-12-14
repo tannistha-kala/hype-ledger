@@ -3,7 +3,7 @@
 represent unavailable or excluded data. They carry no assumption about
 how much interest a product received that month.</p>
 <h2 id="article-records">Article records</h2>
-<p><a href="../data/monthly.csv">Monthly panel</a> has 2,880 rows, one
+<p><a href="../data/monthly.csv">Monthly panel</a> has 6,000 rows, one
 for every pairing of a selected article and a calendar month from
 January 2016 through December 2025.</p>
 <table>
@@ -39,7 +39,7 @@ eligible</td>
 </tr>
 <tr class="even">
 <td>status</td>
-<td>2,665 comparable, 183 unobserved and 32 excluded_after_merge</td>
+<td>5,585 comparable, 383 unobserved and 32 excluded_after_merge</td>
 </tr>
 </tbody>
 </table>
@@ -50,7 +50,7 @@ href="../data/sources.json">Source URLs and checksums</a> document the
 extract.</p>
 <h2 id="readership-forecasts">Readership forecasts</h2>
 <p>The <a href="../data/backtest-6.csv">six-month</a> and <a
-href="../data/backtest-12.csv">twelve-month</a> files each contain 278
+href="../data/backtest-12.csv">twelve-month</a> files each contain 589
 eligible one-month forecasts. All level and forecast columns measure
 average daily pageviews.</p>
 <table>
@@ -90,6 +90,16 @@ target</td>
 <p>For each row, divide the absolute difference between the forecast and
 actual by level. Average these ratios to obtain the reported error. The
 two input windows have different denominators.</p>
+<h2 id="original-and-expanded-samples">Original and expanded
+samples</h2>
+<p>The paired files for <a href="../data/paired-6.csv">six months</a>
+and <a href="../data/paired-12.csv">twelve months</a> hold the same 278
+title and target-month pairs from the original sample. The columns
+peers24 and peers50 give the median of the three closest matches from
+each pool of titles. The target article cannot match itself. Actual,
+level and last stay fixed. The <a href="../data/cohorts.json">comparison
+summary</a> reports the scaled errors on the paired sample and
+separately on 311 additional cases per window.</p>
 <h2 id="nintendo-switch">Nintendo Switch</h2>
 <p>The <a href="../data/switch.csv">annual comparison</a> uses eight
 fiscal years. The year field names the March year-end. Views sum the

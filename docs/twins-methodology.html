@@ -65,12 +65,22 @@ correlated. This tests attention one month ahead in eligible windows,
 and gives no direct measurement of future sales. Comparing multiple
 window lengths on the same holdout is exploratory. A fresh period is
 needed to confirm any apparent advantage.</p>
+<h2 id="expanding-the-sample">Expanding the sample</h2>
+<p>Run the 24-title backtest again using only the IDs in
+data/core24.txt. Pair each result with its 50-title equivalent by title
+and target month. Check that both runs agree on the actual, window mean
+and last reading. Calculate the two errors over those identical targets
+and separately score the added titles under the expanded model. The
+cutoff and forecast dates stay fixed. Since the original results were
+known before expansion, this is an exploratory comparison.</p>
 <h2 id="reproduce">Reproduce</h2>
 <p>Run <code>python ledger/twins.py</code> after building
 <code>dist/data/archive.json</code>. It writes
 <code>dist/data/twins.json</code> and
 <code>dist/data/backtest-6.csv</code> and <code>backtest-12.csv</code>.
-The optional <code>--source</code> and <code>--output</code> arguments
+Run <code>python scripts/robustness.py</code> to regenerate the paired
+forecasts, sensitivity checks and summary data for the site. The
+optional <code>--source</code> and <code>--output</code> arguments
 support rerunning on independent files. The script uses the Python
 standard library only. Run
 <code>python -m unittest discover -s tests -p test_twins.py -v</code>

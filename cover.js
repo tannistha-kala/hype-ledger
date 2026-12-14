@@ -111,17 +111,39 @@ function scoreChart() {
     )
     .join("");
 }
-function atlas() {
-  return `<details class="atlas"><summary>Compare all 24 histories</summary><p class="sub">Select a row to open the full record. Each series uses its own peak. A dash means there’s too little follow-up to calculate retention.</p><div class="actions"><label class="field">Sort by<select id="sort-atlas"><option value="date">Peak date</option><option value="ret">Retention, highest first</option><option value="peak">Highest daily average</option></select></label></div><div id="atlas-rows">${atlasRows("date")}</div></details>`;
+function collectionNames() {
+  return [...new Set(panel.topics.map((t) => t.category))];
 }
-function atlasRows(key) {
+function compareOptions() {
+  return collectionNames().map((category) => {
+    const options = panel.topics
+      .filter((t) => t.category === category && !["spinner", "airpods"].includes(t.id))
+      .sort((a, b) => a.name.localeCompare(b.name))
+      .map((t) => `<option value="${t.id}" ${t.id === "bubble" ? "selected" : ""}>${esc(t.name)}</option>`)
+      .join("");
+    return `<optgroup label="${esc(category)}">${options}</optgroup>`;
+  }).join("");
+}
+function atlas() {
+  const groups = ["All", ...collectionNames()].map((x) => [x, x]);
+  return `<details class="atlas"><summary>Compare all ${panel.topics.length} histories</summary>
+  <p class="sub">Select a row to open its record. Each curve shows readership relative to its own peak. Retention measures the share of peak readership still there four to six months later. A dash means insufficient follow-up.</p>
+  <div class="actions">${select("atlas-group", "Collection", groups, "All")}
+  ${select("sort-atlas","Sort by",[["date","Peak date"],["ret","Retention, highest first"],["peak","Highest daily average"]],"date")}</div>
+  <div id="atlas-rows">${atlasRows("date")}</div></details>`;
+}
+function atlasRows(key, group = "All") {
   const m = (t) => metrics[t.id]["2016"];
-  const list = [...panel.topics].sort((a, b) =>
+  const list = panel.topics.filter((t) => group === "All" || t.category === group).sort((a, b) =>
     key === "date"
       ? m(a).index - m(b).index
       : (m(b)[key] ?? -1) - (m(a)[key] ?? -1),
   );
-  return `<div class="figureTitle"><span>2016–2025</span><span>Retention</span></div>${calendarAxis()}${list.map((t, i) => strip(t, i, true)).join("")}`;
+  const rates = list.map((t) => m(t).ret).filter((r) => r != null).sort((a,b) => a-b);
+  const mid = Math.floor(rates.length / 2);
+  const median = rates.length % 2 ? rates[mid] : (rates[mid - 1] + rates[mid]) / 2;
+  return `<p role="status">Median retention <b>${pct(median)}</b> across ${rates.length} of ${list.length} titles.</p>
+  <div class="figureTitle"><span>2016–2025</span><span>Retention</span></div>${calendarAxis()}${list.map((t, i) => strip(t, i, true)).join("")}`;
 }
 
 function home() {
@@ -130,17 +152,11 @@ function home() {
  <h1>The shelf life of a craze</h1>
  <p class="dek">Four to six months after its peak, the AirPods article averaged <b>${pct(metrics.airpods["2016"].ret)}</b> of its peak daily views. The fidget spinner article averaged just <b>${pct(metrics.spinner["2016"].ret)}</b>.</p>
  <section class="compare" aria-label="Article comparisons">
- <div class="legend"><span>Share of peak daily pageviews</span><label>Compare with <select aria-label="Comparison article" id="compare">${panel.topics
-   .filter((t) => !["spinner", "airpods"].includes(t.id))
-   .map(
-     (t) =>
-       `<option value="${t.id}" ${t.id === "bubble" ? "selected" : ""}>${esc(t.name)}</option>`,
-   )
-   .join("")}</select></label></div>
+ <div class="legend"><span>Share of peak daily pageviews</span><label>Compare with <select aria-label="Comparison article" id="compare">${compareOptions()}</select></label></div>
  <div id="curves"></div>
  <div class="track"><button id="avg">Show average</button><input type="range" min="0" max="12" step="1" value="5" id="month" aria-label="Months from peak"><output id="monthname" for="month"></output></div>
  <div id="readout" aria-live="polite"></div>
- <p class="source-note">English Wikipedia, 2016–2025. Month zero is each article’s busiest month by average daily views. The shaded band marks months four to six. <a href="#archive">Explore all 24 titles</a></p>
+ <p class="source-note">English Wikipedia, 2016–2025. Month zero is each article’s busiest month by average daily views. The shaded band marks months four to six. <a href="#archive">Explore ${panel.topics.length} titles in ${collectionNames().length} collections</a></p>
  </section></section>
  <aside class="rail">
  <div class="leadfile"><img src="media/spinner-cutout.webp" alt="Red fidget spinner"><p class="date">June 5, 2017</p><h2><a href="#replay">Would you still buy fidget spinners?</a></h2><p>A Michigan shop keeps selling out. An Ohio wholesaler is waiting for 10,000 units. You have $600 and one order to place.</p><a class="readlink" href="#replay">Replay the decision</a></div>
@@ -155,7 +171,7 @@ function home() {
  <div class="actions"><a class="btn" href="#orders">Change the loss limit</a><a href="#lab/100/3">Trace the loss</a></div>
  <p class="sub">The table assumes first-month demand of 55 units, falling 25% per month. Buying 250 units requires $210 beyond the $600 budget.</p></div>${orderGrid()}</section>
  <section class="split editorial"><div>
- <h2>Does a similar past predict the next month?</h2><p>With six months of readership history, repeating the latest reading won by a fraction. With twelve, the median of three historical matches did better.</p><a href="#twins" class="readlink">Inspect 278 forecasts per window</a></div>
+ <h2>Does a similar past predict the next month?</h2><p>Matching a year of history worked well on the original 24 titles. Across all 50, repeating last month’s readership gave a smaller average error with both six and twelve months of history.</p><a href="#twins" class="readlink">Inspect ${tw.backtest["6"].n} forecasts per window</a></div>
  <div class="scorecard">${scoreChart()}<p class="sub">Mean absolute error scaled to each input window. Lower is better. Compare within each pair.</p></div></section>`;
 }
 function initCover() {

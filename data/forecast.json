@@ -1,0 +1,36 @@
+{
+  "backtest": {
+    "6": {
+      "n": 589,
+      "topics": 50,
+      "errors": {
+        "one": 0.27066061579490425,
+        "three": 0.23019504152135464,
+        "last": 0.2162434561283217,
+        "seasonal": 0.41292996748346156
+      },
+      "trainingEnd": "2022-12",
+      "firstTarget": "2023-01",
+      "lastTarget": "2025-10",
+      "horizonMonths": 1,
+      "originSpacingMonths": 3,
+      "queryMonths": 6
+    },
+    "12": {
+      "n": 589,
+      "topics": 50,
+      "errors": {
+        "one": 0.27393746123358503,
+        "three": 0.23487750734258223,
+        "last": 0.22370703257662206,
+        "seasonal": 0.3717122761830193
+      },
+      "trainingEnd": "2022-12",
+      "firstTarget": "2023-01",
+      "lastTarget": "2025-10",
+      "horizonMonths": 1,
+      "originSpacingMonths": 3,
+      "queryMonths": 12
+    }
+  }
+}
