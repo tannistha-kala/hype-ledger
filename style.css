@@ -1,15 +1,4 @@
 @font-face {
-  font-family: Instrument;
-  src: url(media/instrument-serif.woff2);
-  font-display: swap;
-}
-@font-face {
-  font-family: Instrument;
-  src: url(media/instrument-serif-italic.woff2);
-  font-style: italic;
-  font-display: swap;
-}
-@font-face {
   font-family: DM;
   src: url(media/dm-sans.woff2);
   font-weight: 100 900;

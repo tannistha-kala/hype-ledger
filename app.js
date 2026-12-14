@@ -70,7 +70,7 @@ function plot(labels, series, caption) {
   const axes = [0, 0.5, 1]
     .map(
       (v) =>
-        `<line x1="62" x2="680" y1="${y(v * max)}" y2="${y(v * max)}" stroke="#47565b" stroke-dasharray="3 4"/><text x="56" y="${y(v * max) + 4}" text-anchor="end">${max >= 1000 ? ((v * max) / 1000).toFixed(1) + "k" : (v * max).toFixed(1)}</text>`,
+        `<line x1="62" x2="680" y1="${y(v * max)}" y2="${y(v * max)}" stroke="#47565b" stroke-dasharray="3 4"/><text x="58" y="${y(v * max) + 4}" text-anchor="end">${max >= 1000 ? ((v * max) / 1000).toFixed(1) + "k" : (v * max).toFixed(1)}</text>`,
     )
     .join("");
   const paths = series
@@ -100,15 +100,16 @@ function plot(labels, series, caption) {
       );
     })
     .join("");
-  return `<figure class="plot"><svg viewBox="0 0 695 210" role="img" aria-label="${esc(caption)}"><g fill="#bbcacb" font-size="14" font-family="Arial">${axes}<text x="65" y="205">${esc(labels[0])}</text><text x="675" y="205" text-anchor="end">${esc(labels.at(-1))}</text></g>${paths}</svg><figcaption>${esc(caption)}</figcaption></figure>`;
+  return `<figure class="plot"><svg viewBox="-10 0 705 220" role="img" aria-label="${esc(caption)}"><g fill="#bbcacb" class="axes" font-size="14" font-family="DM,Arial">${axes}<text x="65" y="205">${esc(labels[0])}</text><text x="675" y="205" text-anchor="end">${esc(labels.at(-1))}</text></g>${paths}</svg><figcaption>${esc(caption)}</figcaption></figure>`;
 }
 function arch() {
   return (
     head(
       "The collection",
-      "The Hype Archive",
+      "The attention archive",
       "Twenty-four toys, foods and technologies, traced through a decade of readership on English Wikipedia.",
     ) +
+    atlas() +
     `<div class="fields"><label class="field">Search the archive<input id="search" type="search" placeholder="Try matcha" value="${esc(state.search)}"></label>${select(
       "group",
       "Collection",
@@ -145,7 +146,7 @@ function entry() {
     raw = t.raw.slice(i),
     m = metrics[t.id][state.period],
     sources = ev.filter((e) => e.topic === t.name);
-  box.innerHTML = `<div class="k">${esc(t.category)}</div><h2>${esc(t.name)}</h2><p>${esc(t.scope)}</p><div class="fields">${select("period", "Observation window", windows, state.period)}${select(
+  box.innerHTML = `<div class="k">${esc(t.category)}</div><h2>${esc(t.name)}</h2><p>${esc(t.scope)} ${t.id === "switch" ? '<a href="#case">Compare hardware sales</a>' : t.id === "spinner" ? '<a href="#replay">Replay the June 2017 order</a>' : ""}</p><div class="fields">${select("period", "Observation window", windows, state.period)}${select(
     "unit",
     "Chart measure",
     [
@@ -282,8 +283,8 @@ function twins() {
   return (
     head(
       "The comparisons",
-      "Historical Twins",
-      "Find two histories that move alike, then see how well that resemblance predicted the following month.",
+      "Testing historical matches",
+      "Choose an article to see which histories most closely matched it. The test below checks whether those matches helped predict the next month of readership.",
     ) +
     `<div class="fields">${select(
       "subject",
@@ -294,8 +295,8 @@ function twins() {
       "mode",
       "Comparison",
       [
-        ["past", "Earlier six-month analogues"],
-        ["all", "Same calendar window"],
+        ["past", "Past six-month matches"],
+        ["all", "Same dates"],
       ],
       state.mode,
     )}${
@@ -329,38 +330,38 @@ async function replay() {
   let p = await get("decision"),
     title = head(
       "Buying decision · 5 June 2017",
-      "The Hindsight Machine",
-      "The spinner is everywhere. Your supplier wants a number. How many would you buy?",
+      "Would you still buy fidget spinners?",
+      "It’s June 5, 2017. Your supplier wants a number. You have $600 in the till.",
     );
   const terms =
     '<p class="sub">Fictional shop terms: $600 cash, $3 unit cost, $8 price, $0.50 selling fee and $60 marketing if you order. Demand starts at 55 units and falls 25% each month. After month four, 30% of leftovers clear at $4.50 and the rest at $1.</p>';
   if (!state.sealed)
     return (
       title +
-      `<div class="split"><section><h2>The buying brief</h2><p>You buy for a small US toy shop. These reports had reached the market by June 5.</p>${evidence(p.evidence)}</section><section><h2>What you can see</h2>${plot(p.months, [{ n: "Article views", v: p.views }], "Monthly article views through May 2017. January–March have no returned counts.")}<p class="sub">April: 210,404. May: 2,313,025. These counts come from a later historical extract.</p></section></div><div class="paper"><h2>Place your order</h2>${terms}${choices.map(([k, n, u, d]) => `<label class="radio"><input type="radio" name="decision" value="${k}" ${state.choice === k ? "checked" : ""}>${n} · ${u} units${u ? (d ? " in month two" : " immediately") : ""}</label>`).join("")}<div class="actions"><button id="seal" ${state.choice ? "" : "disabled"}>Commit and open the outcome</button></div></div>`
+      `<div class="split"><section><h2>The buying brief</h2><p>You buy for a small US toy shop. Here’s what a wholesaler and a retailer had reported by June 5.</p>${evidence(p.evidence)}</section><section><h2>What you can see</h2>${plot(p.months, [{ n: "Article views", v: p.views }], "Monthly article views through May 2017. January–March have no returned counts.")}<p class="sub">April: 210,404. May: 2,313,025. These counts come from a later historical extract.</p></section></div><div class="paper"><h2>Place your order</h2>${terms}${choices.map(([k, n, u, d]) => `<label class="radio"><input type="radio" name="decision" value="${k}" ${state.choice === k ? "checked" : ""}>${n} · ${u} units${u ? (d ? " in month two" : " immediately") : ""}</label>`).join("")}<div class="actions"><button id="seal" ${state.choice ? "" : "disabled"}>Commit and open the outcome</button></div></div>`
     );
   const a = await get("outcome"),
     c = choices.find((x) => x[0] === state.choice);
   return (
     title +
-    `<div class="paper"><span class="k">Your decision</span><h2>${c[1]}</h2></div><div class="split"><section><h2>What happened next</h2>${plot(a.months, [{ n: "Views", v: a.views }], "Observed readership. The buying decision followed the May 2017 observation.")}${evidence(a.evidence)}</section><section><h2>Your hypothetical shop</h2>${shopOutcome(c[2], c[3])}<div class="actions"><a href="#lab/${c[2]}/0/${c[3]}">Inspect this order in the ledger</a><button id="again">Try again</button></div></section></div>`
+    `<div class="paper"><span class="k">Your decision</span><h2>${c[1]}</h2></div><div class="split"><section><h2>What happened next</h2>${plot(a.months, [{ n: "Views", v: a.views }], "Observed readership. The buying decision followed the May 2017 observation.")}${evidence(a.evidence)}</section><section><h2>Your hypothetical shop</h2>${shopOutcome(c[2], c[3])}<div class="actions"><a href="#lab/${c[2]}/0/${c[3]}">Inspect this order in the ledger</a><button id="again">Try again</button><a href="#orders">Test different delivery times</a></div></section></div>`
   );
 }
 function research() {
   return (
     head(
       "Research desk",
-      "Behind the numbers",
+      "Sources and methods",
       "Follow a claim back to a dated source, a row of data or a calculation you can reproduce.",
     ) +
-    `<div class="split"><section><h2>Read the research</h2><a class="chapter" href="#case"><h3>Nintendo Switch · Readership and sales</h3></a>${[
+    `<div class="split"><section><h2>Read the research</h2><a class="chapter" href="brief.pdf"><h3>Analyst brief (PDF)</h3></a><a class="chapter" href="docs/order-policy.html"><h3>Order sizing under uncertainty</h3></a><a class="chapter" href="#case"><h3>Nintendo Switch · Readership and sales</h3></a>${[
       ["research-report", "What the archive shows"],
-      ["archive-method", "Reading an archive entry"],
+      ["archive-method", "How to read the archive"],
       ["evidence", "The evidence register"],
       ["twins-methodology", "How the matching works"],
-      ["twins-learning", "Learn Historical Twins"],
+      ["twins-learning", "A worked forecast"],
       ["finance", "How the shop makes money"],
-      ["landscape", "The idea and the working name"],
+      ["landscape", "Related projects and naming research"],
     ]
       .map(
         ([k, s]) =>
@@ -368,7 +369,7 @@ function research() {
       )
       .join(
         "",
-      )}</section><section><h2>Take the data with you</h2><a class="chapter" href="https://github.com/tannistha-kala/hype-ledger/archive/refs/heads/main.zip"><h3>Source code, tests and data · ZIP</h3></a><p>There are 2,697 observed topic-months. After excluding the affected air-fryer months, 2,665 are eligible for comparison.</p><div class="actions"><a class="btn" href="data/monthly.csv" download>Download the panel</a><a href="data/sources.json">Source register</a></div><div class="paper"><h2>About this edition</h2><p>Tannistha Kala’s independent, AI-assisted student project. The monthly records measure readership. A shop’s costs, demand and receipts are separate assumptions that you can change.</p></div><a href="media/credits.json">Photography credits</a></section></div>`
+      )}</section><section><h2>Data and code</h2><a class="chapter" href="https://github.com/tannistha-kala/hype-ledger/archive/refs/heads/main.zip"><h3>Source code, tests and data · ZIP</h3></a><p>There are 2,697 observed topic-months. After excluding the affected air-fryer months, 2,665 are eligible for comparison.</p><div class="actions"><a class="btn" href="data/monthly.csv" download>Download the panel</a><a href="data/sources.json">Source register</a><a href="docs/dictionary.html">Data dictionary</a><a href="data/orders.csv">Inventory scenarios</a></div><div class="paper"><h2>About this edition</h2><p>Tannistha Kala’s independent, AI-assisted student project. The monthly records measure readership. A shop’s costs, demand and receipts are separate assumptions that you can change.</p></div><a href="media/credits.json">Photography credits</a> · <a href="media/font-credits.json">Type credits</a></section></div>`
   );
 }
 async function render() {
@@ -379,13 +380,21 @@ async function render() {
     else a.removeAttribute("aria-current");
   });
   try {
-    let html;
+    let html, orders;
+    main.setAttribute("aria-busy", "true");
+    const timer = setTimeout(() => {
+      if (version === rev && main.getAttribute("aria-busy") === "true")
+        main.innerHTML =
+          '<p role="status" class="intro">Loading the research data…</p>';
+    }, 300);
     if (r === "archive") {
       [panel, metrics, ev] = await Promise.all(
         ["archive", "metrics", "evidence"].map(get),
       );
       if (id && topic(id)) {
         state.id = id;
+        state.period = "2016";
+        state.unit = "daily";
         state.group = "All";
         state.search = "";
       }
@@ -396,30 +405,51 @@ async function render() {
       );
       html = twins();
     } else if (r === "replay") html = await replay();
-    else if (r === "case") html = switchCase(await get("switch"));
+    else if (r === "orders") {
+      orders = await get("orders");
+      html = orderView();
+    } else if (r === "case") html = switchCase(await get("switch"));
     else if (r === "lab") html = shopView();
     else if (r === "research") html = research();
     else {
-      [panel, metrics] = await Promise.all(["archive", "metrics"].map(get));
+      [panel, metrics, tw] = await Promise.all(
+        ["archive", "metrics", "twins"].map(get),
+      );
       html = home();
     }
     if (version !== rev) return;
+    clearTimeout(timer);
+    main.removeAttribute("aria-busy");
     main.dataset.page = r || "home";
     main.innerHTML = html;
-    if (r === "archive") entry();
+    if (r === "archive") {
+      entry();
+      if (id && topic(id)) {
+        document.querySelector("#entry").scrollIntoView({ block: "start" });
+      }
+    }
+    if (r === "orders") initOrders(orders);
+    if (document.getElementById("curves")) initCover();
+    const title = main.querySelector("h1")?.textContent;
+    document.title = title ? title + " | Hype Ledger" : "Hype Ledger";
     if (r === "lab") initShop(location.hash.split("/").slice(1));
   } catch (e) {
-    main.innerHTML =
-      '<p class="paper">Unable to load this view. ' + esc(e.message) + "</p>";
+    if (rev === version) main.removeAttribute("aria-busy");
+    if (rev === version)
+      main.innerHTML =
+        '<div class="paper" role="alert">The data for this section could not load. Check your connection. <button id="retry">Try again</button></div>';
   }
 }
 main.addEventListener("change", (e) => {
   const n = e.target;
-  if (n.name === "decision") {
+  if (n.id === "sort-atlas")
+    document.getElementById("atlas-rows").innerHTML = atlasRows(n.value);
+  else if (n.name === "decision") {
     state.choice = n.value;
     document.querySelector("#seal").disabled = false;
   } else if (["id", "period", "unit", "group"].includes(n.id)) {
     state[n.id] = n.value;
+    if (n.id === "id") history.replaceState(null, "", "#archive/" + n.value);
     entry();
   } else if (["subject", "mode", "cut", "window"].includes(n.id)) {
     state[n.id] = n.value;
@@ -433,6 +463,13 @@ main.addEventListener("input", (e) => {
   }
 });
 main.addEventListener("click", (e) => {
+  const chosen = e.target.closest(".atlas .stripe");
+  if (chosen && chosen.hash === location.hash) {
+    e.preventDefault();
+    render();
+    return;
+  }
+  if (e.target.id === "retry") render();
   if (e.target.id === "seal" && state.choice) {
     state.sealed = true;
     render();
@@ -445,7 +482,22 @@ main.addEventListener("click", (e) => {
     window.scrollTo(0, 0);
   }
 });
+const menu = document.getElementById("menu");
+function showMenu(open) {
+  menu.setAttribute("aria-expanded", String(open));
+  menu.textContent = open ? "Close ×" : "Menu +";
+  document.querySelector(".mast").classList.toggle("open", open);
+}
+menu.onclick = () => showMenu(menu.getAttribute("aria-expanded") !== "true");
+document.querySelector("nav").addEventListener("click", () => showMenu(false));
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && menu.getAttribute("aria-expanded") === "true") {
+    showMenu(false);
+    menu.focus();
+  }
+});
 window.addEventListener("hashchange", () => {
+  showMenu(false);
   render();
   window.scrollTo(0, 0);
 });
@@ -464,12 +516,12 @@ function switchCase(rows) {
   return (
     head(
       "Commercial case study · Nintendo Switch",
-      "Readership fell. Sales climbed.",
+      "Nintendo Switch sales and readership",
       "From FY2018 to FY2020, annual views of the Nintendo Switch article fell 25.9%. Over those same two years, Nintendo’s annual hardware sell-in rose about 39.7%.",
     ) +
-    `<section class="split"><div><h2>Eight years on the same clock</h2>
-    <p><strong style="color:#5adfc4">━ Pageviews</strong> &nbsp; <strong style="color:#ffc06b">┄ Hardware sell-in</strong></p>${chart}</div>
-    <div class="paper"><div class="k">The buying decision</div><h2>Would you cut the order?</h2>
+    `<section class="split"><div><h2>Eight fiscal years, indexed to 2018</h2>
+    <p><strong style="color:#5adfc4">Pageviews (solid)</strong> &nbsp; <strong style="color:#ffc06b">Hardware sell-in (dashed)</strong></p>${chart}</div>
+    <div class="paper"><div class="k">Retail implications</div><h2>Would you cut the order?</h2>
     <p>A buyer following the article alone would have seen two consecutive declines. In that time Nintendo increased annual hardware sales from roughly 15 million to 21 million units.</p>
     <p>In FY2024 the signals reversed. Readership rose while hardware sales fell. Before changing an order, I’d check local weekly receipts, stockouts and units sold per store. None of those appears in a pageview count.</p></div></section>
     <section class="verdict"><h2>Three of seven annual changes went in opposite directions</h2>

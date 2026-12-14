@@ -1,0 +1,142 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Data dictionary · Hype Ledger</title><link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="../edition.css"><style>article{max-width:85ch;margin:30px auto}article h1{font-size:clamp(45px,5vw,80px)}article p{margin:12px 0}article table,pre{display:block;overflow:auto}article a{overflow-wrap:anywhere}</style></head><body><div class="shell"><header class="mast"><a class="logo" href="../index.html">Hype Ledger</a><a class="read" href="../index.html#research">All research</a></header><article><h1 id="data-dictionary">Data dictionary</h1>
+<p>Each download has its own unit of observation. Blank readership cells
+represent unavailable or excluded data. They carry no assumption about
+how much interest a product received that month.</p>
+<h2 id="article-records">Article records</h2>
+<p><a href="../data/monthly.csv">Monthly panel</a> has 2,880 rows, one
+for every pairing of a selected article and a calendar month from
+January 2016 through December 2025.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Field</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>id</td>
+<td>Stable project key, also used in the <a
+href="../data/topics.csv">topic list</a></td>
+</tr>
+<tr class="even">
+<td>article</td>
+<td>English Wikipedia title used in the API call</td>
+</tr>
+<tr class="odd">
+<td>month</td>
+<td>Calendar month, YYYY-MM, UTC</td>
+</tr>
+<tr class="even">
+<td>raw_views</td>
+<td>Wikimedia’s returned user pageviews across access channels,
+worldwide</td>
+</tr>
+<tr class="odd">
+<td>views_per_day</td>
+<td>Monthly count divided by the calendar days in that month, when
+eligible</td>
+</tr>
+<tr class="even">
+<td>status</td>
+<td>2,665 comparable, 183 unobserved and 32 excluded_after_merge</td>
+</tr>
+</tbody>
+</table>
+<p>The Air fryer article merged in May 2023. All 32 subsequent monthly
+slots including May retain the returned raw values but exclude the daily
+rate. Months in which a new article first appeared can be partial. <a
+href="../data/sources.json">Source URLs and checksums</a> document the
+extract.</p>
+<h2 id="readership-forecasts">Readership forecasts</h2>
+<p>The <a href="../data/backtest-6.csv">six-month</a> and <a
+href="../data/backtest-12.csv">twelve-month</a> files each contain 278
+eligible one-month forecasts. All level and forecast columns measure
+average daily pageviews.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Field</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>id, origin, target</td>
+<td>Article key, last month visible to the model and following
+month</td>
+</tr>
+<tr class="even">
+<td>actual</td>
+<td>Target month’s observed rate</td>
+</tr>
+<tr class="odd">
+<td>level</td>
+<td>Mean daily rate across the input months, with equal weight per
+month</td>
+</tr>
+<tr class="even">
+<td>one, three</td>
+<td>Forecast from the closest historical match and the median forecast
+from three matches</td>
+</tr>
+<tr class="odd">
+<td>last, seasonal</td>
+<td>Rate in the origin month and rate twelve months before the
+target</td>
+</tr>
+</tbody>
+</table>
+<p>For each row, divide the absolute difference between the forecast and
+actual by level. Average these ratios to obtain the reported error. The
+two input windows have different denominators.</p>
+<h2 id="nintendo-switch">Nintendo Switch</h2>
+<p>The <a href="../data/switch.csv">annual comparison</a> uses eight
+fiscal years. The year field names the March year-end. Views sum the
+preceding April through that March. Sell_in_m represents the difference
+in rounded cumulative worldwide hardware sell-in, in millions of units.
+Direction compares the signs of the two annual changes. The first year
+establishes a base.</p>
+<h2 id="inventory-policy">Inventory policy</h2>
+<p><a href="../data/orders.csv">Order outcomes</a> has one row for each
+of the 181 quantities in each of 12 hypothetical cases. Money fields
+ending in _cents use integer US cents.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Field</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>order_units</td>
+<td>Quantity paid for in month one, from 0 to 180</td>
+</tr>
+<tr class="even">
+<td>month_one_demand</td>
+<td>Starting demand in units, set to 30, 55 or 80</td>
+</tr>
+<tr class="odd">
+<td>lead_months</td>
+<td>Months from payment to delivery, from 0 to 3</td>
+</tr>
+<tr class="even">
+<td>profit_cents</td>
+<td>Four-month operating profit after fees, cost of sales and
+marketing</td>
+</tr>
+<tr class="odd">
+<td>best_units, best_profit_cents</td>
+<td>Smallest quantity maximising profit in this case and the resulting
+profit</td>
+</tr>
+<tr class="even">
+<td>regret_cents</td>
+<td>Best profit in this case less the profit from this row’s order</td>
+</tr>
+</tbody>
+</table>
+<p>See the <a href="order-policy.html">worked example</a> for the decision
+rule and a complete cash reconciliation.</p>
+</article></div></body></html>
