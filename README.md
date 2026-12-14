@@ -1,26 +1,49 @@
 # Hype Ledger
 
-[Open the website](https://tannistha-kala.github.io/hype-ledger/) · [Nintendo case](https://tannistha-kala.github.io/hype-ledger/#case) · [Methods](docs/twins-methodology.md)
+**[Open Hype Ledger](https://tannistha-kala.github.io/hype-ledger/) · [Read the two-page brief](https://tannistha-kala.github.io/hype-ledger/brief.pdf) · [Test an order](https://tannistha-kala.github.io/hype-ledger/#orders)**
 
-How much does a spike in attention tell a buyer about the next order? This independent, AI-assisted student project by Tannistha Kala separates three questions.
+How much stock should a retailer commit to a craze when the shipment could arrive after the peak?
 
-* **Attention.** A Python pipeline follows 24 English Wikipedia articles from 2016 through 2025. Historical Twins tests one-month readership forecasts on 278 eligible observations per lookback. With a twelve-month window, the median of three matches scored 20.18% scaled error against 22.20% for carrying forward the last observation. With six months the simpler forecast won.
-* **Sales.** Across eight full fiscal years, Switch hardware sell-in and article views changed in opposite directions three times. See [the joined data](dist/data/switch.csv), [Nintendo’s cumulative figures on page 22](https://www.nintendo.co.jp/ir/pdf/2026/261106e.pdf#page=22) and [the calculation](scripts/commercial.py).
-* **Profit.** A four-month model tracks inventory, receipts and cash. Try changing delivery time on the same order. Demand is a scenario input. No pageview is converted into a sale.
+This independent, AI-assisted research project by Tannistha Kala combines a decade of English Wikipedia data, a commercial case study and a four-month inventory model. Each answers a different part of the buying decision.
 
-## Run locally
+## Three findings worth checking
 
-Use Python 3.12 and Node.js 22 or newer for the browser parity tests. From the repository root run:
+* **A forecast can lose to a simple rule.** Across 278 eligible one-month forecasts, a three-match approach had 20.18% scaled error with twelve months of history, compared with 22.20% for repeating the latest reading. With six months the simpler method won. [Inspect the backtest](docs/twins-methodology.md).
+* **Attention and sales diverged.** From FY2018 to FY2020, Nintendo Switch pageviews fell 25.9% while annual hardware sell-in rose roughly 39.7%. The two measures moved in opposite directions in three of seven annual comparisons. [Check the fiscal years](dist/data/switch.csv) against [Nintendo’s cumulative figures on page 22](https://www.nintendo.co.jp/ir/pdf/2026/261106e.pdf#page=22).
+* **The loss budget changes the order.** On hypothetical terms, a $600 shop that can tolerate a $100 loss selects 96 units. Accepting up to $154 allows 146. The model evaluates 181 quantities across twelve cases using a minimax regret rule. [Reconcile the cash by hand](https://tannistha-kala.github.io/hype-ledger/docs/order-policy.html).
+
+## Research design
+
+~~~mermaid
+flowchart LR
+    A[Wikimedia responses] --> B[Checked monthly panel]
+    B --> C[Retention and historical matches]
+    B --> D[April to March totals]
+    E[Nintendo fiscal disclosures] --> F[Commercial comparison]
+    D --> F
+    G[Hypothetical retail terms] --> H[Cash and inventory ledger]
+    H --> I[Order policy under loss limits]
+    C --> J[Static research site]
+    F --> J
+    I --> J
+~~~
+
+The sample is retrospective. Wikipedia counts visits, including repeat views. It cannot identify buyers. Nintendo sell-in includes sales to partners who may still hold stock. No pageview feeds the shop demand assumption. There are no probability estimates or claims of realised commercial returns.
+
+[Data dictionary](https://tannistha-kala.github.io/hype-ledger/docs/dictionary.html) · [Sources](https://tannistha-kala.github.io/hype-ledger/docs/evidence.html) · [Research report](https://tannistha-kala.github.io/hype-ledger/docs/research-report.html) · [Financial equations](docs/finance.md) · [Release notes](PROJECT_LOG.md)
+
+## Run and test
+
+The calculation pipeline uses the Python standard library. Tests also use Node.js to compare JavaScript and Python. From the repository root run the following commands with Python 3.12 and Node.js 22 or newer.
 
 ~~~sh
 python -m unittest discover -s tests -v
-python scripts/package_source.py
 python -m http.server 8000 --directory dist
 ~~~
 
-Visit http://localhost:8000. Static hosts can serve dist directly.
+Open http://localhost:8000. The 19 tests include all 2,172 case profits, every selectable loss limit and full ledger checks. The static website ships with the computed data, local fonts and illustrations. See dist/media for asset attribution and licenses.
 
-## Reproduce the data offline
+## Reproduce the calculations offline
 
 ~~~sh
 python scripts/build_archive.py
@@ -28,8 +51,13 @@ python scripts/build_metrics.py
 python ledger/twins.py
 python scripts/robustness.py
 python scripts/commercial.py
+python -m ledger.orders
 ~~~
 
-Cached Wikimedia responses and receipts live in data/raw. The archive build checks their hashes. To rebuild articles after editing the Markdown, install Pandoc and run python scripts/render_docs.py. Repackage after edits with python scripts/package_source.py.
+The archive checks hashes against acquisition receipts in data/raw. To refresh the source responses, first read scripts/acquire.py and keep the current snapshot separate from any new data vintage.
 
-Read the [source register](docs/evidence.md), [forecast limitations](docs/twins-methodology.md) and [inventory equations](docs/finance.md). Image and font credits and licenses are in dist/media. The selected sample is retrospective. Forecast performance may change on new titles or dates.
+## Optional publication checks
+
+* Run `python scripts/render_docs.py` with Pandoc installed to rebuild articles from Markdown.
+* Use Python Playwright 1.62.0 with Chromium for `python scripts/check_site.py` and `python scripts/brief.py`. Set CHROMIUM to the browser executable path if needed. The former checks navigation and the main interactions at six viewport widths. The latter regenerates the PDF, whose prose and tables should be reviewed if the inputs change.
+* GitHub Pages serves the root of the gh-pages branch. The published tree matches dist on main. After review, publish the contents of dist to that branch. The data acquisition scripts and raw cache stay on main.

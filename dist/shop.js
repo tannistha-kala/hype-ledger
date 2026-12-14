@@ -186,7 +186,7 @@
   }
   function shopView() {
     return `<section class="intro"><div class="k">A four-month inventory experiment</div>
-      <h1>The cost of <em>hype.</em></h1>
+      <h1>Four-month inventory simulator</h1>
       <p class="lead">Change the purchase order, delivery date or selling price to see exactly when cash gets tied up and how much you recover.</p></section>
       <section class="split" aria-label="Launch simulator"><div>
       <h2>Your shop</h2><p>Enter a hypothetical order in US dollars. Demand is an independent estimate in units.</p>
@@ -418,7 +418,7 @@
         more.replaceChildren();
       }
     }
-    const [order, lead, delay = 0] = params.map(Number);
+    const [order, lead, delay = 0, demand] = params.map(Number);
     if (
       Number.isInteger(order) &&
       order >= 0 &&
@@ -430,6 +430,8 @@
       delay >= 0 &&
       delay <= 3
     ) {
+      if (Number.isInteger(demand) && demand >= 0 && demand <= 10000)
+        form.elements.namedItem("demand").value = demand;
       form.elements.namedItem("order").value = order;
       form.elements.namedItem("lead").value = lead;
       form.elements.namedItem("delay").value = delay;

@@ -1,0 +1,155 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>One order, twelve possible outcomes · Hype Ledger</title><link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="../edition.css"><style>article{max-width:85ch;margin:30px auto}article h1{font-size:clamp(45px,5vw,80px)}article p{margin:12px 0}article table,pre{display:block;overflow:auto}article a{overflow-wrap:anywhere}</style></head><body><div class="shell"><header class="mast"><a class="logo" href="../index.html">Hype Ledger</a><a class="read" href="../index.html#research">All research</a></header><article><h1 id="one-order-twelve-possible-outcomes">One order, twelve possible
+outcomes</h1>
+<p>A small retailer has $600. A supplier charges $3 per unit and
+marketing costs $60 if the shop places an order. That leaves room for
+180 units. Including the option to pass, the buyer can choose among 181
+quantities.</p>
+<h2 id="which-risk-matters">Which risk matters?</h2>
+<p>Two things can go wrong. Unsold stock can lose money. A timid order
+can sell out so early that the shop misses an unusually strong month. A
+<strong>loss limit</strong> controls the first risk.
+<strong>Regret</strong> measures the second, as well as the cost of
+buying too much.</p>
+<p>For each combination of initial demand (30, 55 or 80 units) and
+delivery delay (zero through three months), Python runs the <a
+href="finance.html">cash ledger</a> for every order size. The 12 cases are
+deliberately chosen stress tests with no assigned odds. Revenue excludes
+unmet demand. There are no backorders.</p>
+<ol type="1">
+<li>Calculate the best cash-feasible profit in each case, as if the shop
+knew what was coming.</li>
+<li>Subtract the profit of each order from that benchmark in the same
+case. This difference is regret, measured in dollars.</li>
+<li>Exclude orders that lose more than the buyer allows in any of the
+twelve cases.</li>
+<li>Compare the largest regret of each surviving order. Pick the
+smallest of those values. If two quantities tie, use the lower one.</li>
+</ol>
+<p>The benchmark has the same $600 budget. It can choose a different
+quantity for each known outcome, while the real decision must work
+across all twelve. A loss limit is a scenario constraint, never a
+guarantee about untested outcomes.</p>
+<h2 id="why-the-answer-changes">Why the answer changes</h2>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: right;">Allowed loss</th>
+<th style="text-align: right;">Units selected</th>
+<th style="text-align: right;">Upfront cash</th>
+<th style="text-align: right;">Worst profit</th>
+<th style="text-align: right;">Best profit</th>
+<th style="text-align: right;">Largest regret</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">$0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">$0</td>
+<td style="text-align: right;">$0</td>
+<td style="text-align: right;">$0</td>
+<td style="text-align: right;">$750</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">$50</td>
+<td style="text-align: right;">52</td>
+<td style="text-align: right;">$216</td>
+<td style="text-align: right;">−$50</td>
+<td style="text-align: right;">$174</td>
+<td style="text-align: right;">$576</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">$100</td>
+<td style="text-align: right;">96</td>
+<td style="text-align: right;">$348</td>
+<td style="text-align: right;">−$99</td>
+<td style="text-align: right;">$372</td>
+<td style="text-align: right;">$378</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">$150</td>
+<td style="text-align: right;">142</td>
+<td style="text-align: right;">$486</td>
+<td style="text-align: right;">−$149</td>
+<td style="text-align: right;">$579</td>
+<td style="text-align: right;">$171</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">No ceiling</td>
+<td style="text-align: right;">146</td>
+<td style="text-align: right;">$498</td>
+<td style="text-align: right;">−$154</td>
+<td style="text-align: right;">$597</td>
+<td style="text-align: right;">$154</td>
+</tr>
+</tbody>
+</table>
+<p>The default $100 ceiling is a teaching example. Raising it to $154
+admits the least-regret order, 146 units. Further increases leave that
+choice unchanged.</p>
+<h2 id="check-the-99-loss-by-hand">Check the $99 loss by hand</h2>
+<p>Assume demand begins at 30 units and declines 25% each month. The
+exact monthly path, rounded down after compounding, is 30, 22, 16 and
+12. A three-month wait leaves only the final 12 customers. Of the 84
+remaining units, 25 sell at clearance and 59 go to a bulk buyer.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Cash item</th>
+<th>Calculation</th>
+<th style="text-align: right;">Amount</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Regular receipts</td>
+<td>12 × $8</td>
+<td style="text-align: right;">$96.00</td>
+</tr>
+<tr class="even">
+<td>Clearance receipts</td>
+<td>25 × $4.50</td>
+<td style="text-align: right;">$112.50</td>
+</tr>
+<tr class="odd">
+<td>Bulk recovery</td>
+<td>59 × $1</td>
+<td style="text-align: right;">$59.00</td>
+</tr>
+<tr class="even">
+<td>Retail fees</td>
+<td>37 × $0.50</td>
+<td style="text-align: right;">−$18.50</td>
+</tr>
+<tr class="odd">
+<td>Purchase and marketing</td>
+<td>96 × $3 + $60</td>
+<td style="text-align: right;">−$348.00</td>
+</tr>
+<tr class="even">
+<td>Operating profit</td>
+<td>Total</td>
+<td style="text-align: right;"><strong>−$99.00</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Opening cash of $600 falls to $252, then closes at $501. Buying 100
+units would lose $104 in the same case. With immediate delivery and
+demand starting at 80 units, buying 180 earns $750, compared with $372
+for 96 units. The $378 gap is the selected order’s largest regret.</p>
+<h2 id="reproduce-the-decision">Reproduce the decision</h2>
+<p>Run <code>python -m ledger.orders</code> from the repository root.
+The <a href="../data/orders.csv">result file</a> contains 2,172 rows,
+one per order, starting demand and delay. Money columns use cents. In a
+spreadsheet, group by order, take the minimum profit and maximum regret,
+then filter and sort using the rules above.</p>
+<p>Changing the first-month demand cases in
+<code>ledger/orders.py</code> changes the set of futures. Other changes
+worth testing include the clearance share and fee in
+<code>ledger/finance.py</code>. Update the corresponding browser
+defaults, labels and tests when changing the published assumptions.</p>
+<p>The <a href="../index.html#orders">interactive model</a> uses fixed
+prices and a single prepaid order. The <a
+href="../index.html#lab">simulator</a> permits a second purchase and
+different terms. Its edits apply only to the simulator.</p>
+</article></div></body></html>
