@@ -30,7 +30,7 @@ with sync_playwright() as s:
         p.wait_for_selector(f'main[data-page="{route.split("/")[0]}"] h1')
         p.evaluate('document.fonts.ready')
 
-    for width in [320, 390, 768, 820, 1024, 1440]:
+    for width in [320, 360, 390, 430, 750, 768, 781, 820, 981, 1024, 1151, 1280, 1440, 1920]:
         p.set_viewport_size({'width': width, 'height': 840})
         for page in ['home', 'orders', 'lab', 'archive', 'replay', 'case', 'twins', 'research']:
             go(page)
@@ -39,6 +39,8 @@ with sync_playwright() as s:
         print('Checked', width, flush=True)
 
     go('home')
+    p.click('.spinner')
+    assert 'rotate(' in p.locator('.spinner').get_attribute('style')
     assert p.locator('#readout b').all_text_contents() == ['63.5%', '32.4%', '7.8%']
     assert p.locator('#compare option').count() == 48
     p.select_option('#compare','crocs')
@@ -51,6 +53,8 @@ with sync_playwright() as s:
     p.click('#readout a:first-child')
     p.wait_for_selector('#entry h2')
     assert p.inner_text('#entry h2') == 'AirPods'
+    p.locator('.chartProbe').press('End')
+    assert '2025-12' in p.inner_text('.plotValue')
     p.click('details.atlas summary')
     p.select_option('#sort-atlas','ret')
     assert p.locator('.atlas .stripe').count() == 50
@@ -76,11 +80,20 @@ with sync_playwright() as s:
     assert p.input_value('[name=demand]') == '30'
     assert '-$99.00' in p.inner_text('#hl-shop-accounts')
     go('replay')
-    p.locator('input[name=decision]').first.check()
-    p.click('#seal')
-    p.wait_for_selector('#again')
-    p.click('#again')
-    p.wait_for_selector('#seal')
+    for choice in ['pilot','full','wait','bulk','pass']:
+        p.locator(f'input[value="{choice}"]').check()
+        p.click('#seal')
+        p.wait_for_selector('#again')
+        assert 'Closing cash' in p.inner_text('.statement')
+        if choice=='full':
+            assert '$390.00' in p.inner_text('.bottomline')
+            assert '$990.00' in p.inner_text('.bottomline')
+        if choice=='wait':
+            assert 'month two' in p.inner_text('.intro')
+        if choice=='bulk':
+            assert '$210.00' in p.inner_text('.statement')
+        p.click('#again')
+        p.wait_for_selector('#seal')
     p.set_viewport_size({'width': 390, 'height': 844})
     p.click('#menu')
     p.locator('nav a[href="#twins"]').click()

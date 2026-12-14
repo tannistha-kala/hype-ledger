@@ -185,9 +185,9 @@
     );
   }
   function shopView() {
-    return `<section class="intro"><div class="k">A four-month inventory experiment</div>
-      <h1>Four-month inventory simulator</h1>
-      <p class="lead">Change the purchase order, delivery date or selling price to see exactly when cash gets tied up and how much you recover.</p></section>
+    return `<section class="intro"><div class="k">The cash ledger</div>
+      <h1>Inventory simulator</h1>
+      <p class="lead">Change the order, delivery date or selling price to see how cash moves through the shop over four months.</p></section>
       <section class="split" aria-label="Launch simulator"><div>
       <h2>Your shop</h2><p>Enter a hypothetical order in US dollars. Demand is an independent estimate in units.</p>
       <form id="hl-shop-form"><div class="fields">${fields.slice(0, 6).map(inputField).join("")}</div>
@@ -447,40 +447,37 @@
   }
   function shopOutcome(order, delay = 0) {
     const r = simulate({ ...defaultTerms, order, delay });
-    return (
-      "<p><strong>Hypothetical four-month shop result: " +
-      money(r.profit) +
-      " operating profit.</strong> " +
-      "The shop sells " +
-      num(r.full) +
-      " units at full price, " +
-      num(r.marked) +
-      " at clearance and " +
-      num(r.bulk) +
-      " in bulk. " +
-      "Revenue is " +
-      money(r.revenue) +
-      ", inventory cost charged to sales is " +
-      money(r.cogs) +
-      ", selling fees are " +
-      money(r.fees) +
-      " and marketing costs " +
-      money(r.marketing) +
-      ". It closes with " +
-      money(r.cash) +
-      " cash." +
-      (r.shortfall
-        ? " The order requires " + money(r.shortfall) + " in extra funding."
-        : "") +
-      "</p>" +
-      '<p class="sub">Assumptions: $600 opening cash, $3 purchase cost, $8 full price, $0.50 retail selling fee, $60 marketing on the first purchase. First-month demand is 55 units and falls 25% each month. At exit, 30% of leftover units sell for $4.50 and the rest recover $1 each. Supplier lead is zero. These cash flows are fictional.</p>'
-    );
+    const item = (label, value) =>
+      `<div><dt>${label}</dt><dd>${value}</dd></div>`;
+    return `<div class="statement">
+      <div class="statementHead">Hype Ledger</div>
+      <p>Simulated result · Four months</p>
+      <dl>
+        ${item("Units ordered", num(order))}
+        ${item("Sold at full price", num(r.full))}
+        ${item("Clearance", num(r.marked))}
+        ${item("Bulk sale", num(r.bulk))}
+      </dl>
+      <dl>
+        ${item("Total revenue", money(r.revenue))}
+        ${item("Inventory cost", money(-r.cogs))}
+        ${item("Selling fees", money(-r.fees))}
+        ${item("Marketing", money(-r.marketing))}
+      </dl>
+      <dl class="bottomline">
+        ${item("Operating profit", '<b class="' + (r.profit < 0 ? "negative" : "positive") + '">' + money(r.profit) + "</b>")}
+        ${item("Closing cash", money(r.cash))}
+      </dl>
+      ${r.shortfall ? `<p class="negative">This order needs ${money(r.shortfall)} beyond the opening budget.</p>` : ""}
+    </div>
+    <details><summary>Shop assumptions</summary><p class="sub">Opening cash is $600. Each unit costs $3 and sells for $8 with a $0.50 fee per retail sale. Marketing costs $60 on the first purchase. Demand starts at 55 units and falls by 25% per month. At exit, 30% of leftovers sell for $4.50 and the rest recover $1 each. Delivery is immediate. These cash flows are hypothetical.</p></details>`;
   }
   Object.assign(globalThis, {
     shopView,
     initShop,
     shopOutcome,
-    launchCase: (order, lead) => simulate({ ...defaultTerms, order, lead }),
+    launchCase: (order, lead, delay = 0) =>
+      simulate({ ...defaultTerms, order, lead, delay }),
   });
   if (typeof module !== "undefined" && module.exports)
     module.exports = {

@@ -14,13 +14,13 @@ orders = json.loads((DIST / "data/orders.json").read_text())
 
 def chart():
     pieces = ['<svg viewBox="0 0 674 189" width="100%">',
-              '<rect x="221" y="12" width="90" height="145" fill="#e2ebe9"/>']
+              '<rect x="221" y="12" width="90" height="145" fill="#efe4cb"/>']
     for tick in range(0, 101, 25):
         y = 157 - 1.45*tick
-        pieces.append(f'<path stroke="#c6cbcc" d="M41 {y}H581"/><text x="35" y="{y+4}" text-anchor="end">{tick}%</text>')
+        pieces.append(f'<path stroke="#c9c2b6" d="M41 {y}H581"/><text x="35" y="{y+4}" text-anchor="end">{tick}%</text>')
     for i in range(0, 13, 2):
         pieces.append(f'<text x="{41+45*i}" y="176" text-anchor="middle">{i or "Peak"}</text>')
-    for key, color, label in [('airpods','#007361','AirPods'),('bubble','#945300','Bubble tea'),('spinner','#be3625','Spinner')]:
+    for key, color, label in [('airpods','#105f68','AirPods'),('bubble','#945300','Bubble tea'),('spinner','#be3625','Spinner')]:
         m = metrics[key]['2016']
         t = next(t for t in data['topics'] if t['id'] == key)
         pts = [(41+45*j,157-145*v/m['peak']) for j,v in enumerate(t['daily'][m['index']:m['index']+13])]
@@ -33,7 +33,7 @@ def chart():
 
 
 def banner(page):
-    return f'<header><strong>HYPE LEDGER</strong><span>Tannistha Kala &nbsp; / &nbsp; Consumer research &nbsp; / &nbsp; December 2026</span></header><footer><a href="{base}">tannistha-kala.github.io/hype-ledger</a><span>Analyst brief &nbsp; {page} / 2</span></footer>'
+    return f'<header><strong><img src="media/mark.svg" style="margin-top:-6px" width="27" alt="">Hype Ledger</strong><span>Tannistha Kala &nbsp; / &nbsp; Consumer research &nbsp; / &nbsp; December 2026</span></header><footer><a href="{base}">tannistha-kala.github.io/hype-ledger</a><span>Analyst brief &nbsp; {page} / 2</span></footer>'
 
 
 def policies():
@@ -48,26 +48,26 @@ def policies():
 
 style = """<style>
 @page{size:A4;margin:0}
-@font-face{font-family:T;src:url(media/title.woff2);font-weight:700}
+@font-face{font-family:T;src:url(media/newsreader.woff2);font-weight:200 800}
 @font-face{font-family:D;src:url(media/dm-sans.woff2);font-weight:100 900}
 *{box-sizing:border-box}
-body{margin:0;font:14px/1.36 D,sans-serif;color:#191f23;font-variant-numeric:tabular-nums}
+body{margin:0;font:14px/1.36 D,sans-serif;color:#251f1b;background:#f7f4eb;font-variant-numeric:tabular-nums}
 section{position:relative;width:210mm;height:296mm;padding:12mm 15mm 13mm;break-after:page}
 section:last-child{break-after:auto}
 header,footer{display:flex;justify-content:space-between;align-items:center;font-size:13px}
 header{border-bottom:2px solid;padding-bottom:9px}
-header strong{font:700 34px/1 T;color:#c43724;letter-spacing:-.4px}
+header strong{font:720 28px/1 T;letter-spacing:-1px;display:flex;align-items:center;gap:8px;padding-top:5px}
 footer{position:absolute;left:15mm;right:15mm;bottom:10mm;border-top:1px solid;padding-top:8px}
-h1,h2{font:700 46px/1 T;letter-spacing:-.4px;margin:20px 0 10px}
-h2{font-size:26px;margin:16px 0 7px}
+h1,h2{font:560 37px/1.05 T;letter-spacing:-1.2px;margin:23px 0 8px}
+h2{font-size:24px;margin:17px 0 6px;letter-spacing:-.6px}
 p{margin:7px 0 10px}
 .lead{font-size:16px;line-height:1.4}
 figcaption,.small{font-size:13px;line-height:1.38;color:#39474b}
 svg{display:block;margin-top:8px;font-size:13px}
 a{color:#00685a;text-underline-offset:2px}
 table{border-collapse:collapse;width:100%;text-align:right;font-size:14px;margin:12px 0 10px}
-td,th{padding:8px 7px;border-bottom:1px solid #bbc6c8}th{background:#182126;color:white;font-weight:600}
-td:first-child,th:first-child{text-align:left}tr.focus,tbody tr:nth-child(3){background:#dcece8;font-weight:700}
+td,th{padding:8px 7px;border-bottom:1px solid #bbc6c8}th{background:#391919;color:white;font-weight:600}
+td:first-child,th:first-child{text-align:left}tr.focus,tbody tr:nth-child(3){background:#e0eae0;font-weight:700}
 .columns{display:grid;grid-template-columns:1fr 1fr;gap:28px}
 .note{border-left:3px solid #bd3d25;padding-left:13px;margin-top:18px}
 </style>"""
@@ -81,7 +81,7 @@ report=f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><base href
 <p>Average daily English Wikipedia views, expressed as a share of each article’s own high.</p>
 {chart()}
 <figcaption>Months since peak. Over months four to six, shaded above, AirPods retained 63.5%, bubble tea 32.4% and fidget spinners 7.8%. The three articles peaked in different years.</figcaption>
-<h2>What a buyer would have missed</h2>
+<h2>What a buyer could have missed</h2>
 <p>The fidget spinner article drew 2.31 million views in May 2017. By July, its daily rate was down to 36.8% of May’s. NPD later put the wider fidget toy category’s sales peak at the end of June. A supplier who missed that month faced a very different market.</p>
 <p>Nintendo provides a longer test. Between FY2018 and FY2020, annual Switch article views fell 25.9% while annual hardware sell-in rose from roughly 15.05 million to 21.03 million units. In three of seven annual comparisons, the measures moved in opposite directions. Sell-in includes shipments to retailers and direct sales. It cannot tell us what a particular shop sold.</p>
 <h2>Could similar histories improve a readership forecast?</h2>

@@ -59,5 +59,5 @@ The archive checks hashes against acquisition receipts in data/raw. To refresh t
 ## Optional publication checks
 
 * Run `python scripts/render_docs.py` with Pandoc installed to rebuild articles from Markdown.
-* Use Python Playwright 1.62.0 with Chromium for `python scripts/check_site.py` and `python scripts/brief.py`. Set CHROMIUM to the browser executable path if needed. The former checks navigation and the main interactions at six viewport widths. The latter regenerates the PDF, whose prose and tables should be reviewed if the inputs change.
+* Use Python Playwright 1.62.0 with Chromium for `python scripts/check_site.py` and `python scripts/brief.py`. Set CHROMIUM to the browser executable path if needed. The former checks navigation and the main interactions at fourteen viewport widths. The latter regenerates the PDF, whose prose and tables should be reviewed if the inputs change.
 * GitHub Pages serves the root of the gh-pages branch. The published tree matches dist on main. After review, publish the contents of dist to that branch. The data acquisition scripts and raw cache stay on main.

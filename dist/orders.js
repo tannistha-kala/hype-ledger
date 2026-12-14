@@ -1,6 +1,6 @@
 "use strict";
 function orderView() {
-  return `<section class="intro"><h1>How many units would you buy?</h1>
+  return `<section class="intro"><div class="k">Order strategy</div><h1>How much stock can you risk?</h1>
 <p class="lead">A shop has $600 and one chance to order. Sales could start strong or stall, and the shipment might take three months. Set the most you can afford to lose. Then see what you give up for that protection.</p></section>
 <section class="split policy">
 <div><h2>Choose a loss limit</h2>
