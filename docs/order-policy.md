@@ -17,13 +17,13 @@ The benchmark has the same $600 budget. It can choose a different quantity for e
 
 ## Why the answer changes
 
-| Allowed loss | Units selected | Upfront cash | Worst profit | Best profit | Largest regret |
+| Allowed loss | Units selected | Upfront cash | Worst loss | Best profit | Largest regret |
 |---:|---:|---:|---:|---:|---:|
 | $0 | 0 | $0 | $0 | $0 | $750 |
-| $50 | 52 | $216 | −$50 | $174 | $576 |
-| $100 | 96 | $348 | −$99 | $372 | $378 |
-| $150 | 142 | $486 | −$149 | $579 | $171 |
-| No ceiling | 146 | $498 | −$154 | $597 | $154 |
+| $50 | 52 | $216 | $50 | $174 | $576 |
+| $100 | 96 | $348 | $99 | $372 | $378 |
+| $150 | 142 | $486 | $149 | $579 | $171 |
+| No ceiling | 146 | $498 | $154 | $597 | $154 |
 
 The default $100 ceiling is a teaching example. Raising it to $154 admits the least-regret order, 146 units. Further increases leave that choice unchanged.
 
@@ -36,9 +36,9 @@ Assume demand begins at 30 units and declines 25% each month. The exact monthly 
 | Regular receipts | 12 × $8 | $96.00 |
 | Clearance receipts | 25 × $4.50 | $112.50 |
 | Bulk recovery | 59 × $1 | $59.00 |
-| Retail fees | 37 × $0.50 | −$18.50 |
-| Purchase and marketing | 96 × $3 + $60 | −$348.00 |
-| Operating profit | Total | **−$99.00** |
+| Less retail fees | 37 × $0.50 | $18.50 |
+| Less purchase and marketing costs | 96 × $3 + $60 | $348.00 |
+| Operating loss | Total | **$99.00** |
 
 Opening cash of $600 falls to $252, then closes at $501. Buying 100 units would lose $104 in the same case. With immediate delivery and demand starting at 80 units, buying 180 earns $750, compared with $372 for 96 units. The $378 gap is the selected order’s largest regret.
 

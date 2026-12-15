@@ -2,7 +2,7 @@
 
 Imagine one article gets 10 and then 20 pageviews per day on average. Another gets 50 and then 100. Five times as many views, exactly the same doubling. Divide each curve by its own mean, 15 for the first and 75 for the second. Both become roughly 0.667 and 1.333. Their distance is zero. That tells you something about how readership changed. It says nothing about how much either business made.
 
-What if a third article stayed flat at 20? Its scaled values are 1 and 1. The gaps from the first article are roughly −0.333 and +0.333. Squaring stops them cancelling, averaging gives each month equal weight, and taking the square root returns the answer to relative-level units. The distance is 0.333. It isn’t a 33% chance of anything.
+What if a third article stayed flat at 20? Its scaled values are 1 and 1. The first article sits about 0.333 below the flat line in month one and 0.333 above it in month two. Squaring stops them cancelling, averaging gives each month equal weight, and taking the square root returns the answer to relative-level units. The distance is 0.333. It isn’t a 33% chance of anything.
 
 At a terminal in the project folder, start `python` or, on Windows, `py -3.12`. Try these lines.
 
@@ -43,7 +43,7 @@ Look up a case where the three donors lose to carrying forward the previous read
 
 ## Results from the archived cohort
 
-For June 2018, the closest as-of match to the fidget-spinner article was Pokémon Go in July–December 2017. Their endpoint changes were approximately −56.8% and −49.6%. Their scaled RMSE was 0.056. Moving the spinner cutoff back to June 2017 leaves too few observed months for a match.
+For June 2018, the closest as-of match to the fidget-spinner article was Pokémon Go in the second half of 2017. Over their respective six months, daily views fell by about 56.8% for fidget spinners and 49.6% for Pokémon Go. Their scaled RMSE was 0.056. Moving the spinner cutoff back to June 2017 leaves too few observed months for a match.
 
 | Query window | Eligible cases | One donor | Median of three | Last month | Same month last year |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -61,9 +61,9 @@ A larger archive changes two things. There are more histories to match against a
 | History | Targets | Cases | Three matches from 24 | Three matches from 50 | Last month |
 | --- | --- | ---: | ---: | ---: | ---: |
 | Six months | Original 24 | 278 | 21.97% | 22.41% | 21.52% |
-| Six months | Added 26 | 311 | — | 23.57% | 21.72% |
+| Six months | Added 26 | 311 | Outside original sample | 23.57% | 21.72% |
 | Twelve months | Original 24 | 278 | 20.18% | 20.75% | 22.20% |
-| Twelve months | Added 26 | 311 | — | 25.93% | 22.52% |
+| Twelve months | Added 26 | 311 | Outside original sample | 25.93% | 22.52% |
 
 With twelve months of inputs, adding more candidate histories made the model a little worse on the same cases. It still won on the original 24. The reversal came when the new titles entered the test. A fresh sample would be needed to tell whether the result holds more broadly.
 

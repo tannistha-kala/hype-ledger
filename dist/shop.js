@@ -28,7 +28,7 @@
     ["delay", "Months before ordering", 3],
     ["lead", "Supplier lead (months)", 4],
     ["reorder", "Second order (units)", 10000],
-    ["reorder_month", "Second order month (1–4)", 4],
+    ["reorder_month", "Second order month (1 to 4)", 4],
     ["fee", "Selling fee per retail unit ($)", 1000000, true],
     ["marketing", "One-off marketing spend ($)", 100000000, true],
     ["clearance", "Leftover units sold at clearance (%)", 100],
@@ -227,7 +227,7 @@
       "<div><strong>" + value + "</strong><small>" + label + "</small></div>";
     const margin = r.revenue
       ? ((100 * r.contribution) / r.revenue).toFixed(1) + "%"
-      : "—";
+      : "No sales";
     return (
       '<div class="stats">' +
       stat(money(r.profit), "Operating profit") +

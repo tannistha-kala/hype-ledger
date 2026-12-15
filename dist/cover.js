@@ -1,8 +1,12 @@
 "use strict";
 const priceLabel = (cents) =>
-  (cents < 0 ? "−" : "") +
+  (cents < 0 ? "-" : "") +
   "$" +
   (Math.abs(cents) / 100).toFixed(cents % 100 ? 2 : 0);
+function profitDescription(cents) {
+  if (cents === 0) return "break even";
+  return priceLabel(Math.abs(cents)) + (cents < 0 ? " loss" : " profit");
+}
 function orderGrid() {
   const rows = [40, 75, 100, 150, 250]
     .map((order) => {
@@ -25,12 +29,8 @@ function orderGrid() {
           const label =
             order +
             " units, " +
-            lead +
-            (lead === 1
-              ? " month of delivery lag, "
-              : " months of delivery lag, ") +
-            priceLabel(amount) +
-            " operating profit";
+            (lead ? "delivery in " + lead + (lead === 1 ? " month" : " months") : "immediate delivery") +
+            ", " + profitDescription(amount);
           return `<td><a aria-label="${label}" class="cell ${tone}" href="#lab/${order}/${lead}">${priceLabel(amount)}</a></td>`;
         })
         .join("");
@@ -43,7 +43,7 @@ function orderGrid() {
 }
 
 // Use one common calendar, scale each article to its own high, and leave gaps blank.
-const palette = ["#af351b", "#105f68", "#875723", "#5c4b7f", "#487050"];
+const palette = ["#c41b34", "#005e60", "#1b3bc9", "#771b98", "#254c25"];
 function ridge(t, i, small = false) {
   const m = metrics[t.id]["2016"],
     color = palette[i % palette.length],
@@ -67,7 +67,7 @@ function ridge(t, i, small = false) {
     .join("");
   return `<svg viewBox="0 0 560 64" preserveAspectRatio="none" aria-hidden="true">
  <defs><pattern id="${key}" width="3" height="3" patternUnits="userSpaceOnUse"><path d="M1 0V3" stroke="${color}" stroke-opacity=".4"/></pattern></defs>
- <path d="M0 60H560" stroke="#ada797" vector-effect="non-scaling-stroke"/>${paths}
+ <path d="M0 60H560" stroke="#a8b3cd" vector-effect="non-scaling-stroke"/>${paths}
  <ellipse cx="${x(m.index)}" cy="6" rx="3.4" ry="4" fill="currentColor"/></svg>`;
 }
 function strip(t, i, small = false) {
@@ -118,7 +118,7 @@ function compareOptions() {
 function atlas() {
   const groups = ["All", ...collectionNames()].map((x) => [x, x]);
   return `<details class="atlas"><summary>Compare all ${panel.topics.length} histories</summary>
-  <p class="sub">Select a row to open its record. Each curve shows readership relative to its own peak. Retention measures the share of peak readership still there four to six months later. A dash means insufficient follow-up.</p>
+  <p class="sub">Select a row to open its record. Each curve shows readership relative to its own peak. Retention measures the share of peak readership still there four to six months later. Some articles peaked too recently to calculate retention.</p>
   <div class="actions">${select("atlas-group", "Collection", groups, "All")}
   ${select(
     "sort-atlas",
@@ -149,7 +149,7 @@ function atlasRows(key, group = "All") {
   const median =
     rates.length % 2 ? rates[mid] : (rates[mid - 1] + rates[mid]) / 2;
   return `<p role="status">Median retention <b>${pct(median)}</b> across ${rates.length} of ${list.length} titles.</p>
-  <div class="figureTitle"><span>2016–2025</span><span>Retention</span></div>${calendarAxis()}${list.map((t, i) => strip(t, i, true)).join("")}`;
+  <div class="figureTitle"><span>January 2016 to December 2025</span><span>Retention</span></div>${calendarAxis()}${list.map((t, i) => strip(t, i, true)).join("")}`;
 }
 
 // A hypothetical 100-unit purchase, using the same cash assumptions as the simulator.
@@ -181,10 +181,10 @@ function stockSlip() {
 function home() {
   return `<section class="coverStory">
     <div class="storyText">
-      <div class="k">Consumer research <span></span> 2016–2025</div>
+      <div class="k">Consumer research by Tannistha Kala</div>
       <h1>The shelf life<br>of a <i>craze</i></h1>
-      <p class="standfirst">In May 2017, fidget spinners drew 2.3 million views on English Wikipedia. You run a toy shop with $600. How many would you order?</p>
-      <p class="byline">By <strong>Tannistha Kala</strong> <span>December 2026</span></p>
+      <p class="standfirst">In May 2017, the English Wikipedia article on fidget spinners drew 2.3 million views. You run a toy shop with $600. How many would you order?</p>
+      <p class="byline">50 trends across ten years <span>December 2026</span></p>
       <div class="actions"><a href="#replay" class="btn">${state.sealed ? "Review your order" : "Try the buying game"} <span aria-hidden="true" class="forward"></span></a>
       <a href="#archive" class="readlink">Explore all ${panel.topics.length} trends</a></div>
     </div>
@@ -193,15 +193,15 @@ function home() {
   <section class="spread" aria-labelledby="peak-question">
     <div class="copy">
       <div class="k">The attention archive</div>
-      <h2 id="peak-question">What lasted after the peak?</h2>
-      <p>Four to six months after their busiest month, the AirPods article still drew ${pct(metrics.airpods["2016"].ret)} of its peak daily views. The fidget spinner article drew just ${pct(metrics.spinner["2016"].ret)}.</p>
+      <h2 id="peak-question">Which crazes lasted?</h2>
+      <p>Four to six months after peaking, the AirPods article still drew ${pct(metrics.airpods["2016"].ret)} of its peak daily views. For fidget spinners, that figure was ${pct(metrics.spinner["2016"].ret)}.</p>
       <div id="readout" aria-live="polite"></div>
     </div>
     <div class="compare">
       <div class="legend"><span>Share of peak daily views</span><label>Compare with <select aria-label="Comparison article" id="compare">${compareOptions()}</select></label></div>
       <div id="curves"></div>
       <div class="track"><button id="avg">Show average</button><input type="range" min="0" max="12" step="1" value="5" id="month" aria-label="Months from peak"><output id="monthname" for="month"></output></div>
-      <p class="source-note">Each line starts at the article’s peak. The shaded area covers months four to six. English Wikipedia, 2016–2025. <a href="docs/archive-method.html">How it’s measured</a></p>
+      <p class="source-note">Each line starts at the article’s peak. Shading marks months four to six. I used English Wikipedia pageviews from 2016 to 2025. <a href="docs/archive-method.html">How it’s measured</a></p>
     </div>
   </section>
   <section class="darkSpread">
@@ -209,7 +209,7 @@ function home() {
       <div class="k">Inventory risk</div>
       <h2>The cost of being three months late</h2>
       <p>A shop orders 100 toys. If the stock arrives today, the shop makes <b class="positive">$390</b>. A three-month delay turns that into a <b class="negative">$41.50 loss</b>. The supplier charges the same either way.</p>
-      <p>What if you could afford to lose $100 at most? The model tests 181 order sizes against 12 combinations of demand and delivery time.</p>
+      <p>Say you can afford to lose $100. Which order would you pick? I tested 181 order sizes under 12 different combinations of demand and delivery time.</p>
       <div class="actions"><a class="btn" href="#orders">Set a loss limit <span aria-hidden="true" class="forward"></span></a><a href="#lab/100/3">Trace the loss</a></div>
     </div>
     <div>${orderGrid()}<p class="source-note">Simulated demand starts at 55 units and falls 25% each month. An order of 250 units exceeds the shop’s $600 budget by $210.</p></div>
@@ -219,16 +219,16 @@ function home() {
       <div class="k">Commercial case study</div>
       <h2><a href="#case">Nintendo sold more consoles as readership fell</a></h2>
       <div class="consoleStory"><img loading="lazy" src="media/switch.webp" alt="Nintendo Switch console">
-        <dl><dt>Pageviews</dt><dd class="negative">−25.9%</dd>
-        <dt>Hardware sell-in</dt><dd class="positive">+39.7%</dd></dl></div>
-      <p>From FY2018 to FY2020, these two signals moved in opposite directions. Which one would you use to order accessories?</p>
+        <dl><dt>Pageviews fell</dt><dd class="negative">25.9%</dd>
+        <dt>Hardware sell-in rose</dt><dd class="positive">39.7%</dd></dl></div>
+      <p>Between FY2018 and FY2020, interest in the Switch article fell. Would you have cut your order for accessories?</p>
       <a href="#case" class="readlink">Examine eight fiscal years <span aria-hidden="true" class="forward"></span></a>
     </div>
     <div class="insight">
       <div class="k">Forecasts</div>
-      <h2><a href="#twins">Can similar histories predict next month?</a></h2>
+      <h2><a href="#twins">Can one craze help predict another?</a></h2>
       <div class="scorecard">${scoreChart()}</div>
-      <p>Repeating the latest reading beat matching similar histories across 50 titles. The bars show average scaled error. Shorter is better.</p>
+      <p>I matched each article with three others that had followed a similar path. Simply repeating last month’s figure gave smaller errors, shown by the shorter bars.</p>
       <a href="#twins" class="readlink">Check ${tw.backtest["6"].n} forecasts per window <span aria-hidden="true" class="forward"></span></a>
     </div>
   </section>`;
@@ -250,7 +250,7 @@ function initCover() {
     range = find("month"),
     chart = find("curves"),
     other = find("compare");
-  const colors = ["#105f68", "#975600", "#bc341b"];
+  const colors = ["#005e60", "#1b3bc9", "#cb2037"];
   let data;
   let average = true;
   function draw() {
@@ -277,7 +277,7 @@ function initCover() {
     const grid = [0, 0.25, 0.5, 0.75, 1]
       .map(
         (v) =>
-          `<path d="M${L} ${y(v)} H${W - R}" stroke="#beb9ad" stroke-width=".8"/><text x="${L - 8}" y="${y(v) + 4}" text-anchor="end">${v * 100}%</text>`,
+          `<path d="M${L} ${y(v)} H${W - R}" stroke="#a2adc8" stroke-width=".8"/><text x="${L - 8}" y="${y(v) + 4}" text-anchor="end">${v * 100}%</text>`,
       )
       .join("");
     const ticks = [0, 2, 4, 6, 8, 10, 12]
@@ -292,13 +292,13 @@ function initCover() {
           `<path d="${values.map((v, j) => (v == null ? "" : (j && values[j - 1] != null ? "L" : "M") + x(j) + " " + y(v))).join(" ")}" stroke="${colors[i]}" fill="none" stroke-linejoin="round" stroke-width="2.8" ${i === 1 ? 'stroke-dasharray="6 3"' : ""}/>${values.map((v, j) => (v == null ? "" : `<circle cx="${x(j)}" cy="${y(v)}" r="2.6" fill="${colors[i]}"/>`)).join("")}`,
       )
       .join("");
-    chart.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Share of peak pageviews by month for ${data.map((d) => esc(d.t.name)).join(", ")}"><rect x="${x(4)}" y="${T}" width="${x(6) - x(4)}" height="${B - T}" fill="#ebe1c8" opacity=".55"/>${grid}${ticks}${lines}<g id="guide"></g></svg>`;
+    chart.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Share of peak pageviews by month for ${data.map((d) => esc(d.t.name)).join(", ")}"><rect x="${x(4)}" y="${T}" width="${x(6) - x(4)}" height="${B - T}" fill="#fff08e" opacity=".55"/>${grid}${ticks}${lines}<g id="guide"></g></svg>`;
     function set(j, mean = false) {
       average = mean;
       range.value = j;
       const n = Number(range.value);
       find("monthname").textContent = mean
-        ? "Months 4–6"
+        ? "Months 4 to 6"
         : n
           ? "Month " + n
           : "Peak month";
@@ -325,7 +325,7 @@ function initCover() {
         )
       )
         find("readout").innerHTML +=
-          '<small class="nodata">A dash means the full period is unavailable.</small>';
+          '<small class="nodata">The archive ends before this comparison is complete.</small>';
     }
     set(range.value, average);
     function scrub(e) {

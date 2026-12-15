@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Historical Twins, with a pencil and a tiny example · Hype Ledger</title>
-<link rel="icon" href="../media/mark.svg?v=press1">
-<link rel="stylesheet" href="../style.css?v=press1">
-<link rel="stylesheet" href="../edition.css?v=press1">
+<link rel="icon" href="../media/mark.svg?v=ink2">
+<link rel="stylesheet" href="../style.css?v=ink2">
+<link rel="stylesheet" href="../edition.css?v=ink2">
 </head>
 <body>
 <div class="shell">
-<header class="mast"><a class="logo" href="../index.html"><img width="35" height="29" src="../media/mark.svg" alt="">Hype Ledger</a>
+<header class="mast"><a class="logo" href="../index.html"><img width="35" height="29" src="../media/mark.svg?v=ink2" alt="">Hype Ledger</a>
 <a class="read allresearch" href="../index.html#research">All research</a></header>
 <article><h1 id="historical-twins-with-a-pencil-and-a-tiny-example">Historical
 Twins, with a pencil and a tiny example</h1>
@@ -21,10 +21,11 @@ the second. Both become roughly 0.667 and 1.333. Their distance is zero.
 That tells you something about how readership changed. It says nothing
 about how much either business made.</p>
 <p>What if a third article stayed flat at 20? Its scaled values are 1
-and 1. The gaps from the first article are roughly −0.333 and +0.333.
-Squaring stops them cancelling, averaging gives each month equal weight,
-and taking the square root returns the answer to relative-level units.
-The distance is 0.333. It isn’t a 33% chance of anything.</p>
+and 1. The first article sits about 0.333 below the flat line in month
+one and 0.333 above it in month two. Squaring stops them cancelling,
+averaging gives each month equal weight, and taking the square root
+returns the answer to relative-level units. The distance is 0.333. It
+isn’t a 33% chance of anything.</p>
 <p>At a terminal in the project folder, start <code>python</code> or, on
 Windows, <code>py -3.12</code>. Try these lines.</p>
 <div class="sourceCode" id="cb1"><pre
@@ -78,10 +79,10 @@ number.</p>
 <h2 id="results-from-the-archived-cohort">Results from the archived
 cohort</h2>
 <p>For June 2018, the closest as-of match to the fidget-spinner article
-was Pokémon Go in July–December 2017. Their endpoint changes were
-approximately −56.8% and −49.6%. Their scaled RMSE was 0.056. Moving the
-spinner cutoff back to June 2017 leaves too few observed months for a
-match.</p>
+was Pokémon Go in the second half of 2017. Over their respective six
+months, daily views fell by about 56.8% for fidget spinners and 49.6%
+for Pokémon Go. Their scaled RMSE was 0.056. Moving the spinner cutoff
+back to June 2017 leaves too few observed months for a match.</p>
 <table>
 <thead>
 <tr class="header">
@@ -155,7 +156,7 @@ additional titles on their own.</p>
 <td>Six months</td>
 <td>Added 26</td>
 <td style="text-align: right;">311</td>
-<td style="text-align: right;">—</td>
+<td style="text-align: right;">Outside original sample</td>
 <td style="text-align: right;">23.57%</td>
 <td style="text-align: right;">21.72%</td>
 </tr>
@@ -171,7 +172,7 @@ additional titles on their own.</p>
 <td>Twelve months</td>
 <td>Added 26</td>
 <td style="text-align: right;">311</td>
-<td style="text-align: right;">—</td>
+<td style="text-align: right;">Outside original sample</td>
 <td style="text-align: right;">25.93%</td>
 <td style="text-align: right;">22.52%</td>
 </tr>

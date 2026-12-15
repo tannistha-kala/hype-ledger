@@ -1,7 +1,7 @@
 "use strict";
 function orderView() {
   return `<section class="intro"><div class="k">Order strategy</div><h1>How much stock can you risk?</h1>
-<p class="lead">A shop has $600 and one chance to order. Sales could start strong or stall, and the shipment might take three months. Set the most you can afford to lose. Then see what you give up for that protection.</p></section>
+<p class="lead">A shop has $600 and one chance to order. Sales could start strong or stall, and the shipment might take three months. How many units would you order if you could afford to lose $100? Move the slider to change that limit.</p></section>
 <section class="split policy">
 <div><h2>Choose a loss limit</h2>
 <div class="riskctrl"><label for="risk">Maximum four-month loss</label><output id="dollars" for="risk"></output><input id="risk" type="range" min="0" max="200" step="1" value="100"><div><span>$0</span><span>$200</span></div></div>
@@ -42,7 +42,7 @@ function initOrders({ rows, cases }) {
     slider.setAttribute("aria-valuetext", priceLabel(limit));
     el("answer").innerHTML =
       `<h3>${q ? "Order " + q + " units" : "Pass on the order"}</h3>
-  <p>${q ? "Commit " + priceLabel(fund(q)) + " before receipts, leaving " + priceLabel(60000 - fund(q)) + " in cash." : "Every positive order breaks this limit in at least one case."} ${q ? "Four-month profit ranges from <strong>" + priceLabel(r.low) + "</strong> to <strong>" + priceLabel(r.high) + "</strong>." : "The shop keeps its $600."}</p>`;
+  <p>${q ? "You spend " + priceLabel(fund(q)) + " up front and have " + priceLabel(60000 - fund(q)) + " left before your first sale." : "Every positive order breaks this limit in at least one case."} ${q ? "After four months, outcomes range from a <strong>" + profitDescription(r.low) + "</strong> to a <strong>" + profitDescription(r.high) + "</strong>." : "The shop keeps its $600."}</p>`;
     const cells = [30, 55, 80]
       .map(
         (d) =>
@@ -60,7 +60,7 @@ function initOrders({ rows, cases }) {
                         : p < 30000
                           ? "mid"
                           : "high";
-              return `<td><a class="cell ${shade}" href="#lab/${q}/${c.lead}/0/${d}" aria-label="${d} initial demand, ${c.lead} months to delivery, ${priceLabel(p)} profit">${priceLabel(p)}</a></td>`;
+              return `<td><a class="cell ${shade}" href="#lab/${q}/${c.lead}/0/${d}" aria-label="Initial demand of ${d} units, ${c.lead ? "delivery in " + c.lead + (c.lead === 1 ? " month" : " months") : "immediate delivery"}, ${profitDescription(p)}">${priceLabel(p)}</a></td>`;
             })
             .join("")}</tr>`,
       )
@@ -68,14 +68,14 @@ function initOrders({ rows, cases }) {
     el("matrix").innerHTML =
       `<table class="matrix"><caption>Operating profit for ${q} units, USD</caption><thead><tr><th>Units</th><th>Now</th><th>+1 mo</th><th>+2 mo</th><th>+3 mo</th></tr></thead><tbody>${cells}</tbody></table>`;
     el("explanation").innerHTML =
-      `The largest gap is <b>${priceLabel(r.regret)}</b>. With initial demand of ${hardest.demand} units and ${hardest.lead ? "a " + hardest.lead + "-month wait" : "immediate delivery"}, the best order in hindsight is ${hardest.units} units. It earns ${priceLabel(hardest.best)}. Your plan earns ${priceLabel(hardest.profits[q])}.`;
+      `The largest gap is <b>${priceLabel(r.regret)}</b>. With initial demand of ${hardest.demand} units and ${hardest.lead ? "a " + hardest.lead + "-month wait" : "immediate delivery"}, the best order in hindsight is ${hardest.units} units. It earns ${priceLabel(hardest.best)}. Your plan ${hardest.profits[q] === 0 ? "breaks even" : "gives you a " + profitDescription(hardest.profits[q])}.`;
     el("alternatives").innerHTML = table(
       [
         "Order policy",
         "Units",
         "Cash used",
-        "Low profit",
-        "High profit",
+        "Lowest profit",
+        "Highest profit",
         "Largest missed profit",
         "Within limit",
       ],

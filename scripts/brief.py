@@ -14,13 +14,13 @@ orders = json.loads((DIST / "data/orders.json").read_text())
 
 def chart():
     pieces = ['<svg viewBox="0 0 674 189" width="100%">',
-              '<rect x="221" y="12" width="90" height="145" fill="#efe4cb"/>']
+              '<rect x="221" y="12" width="90" height="145" fill="#fff08e"/>']
     for tick in range(0, 101, 25):
         y = 157 - 1.45*tick
-        pieces.append(f'<path stroke="#c9c2b6" d="M41 {y}H581"/><text x="35" y="{y+4}" text-anchor="end">{tick}%</text>')
+        pieces.append(f'<path stroke="#b2bad1" d="M41 {y}H581"/><text x="35" y="{y+4}" text-anchor="end">{tick}%</text>')
     for i in range(0, 13, 2):
         pieces.append(f'<text x="{41+45*i}" y="176" text-anchor="middle">{i or "Peak"}</text>')
-    for key, color, label in [('airpods','#105f68','AirPods'),('bubble','#945300','Bubble tea'),('spinner','#be3625','Spinner')]:
+    for key, color, label in [('airpods','#005e60','AirPods'),('bubble','#1b3bc9','Bubble tea'),('spinner','#c41b34','Spinner')]:
         m = metrics[key]['2016']
         t = next(t for t in data['topics'] if t['id'] == key)
         pts = [(41+45*j,157-145*v/m['peak']) for j,v in enumerate(t['daily'][m['index']:m['index']+13])]
@@ -41,7 +41,8 @@ def policies():
     for limit in [0, 50, 100, 150, 200]:
         a = min((r for r in orders['rows'] if r['low'] >= -limit*100),key=lambda r:r['regret'])
         vals = [f'${limit}' if limit<200 else 'Uncapped',str(a['order']),f"${60+3*a['order']}" if a['order'] else '$0']
-        vals.extend(('−' if a[k]<0 else '')+'$'+str(abs(a[k])//100) for k in ['low','high','regret'])
+        assert a['low']<=0<=a['high']
+        vals.extend('$'+str(v//100) for v in [-a['low'],a['high'],a['regret']])
         html += '<tr>'+''.join(f'<td>{v}</td>' for v in vals)+'</tr>'
     return html
 
@@ -51,7 +52,7 @@ style = """<style>
 @font-face{font-family:T;src:url(media/newsreader.woff2);font-weight:200 800}
 @font-face{font-family:D;src:url(media/dm-sans.woff2);font-weight:100 900}
 *{box-sizing:border-box}
-body{margin:0;font:14px/1.36 D,sans-serif;color:#251f1b;background:#f7f4eb;font-variant-numeric:tabular-nums}
+body{margin:0;font:14px/1.36 D,sans-serif;color:#101326;background:#ffffff;font-variant-numeric:tabular-nums}
 section{position:relative;width:210mm;height:296mm;padding:12mm 15mm 13mm;break-after:page}
 section:last-child{break-after:auto}
 header,footer{display:flex;justify-content:space-between;align-items:center;font-size:13px}
@@ -62,14 +63,14 @@ h1,h2{font:560 37px/1.05 T;letter-spacing:-1.2px;margin:23px 0 8px}
 h2{font-size:24px;margin:17px 0 6px;letter-spacing:-.6px}
 p{margin:7px 0 10px}
 .lead{font-size:16px;line-height:1.4}
-figcaption,.small{font-size:13px;line-height:1.38;color:#39474b}
+figcaption,.small{font-size:13px;line-height:1.38;color:#43465b}
 svg{display:block;margin-top:8px;font-size:13px}
-a{color:#00685a;text-underline-offset:2px}
+a{color:#1e35b8;text-underline-offset:2px}
 table{border-collapse:collapse;width:100%;text-align:right;font-size:14px;margin:12px 0 10px}
-td,th{padding:8px 7px;border-bottom:1px solid #bbc6c8}th{background:#391919;color:white;font-weight:600}
-td:first-child,th:first-child{text-align:left}tr.focus,tbody tr:nth-child(3){background:#e0eae0;font-weight:700}
+td,th{padding:8px 7px;border-bottom:1px solid #c3c9dd}th{background:#1b34b7;color:white;font-weight:600}
+td:first-child,th:first-child{text-align:left}tr.focus,tbody tr:nth-child(3){background:#d9eeff;font-weight:700}
 .columns{display:grid;grid-template-columns:1fr 1fr;gap:28px}
-.note{border-left:3px solid #bd3d25;padding-left:13px;margin-top:18px}
+.note{border-left:3px solid #c41b34;padding-left:13px;margin-top:18px}
 </style>"""
 
 report=f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><base href="{DIST.as_uri()}/">
@@ -88,14 +89,14 @@ report=f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><base href
 <table><thead><tr><th>History used</th><th>Three matches</th><th>Repeat last month</th><th>Same month last year</th></tr></thead>
 <tbody><tr><td>6 months</td><td>23.02%</td><td>21.62%</td><td>41.29%</td></tr>
 <tr class="focus"><td>12 months</td><td>23.49%</td><td>22.37%</td><td>37.17%</td></tr></tbody></table>
-<p class="small">589 forecasts per window, 2023–25. Lower is better. Each absolute miss is divided by the average daily rate in its input window. Compare within rows. Repeating last month wins in both rows.</p>
-<p class="small note">The 50 titles cover 5,585 comparable monthly observations in 2016–25. Median retention was 40.4% across 48 eligible titles. The twelve-month model won on the original 24 titles alone.</p>
+<p class="small">Each row covers 589 forecasts made for 2023 through 2025. Lower is better. Each absolute miss is divided by the average daily rate in its input window. Compare within rows. Repeating last month wins in both rows.</p>
+<p class="small note">The sample includes 5,585 comparable monthly observations across 50 titles from 2016 to 2025. Median retention was 40.4% across 48 eligible titles. The twelve-month model won on the original 24 titles alone.</p>
 <p class="small"><a href="{base}#archive">Wikimedia archive</a> &nbsp; / &nbsp; <a href="{base}docs/evidence.html">NPD and press record</a> &nbsp; / &nbsp; <a href="{base}#case">Nintendo reconciliation</a> &nbsp; / &nbsp; <a href="{base}#twins">Forecast tests</a></p>
 </section><section>{banner(2)}
 <h1>How much stock can a $600 shop risk?</h1>
 <p class="lead">With a $100 loss limit, I’d order 96 units in this four-month simulation. That commits $348 and leaves $252 before the first sale. A round order of 100 units would break the limit by $4 in the weakest case.</p>
 <h2>What the shop gives up for protection</h2>
-<table><thead><tr><th>Loss limit</th><th>Units</th><th>Cash used</th><th>Low profit</th><th>High profit</th><th>Max. regret</th></tr></thead><tbody>{policies()}</tbody></table>
+<table><thead><tr><th>Loss limit</th><th>Units</th><th>Cash used</th><th>Worst loss</th><th>Best profit</th><th>Max. regret</th></tr></thead><tbody>{policies()}</tbody></table>
 <p>For each scenario I compare the order with what the shop could have earned if it had known demand and delivery time in advance. The difference is regret. Among orders that respect the loss limit in all twelve cases, the model chooses the one with the smallest maximum regret.</p>
 <div class="columns"><div><h2>When demand is weak</h2>
 <p>Demand starts at 30 units. The stock arrives three months late, leaving 12 full-price sales. Of the remaining 84 units, 25 sell at clearance and 59 go to a bulk buyer.</p>

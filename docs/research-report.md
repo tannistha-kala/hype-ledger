@@ -22,11 +22,11 @@ Even within toys, the range runs from 7.8% for Fidget spinner to 69.7% for Rubik
 
 ## Three commercial cases
 
-| Article | Peak monthly rate | Retention, months 4–6 | Separately documented outcome |
+| Article | Peak monthly rate | Retention four to six months later | Separately documented outcome |
 | --- | --- | ---: | --- |
 | Fidget spinner | May 2017, 74,614 views/day | 7.8% | NPD placed the wider fidget-toy sales high at the end of June in its tracked markets. |
 | Nintendo Switch | March 2017, 26,979 views/day | 28.5% | Nintendo shipped 2.74m consoles worldwide through March 2017 and reported global hardware sales of 15.05m units in the following fiscal year. |
-| Air fryer | November 2018, 4,445 views/day | 43.7% | NPD recorded 25.6m U.S. unit purchases over January 2020–December 2021. |
+| Air fryer | November 2018, 4,445 views/day | 43.7% | NPD recorded 25.6m U.S. unit purchases from January 2020 through December 2021. |
 
 **What the spinner buyer knew.** By 5 June 2017, May's measurement window had closed. An Ohio wholesaler had publicly described a delayed reorder, while a Michigan retailer had described stockouts. These anecdotes indicate both demand and supply risk. They do not determine a new store's order size. The subsequent drop in readership and NPD's later category review belong on the reveal side of the decision. [Dated contemporary reporting and later releases](evidence.md)
 

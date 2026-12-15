@@ -8,6 +8,19 @@ from scripts.robustness import compare
 from ledger.finance import Terms, simulate
 
 class Review(unittest.TestCase):
+    def test_published_punctuation(self):
+        from html import unescape
+        import re
+        long_marks = re.compile(r"[\u2012-\u2015\u2212\u2e3a\u2e3b\ufe31\ufe32\ufe58]")
+        for source in Path("dist").rglob("*"):
+            if source.suffix not in {".html", ".js", ".css", ".svg", ".txt", ".json", ".csv"}:
+                continue
+            with self.subTest(source=source):
+                content = source.read_text(encoding="utf-8")
+                if source.suffix == ".json":
+                    content = json.dumps(json.loads(content), ensure_ascii=False)
+                self.assertIsNone(long_marks.search(unescape(content)), str(source))
+
     def test_cover(self):
         self.assertEqual(simulate(Terms(order=100))['profit'],39000)
         self.assertEqual(simulate(Terms(order=100,lead=3))['profit'],-4150)

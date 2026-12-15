@@ -1,5 +1,5 @@
 # Hype Ledger · release notes
-Historical observation window fixed at 2016–2025. Raw values and date-stamped acquisition receipts retained. Current data reconstruct the 2017 replay; the exact vintage originally available remains uncertain. Analogue comparisons use a frozen historical donor library for evaluation. The simulator uses independently specified shop demand.
+The monthly series runs from January 2016 through December 2025. Raw values and date-stamped acquisition receipts retained. Current data reconstruct the 2017 replay; the exact vintage originally available remains uncertain. Analogue comparisons use a frozen historical donor library for evaluation. The simulator uses independently specified shop demand.
 
 12 December review. Replaced the oversized cover photograph with a 20-scenario profit exhibit using the same model as the interactive ledger. Added separate links to propagate buyer decisions to the simulator. Tested score sensitivity using 24 title omissions per lookback, keeping predictions fixed. The twelve-month ranking holds across all omissions, while the six-month ranking changes in at least one case.
 
@@ -10,3 +10,5 @@ Historical observation window fixed at 2016–2025. Raw values and date-stamped 
 14 December 2026, expanded sample. Added 26 article histories for a total of 50 in five collections. Added a collection filter, retention medians and a paired test on the original 278 forecast cases per lookback. The expanded evaluation has 589 cases per lookback. Repeating the latest reading now wins at both lookbacks. The original twelve-month advantage holds on the original targets alone. The commercial comparison and inventory model are unchanged.
 
 14 December 2026, design revision. The cover starts with a toy shop's decision in June 2017. A purchase estimate introduces the costs and the buying game returns an itemised receipt. The archive opens with three example histories on larger screens. The charts now support point inspection by touch and keyboard. Updated the research pages, navigation, type and two-page brief. The underlying Wikipedia series, forecasts, sales comparison and financial assumptions are unchanged.
+
+15 December 2026. Gave the cover a cobalt background and carried each section’s colour through its navigation. Revised how the site and analyst brief present dates, missing values, fees and losses. Added a punctuation check for published text and data. The research inputs and calculations are unchanged.
