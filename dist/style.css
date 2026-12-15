@@ -1,33 +1,15 @@
 /* The ledger. Shared type, navigation, article pages and data tables. */
 @font-face {
-  font-family: DM;
-  src: url(media/dm-sans.woff2);
+  font-family: Archivo;
+  src: url(media/archivo.woff2) format("woff2");
   font-weight: 100 900;
-  font-display: swap;
-}
-@font-face {
-  font-family: News;
-  src: url(media/newsreader.woff2);
-  font-weight: 200 800;
-  font-display: swap;
-}
-@font-face {
-  font-family: News;
-  src: url(media/newsreader-italic.woff2);
-  font-style: italic;
-  font-weight: 200 800;
+  font-stretch: 62% 125%;
   font-display: swap;
 }
 @font-face {
   font-family: Plex;
   src: url(media/ibm-plex-mono.woff2);
   font-weight: 500;
-  font-display: swap;
-}
-@font-face {
-  font-family: Pen;
-  src: url(media/caveat.woff2);
-  font-weight: 600;
   font-display: swap;
 }
 * {
@@ -43,13 +25,13 @@ html {
   --red: #ba2339;
   --teal: #006554;
   --wine: #101326;
-  --serif: News, Georgia, serif;
+  --type: Archivo, Arial, sans-serif;
   --mono: Plex, "Courier New", monospace;
   --gap: clamp(30px, 5vw, 82px);
   background: var(--bg);
   color: var(--ink);
   font:
-    16px/1.54 DM,
+    16px/1.54 Archivo,
     Arial,
     sans-serif;
   -webkit-text-size-adjust: 100%;
@@ -122,16 +104,16 @@ footer {
   border-bottom: 1.5px solid var(--ink);
 }
 .logo {
-  font: 730 32px/1 var(--serif);
+  font: 880 34px/1 var(--type);
+  font-variation-settings: "wdth" 78;
   letter-spacing: -0.045em;
   white-space: nowrap;
   gap: 9px;
   text-decoration: none;
-  padding-top: 6px;
+  padding-top: 0;
 }
 .logo img {
-  margin-top: -9px;
-  width: 1.1em;
+  width: .92em;
   height: auto;
 }
 nav {
@@ -218,39 +200,40 @@ main {
 h1,
 h2,
 h3 {
-  font-family: var(--serif);
+  font-family: var(--type);
+  font-variation-settings: "wdth" 90;
   text-wrap: balance;
+  overflow-wrap: anywhere;
 }
 h1 {
-  font-size: clamp(50px, 5.05vw, 76px);
-  font-weight: 540;
+  font-size: clamp(48px, 4.95vw, 73px);
+  font-weight: 815;
+  font-variation-settings: "wdth" 81;
   line-height: 1.04;
   letter-spacing: -0.032em;
-  margin: 17px 0 10px;
+  margin: 0 0 15px;
 }
 h2 {
   font-size: clamp(32px, 2.75vw, 42px);
   line-height: 1.105;
-  font-weight: 540;
-  letter-spacing: -0.022em;
+  font-weight: 760;
+  letter-spacing: -0.031em;
   margin: 26px 0 10px;
 }
 h3 {
   font-size: 26px;
   line-height: 1.12;
-  font-weight: 550;
+  font-weight: 685;
   letter-spacing: -0.025em;
 }
-.k,
-.mono {
-  font: 500 12px/1.5 var(--mono);
-  text-transform: uppercase;
-  letter-spacing: 0.075em;
+.collectionName, .caption {
+  font-size: 14px;
+  font-weight: 620;
 }
-.k {
+.collectionName {
   color: var(--red);
 }
-.mono,
+.caption,
 .sub,
 figcaption,
 small,
@@ -333,12 +316,8 @@ p + p {
   margin: 26px 0;
 }
 .paper h2:first-child,
-.paper .k + h2,
 .exhibit h2 {
   margin-top: 0;
-}
-.paper .k {
-  margin-bottom: 14px;
 }
 .actions {
   gap: 17px 24px;
@@ -369,7 +348,7 @@ summary {
 button,
 .btn {
   font:
-    620 0.94rem/1.3 DM,
+    620 0.94rem/1.3 Archivo,
     Arial,
     sans-serif;
   border: 0;
@@ -426,7 +405,7 @@ select {
   padding: 9px 11px;
   width: 100%;
   font:
-    450 16px/1.24 DM,
+    450 16px/1.24 Archivo,
     Arial,
     sans-serif;
   border-radius: 2px;
@@ -479,7 +458,8 @@ input[type="range"] {
   flex: 1 1 120px;
 }
 .stats strong {
-  font: 550 clamp(30px, 2.8vw, 42px)/1 var(--serif);
+  font: 720 clamp(30px, 2.8vw, 42px)/1 var(--type);
+  font-variation-settings: "wdth" 92;
   letter-spacing: -0.042em;
   color: var(--teal);
   display: block;
@@ -506,6 +486,10 @@ input[type="range"] {
   overflow-x: auto;
   margin: 16px 0 19px;
   max-width: 100%;
+}
+.stats, .cell, .plotValue, .score, #readout b, .stripe b,
+.consoleStory dd, #dollars, .field input, #curves text, .plot .axes {
+  font-variant-numeric: tabular-nums lining-nums;
 }
 table {
   border-collapse: collapse;
@@ -608,8 +592,8 @@ details[open] summary {
   padding: 17px 0 12px;
 }
 .chapter h3 {
-  font-size: clamp(21px, 1.72vw, 27px);
-  font-weight: 480;
+  font-size: clamp(19px, 1.62vw, 24px);
+  font-weight: 610;
 }
 .chapter:after,
 .forward {
@@ -669,7 +653,7 @@ article:not(.note) {
   line-height: 1.65;
 }
 article:not(.note) h1 {
-  font-size: clamp(43px, 4.5vw, 67px);
+  font-size: clamp(37px, 4.5vw, 60px);
 }
 article:not(.note) p {
   margin: 15px 0;
@@ -764,7 +748,7 @@ article pre {
     flex-basis: 45%;
   }
   h1 {
-    font-size: clamp(39px, 7.1vw, 52px);
+    font-size: clamp(35px, 7.1vw, 52px);
   }
   h2 {
     font-size: 32px;
@@ -776,9 +760,6 @@ article pre {
     font-size: 16px;
   }
   .illustrated h1 {
-    max-width: 76%;
-  }
-  .illustrated .k {
     max-width: 76%;
   }
   .marginArt,
@@ -849,9 +830,8 @@ article pre {
   .stats small {
     font-size: 0.8rem;
   }
-  .k,
-  .mono {
-    font-size: 11px;
+  .caption {
+    font-size: 13px;
   }
   .paper {
     padding: 17px;

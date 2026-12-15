@@ -33,7 +33,7 @@ def chart():
 
 
 def banner(page):
-    return f'<header><strong><img src="media/mark.svg" style="margin-top:-6px" width="27" alt="">Hype Ledger</strong><span>Tannistha Kala &nbsp; / &nbsp; Consumer research &nbsp; / &nbsp; December 2026</span></header><footer><a href="{base}">tannistha-kala.github.io/hype-ledger</a><span>Analyst brief &nbsp; {page} / 2</span></footer>'
+    return f'<header><strong><img src="media/mark.svg" width="27" alt="">Hype Ledger</strong><span>December 2026</span></header><footer><a href="{base}">Open Hype Ledger online</a><span>Analyst brief &nbsp; {page} / 2</span></footer>'
 
 
 def policies():
@@ -49,21 +49,21 @@ def policies():
 
 style = """<style>
 @page{size:A4;margin:0}
-@font-face{font-family:T;src:url(media/newsreader.woff2);font-weight:200 800}
-@font-face{font-family:D;src:url(media/dm-sans.woff2);font-weight:100 900}
+@font-face{font-family:Archivo;src:url(media/archivo.woff2);font-stretch:62% 125%;font-weight:100 900}
 *{box-sizing:border-box}
-body{margin:0;font:14px/1.36 D,sans-serif;color:#101326;background:#ffffff;font-variant-numeric:tabular-nums}
+body{margin:0;font:14px/1.38 Archivo,sans-serif;color:#101326;background:#fff}
+table,svg{font-variant-numeric:tabular-nums lining-nums}
 section{position:relative;width:210mm;height:296mm;padding:12mm 15mm 13mm;break-after:page}
 section:last-child{break-after:auto}
 header,footer{display:flex;justify-content:space-between;align-items:center;font-size:13px}
 header{border-bottom:2px solid;padding-bottom:9px}
-header strong{font:720 28px/1 T;letter-spacing:-1px;display:flex;align-items:center;gap:8px;padding-top:5px}
+header strong{font:880 28px/1 Archivo;font-variation-settings:"wdth" 78;letter-spacing:-.045em;display:flex;align-items:center;gap:7px}
 footer{position:absolute;left:15mm;right:15mm;bottom:10mm;border-top:1px solid;padding-top:8px}
-h1,h2{font:560 37px/1.05 T;letter-spacing:-1.2px;margin:23px 0 8px}
-h2{font-size:24px;margin:17px 0 6px;letter-spacing:-.6px}
+h1,h2{font:820 37px/1.05 Archivo;font-variation-settings:"wdth" 81;letter-spacing:-.03em;margin:21px 0 10px}
+h2{font-size:22px;font-weight:745;font-variation-settings:"wdth" 90;margin:18px 0 7px;letter-spacing:-.025em}
 p{margin:7px 0 10px}
 .lead{font-size:16px;line-height:1.4}
-figcaption,.small{font-size:13px;line-height:1.38;color:#43465b}
+figcaption,.small{font-size:13px;line-height:1.38;color:#383e55}
 svg{display:block;margin-top:8px;font-size:13px}
 a{color:#1e35b8;text-underline-offset:2px}
 table{border-collapse:collapse;width:100%;text-align:right;font-size:14px;margin:12px 0 10px}
@@ -74,7 +74,7 @@ td:first-child,th:first-child{text-align:left}tr.focus,tbody tr:nth-child(3){bac
 </style>"""
 
 report=f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><base href="{DIST.as_uri()}/">
-<title>Hype Ledger | Consumer attention and stock decisions | Tannistha Kala</title>{style}</head>
+<title>Hype Ledger | Consumer attention and stock decisions</title>{style}</head>
 <body><section>{banner(1)}
 <h1>When does attention outlast the launch?</h1>
 <p class="lead">I would use a spike in readership to decide what to investigate. Before I agreed to a purchase order, I’d want two more numbers from the shop. How fast is the stock selling, and how long will the next batch take?</p>
@@ -117,6 +117,7 @@ if __name__ == '__main__':
         page.goto((DIST / "docs" / "finance.html").as_uri())
         page.set_content(report)
         page.evaluate('document.fonts.ready')
+        assert page.evaluate('document.fonts.check("bold 36px Archivo")')
         for section in page.locator('section').all():
             assert section.evaluate('(s)=>s.lastElementChild.getBoundingClientRect().bottom<s.querySelector("footer").getBoundingClientRect().top')
         page.pdf(path=str(DIST / 'brief.pdf'),print_background=True,prefer_css_page_size=True)

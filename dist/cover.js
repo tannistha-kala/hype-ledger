@@ -37,7 +37,7 @@ function orderGrid() {
       return `<tr><th scope="row">${order}</th>${cells}</tr>`;
     })
     .join("");
-  return `<figure class="exhibit"><div class="bar"><h2>Operating profit</h2><span class="mono">USD / 4 MONTHS</span></div>
+  return `<figure class="exhibit"><div class="bar"><h2>Operating profit</h2><span class="caption">4 months, USD</span></div>
     <table class="matrix"><caption>Delivery lag in months</caption><thead><tr><th>Units</th><th>Now</th><th>+1 mo</th><th>+2 mo</th><th>+3 mo</th></tr></thead><tbody>${rows}</tbody></table>
     <figcaption>Choose any result to inspect the order, cash flows and unsold stock.</figcaption></figure>`;
 }
@@ -82,7 +82,7 @@ function scoreChart() {
   return ["6", "12"]
     .map(
       (k) =>
-        `<div class="mono">${k} months of history</div>${[
+        `<div class="caption">${k} months of history</div>${[
           ["last", "Last month"],
           ["three", "Three matches"],
         ]
@@ -170,29 +170,26 @@ function stockSlip() {
       </div>
     </div>
     <div class="spinLayer">
-      <button class="spinner" type="button" aria-label="Spin the fidget spinner"><img fetchpriority="high" alt="" draggable="false" src="media/spinner-cutout.webp"></button>
+      <button id="spin" class="spinner" type="button" aria-label="Spin the fidget spinner"><img fetchpriority="high" alt="" draggable="false" src="media/spinner-cutout.webp"></button>
     </div>
     <div class="price" aria-hidden="true"><span>UNIT COST</span><strong><sup>$</sup>3<sup>00</sup></strong></div>
-    <span aria-hidden="true" class="pen">Give it a spin
-      <svg viewBox="0 0 76 50" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path stroke-width="1.9" d="M73 46 C45 50 10 37 9 5 M3 19 Q6 12 9 4 L19 16"/></svg>
-    </span>
+    <label class="spinCue" for="spin">Spin it
+      <svg aria-hidden="true" viewBox="0 0 76 50" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path stroke-width="1.9" d="M73 46 C45 50 10 37 9 5 M3 19 Q6 12 9 4 L19 16"/></svg>
+    </label>
   </div>`;
 }
 function home() {
   return `<section class="coverStory">
     <div class="storyText">
-      <div class="k">Consumer research by Tannistha Kala</div>
-      <h1>The shelf life<br>of a <i>craze</i></h1>
+      <h1><span>The shelf life</span><br><span>of a craze</span></h1>
       <p class="standfirst">In May 2017, the English Wikipedia article on fidget spinners drew 2.3 million views. You run a toy shop with $600. How many would you order?</p>
-      <p class="byline">50 trends across ten years <span>December 2026</span></p>
-      <div class="actions"><a href="#replay" class="btn">${state.sealed ? "Review your order" : "Try the buying game"} <span aria-hidden="true" class="forward"></span></a>
+      <div class="actions"><a href="#replay" class="btn">${state.sealed ? "Review your order" : "Run the toy shop"} <span aria-hidden="true" class="forward"></span></a>
       <a href="#archive" class="readlink">Explore all ${panel.topics.length} trends</a></div>
     </div>
     ${stockSlip()}
   </section>
   <section class="spread" aria-labelledby="peak-question">
     <div class="copy">
-      <div class="k">The attention archive</div>
       <h2 id="peak-question">Which crazes lasted?</h2>
       <p>Four to six months after peaking, the AirPods article still drew ${pct(metrics.airpods["2016"].ret)} of its peak daily views. For fidget spinners, that figure was ${pct(metrics.spinner["2016"].ret)}.</p>
       <div id="readout" aria-live="polite"></div>
@@ -206,7 +203,6 @@ function home() {
   </section>
   <section class="darkSpread">
     <div class="copy">
-      <div class="k">Inventory risk</div>
       <h2>The cost of being three months late</h2>
       <p>A shop orders 100 toys. If the stock arrives today, the shop makes <b class="positive">$390</b>. A three-month delay turns that into a <b class="negative">$41.50 loss</b>. The supplier charges the same either way.</p>
       <p>Say you can afford to lose $100. Which order would you pick? I tested 181 order sizes under 12 different combinations of demand and delivery time.</p>
@@ -216,7 +212,6 @@ function home() {
   </section>
   <section class="dispatch">
     <div class="insight">
-      <div class="k">Commercial case study</div>
       <h2><a href="#case">Nintendo sold more consoles as readership fell</a></h2>
       <div class="consoleStory"><img loading="lazy" src="media/switch.webp" alt="Nintendo Switch console">
         <dl><dt>Pageviews fell</dt><dd class="negative">25.9%</dd>
@@ -225,7 +220,6 @@ function home() {
       <a href="#case" class="readlink">Examine eight fiscal years <span aria-hidden="true" class="forward"></span></a>
     </div>
     <div class="insight">
-      <div class="k">Forecasts</div>
       <h2><a href="#twins">Can one craze help predict another?</a></h2>
       <div class="scorecard">${scoreChart()}</div>
       <p>I matched each article with three others that had followed a similar path. Simply repeating last month’s figure gave smaller errors, shown by the shorter bars.</p>

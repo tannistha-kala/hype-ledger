@@ -21,6 +21,17 @@ class Review(unittest.TestCase):
                     content = json.dumps(json.loads(content), ensure_ascii=False)
                 self.assertIsNone(long_marks.search(unescape(content)), str(source))
 
+    def test_bundled_typefaces(self):
+        from hashlib import sha256
+        media = Path("dist/media")
+        manifest = json.loads((media / "font-credits.json").read_text())
+        files = {p.name for p in media.glob("*.woff2")}
+        self.assertEqual({face["asset"] for face in manifest}, files)
+        for face in manifest:
+            self.assertEqual(sha256((media / face["asset"]).read_bytes()).hexdigest(),
+                             face["source_sha256"])
+            self.assertTrue((media / face["licence_url"]).is_file())
+
     def test_cover(self):
         self.assertEqual(simulate(Terms(order=100))['profit'],39000)
         self.assertEqual(simulate(Terms(order=100,lead=3))['profit'],-4150)

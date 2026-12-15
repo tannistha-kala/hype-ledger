@@ -34,11 +34,18 @@ with sync_playwright() as s:
         p.set_viewport_size({'width': width, 'height': 840})
         for page in ['home', 'orders', 'lab', 'archive', 'replay', 'case', 'twins', 'research']:
             go(page)
+            if page == 'home':
+                assert p.evaluate('document.fonts.check("700 24px Archivo")')
+                lines = p.locator("h1").evaluate(
+                    "el => el.clientHeight / parseFloat(getComputedStyle(el).lineHeight)")
+                assert abs(lines - 2) < 0.1, (width, lines)
             if p.evaluate("document.documentElement.scrollWidth > innerWidth+1"):
                 errors.append(f'{page} overflows at {width}')
         print('Checked', width, flush=True)
 
     go('home')
+    p.click('.spinCue')
+    assert 'rotate(' in p.locator('.spinner').get_attribute('style')
     p.click('.spinner')
     assert 'rotate(' in p.locator('.spinner').get_attribute('style')
     assert p.locator('#readout b').all_text_contents() == ['63.5%', '32.4%', '7.8%']

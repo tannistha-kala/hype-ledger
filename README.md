@@ -4,7 +4,7 @@
 
 How much stock should a retailer commit to a craze when the shipment could arrive after the peak?
 
-This independent, AI-assisted research project by Tannistha Kala combines a decade of English Wikipedia data, a commercial case study and a four-month inventory model. Each answers a different part of the buying decision.
+Hype Ledger brings together ten years of English Wikipedia pageviews, a Nintendo Switch case study and a four-month inventory simulation. The project was developed with AI assistance.
 
 ## Three findings worth checking
 
