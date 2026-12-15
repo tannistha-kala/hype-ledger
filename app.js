@@ -30,8 +30,8 @@ const get = (k) =>
       throw e;
     }));
 const topic = (id) => panel.topics.find((t) => t.id === id),
-  fmt = (v) => (v == null ? "—" : Math.round(v).toLocaleString("en-US")),
-  pct = (v) => (v == null ? "—" : (100 * v).toFixed(1) + "%"),
+  fmt = (v) => (v == null ? "No record" : Math.round(v).toLocaleString("en-US")),
+  pct = (v) => (v == null ? "N/A" : (100 * v).toFixed(1) + "%"),
   esc = (s) =>
     String(s ?? "").replace(
       /[&<>"']/g,
@@ -56,10 +56,18 @@ const evidence = (arr) =>
   arr
     .map(
       (e) =>
-        `<article class="note"><small>${esc(e.date)} · ${esc(e.geography)}</small><b><a href="${esc(e.url)}">${esc(e.title)}</a></b><p>${esc(e.summary)}</p></article>`,
+        `<article class="note"><small>${esc(displayDate(e.date))} · ${esc(e.geography)}</small><b><a href="${esc(e.url)}">${esc(e.title)}</a></b><p>${esc(e.summary)}</p></article>`,
     )
     .join("");
-const windows = ["2016", "2019", "2023"].map((y) => [y, y + "–2025"]);
+function displayDate(stamp) {
+  const monthOnly = stamp.length === 7;
+  const date = new Date(stamp + (monthOnly ? "-01" : "") + "T00:00:00Z");
+  return date.toLocaleDateString("en-GB", {
+    ...(monthOnly ? {} : { day: "numeric" }),
+    month: "short", year: "numeric", timeZone: "UTC",
+  });
+}
+const windows = ["2016", "2019", "2023"].map((y) => [y, y + " to 2025"]);
 function plot(labels, series, caption) {
   const vs = series.flatMap((s) => s.v.filter((x) => x != null));
   if (!vs.length)
@@ -78,7 +86,7 @@ function plot(labels, series, caption) {
   const axes = [0, 0.5, 1]
     .map(
       (v) =>
-        `<line x1="67" x2="680" y1="${y(v * max)}" y2="${y(v * max)}" stroke="#bdb7ab" stroke-dasharray="3 4"/><text x="59" y="${y(v * max) + 4}" text-anchor="end">${fmtTick(v * max)}</text>`,
+        `<line x1="67" x2="680" y1="${y(v * max)}" y2="${y(v * max)}" stroke="#acb3cc" stroke-dasharray="3 4"/><text x="59" y="${y(v * max) + 4}" text-anchor="end">${fmtTick(v * max)}</text>`,
     )
     .join("");
   const ticks = [
@@ -89,7 +97,7 @@ function plot(labels, series, caption) {
         `<text x="${x(i)}" y="233" text-anchor="${!i ? "start" : i === labels.length - 1 ? "end" : "middle"}">${esc(labels[i])}</text>`,
     )
     .join("");
-  const colors = ["#105f68", "#b0371c"];
+  const colors = ["#005e60", "#c41b34"];
   const paths = series
     .map((s, k) => {
       const path = s.v
@@ -119,14 +127,14 @@ function plot(labels, series, caption) {
             esc(s.n) +
             " " +
             (s.v[i] == null
-              ? "—"
+              ? "unavailable"
               : s.v[i].toLocaleString("en-US", { maximumFractionDigits: 2 })),
         )
         .join(" · ");
-      return `<g class="point" data-value="${esc(label)} · ${values}"><path stroke="#595248" stroke-dasharray="4 3" d="M${x(i)} 15 V205"/>${series.map((s, k) => (s.v[i] == null ? "" : `<circle cx="${x(i)}" cy="${y(s.v[i])}" r="5" stroke="${colors[k]}" fill="#fff" stroke-width="2"/>`)).join("")}</g>`;
+      return `<g class="point" data-value="${esc(label)} · ${values}"><path stroke="#252944" stroke-dasharray="4 3" d="M${x(i)} 15 V205"/>${series.map((s, k) => (s.v[i] == null ? "" : `<circle cx="${x(i)}" cy="${y(s.v[i])}" r="5" stroke="${colors[k]}" fill="#fff" stroke-width="2"/>`)).join("")}</g>`;
     })
     .join("");
-  return `<figure class="plot"><div class="plotFrame"><svg viewBox="-20 0 720 245" role="img" aria-label="${esc(caption)}"><g fill="#625f59" class="axes" font-size="14" font-family="DM,Arial">${axes}${ticks}</g>${paths}${hits}</svg>
+  return `<figure class="plot"><div class="plotFrame"><svg viewBox="-20 0 720 245" role="img" aria-label="${esc(caption)}"><g fill="#41485a" class="axes" font-size="14" font-family="DM,Arial">${axes}${ticks}</g>${paths}${hits}</svg>
   <input type="range" value="0" min="0" max="${labels.length - 1}" step="1" class="chartProbe" aria-label="Inspect a data point"></div>
   <output class="plotValue">Select a point to see its value.</output>
   <figcaption>${esc(caption)}</figcaption></figure>`;
@@ -161,7 +169,7 @@ function connectPlots() {
 function arch() {
   return (
     head(
-      "The collection",
+      "Reader interest from 2016 to 2025",
       "The attention archive",
       "Track ten years of English Wikipedia readership across 50 articles. Compare the timing of their peaks and how much interest lasted.",
     ) +
@@ -189,7 +197,7 @@ function entry() {
   if (ts.length && !ts.some((t) => t.id === state.id)) state.id = ts[0].id;
   document.querySelector("#which").innerHTML = select(
     "id",
-    ts.length + " matching entries",
+    ts.length === 1 ? "1 matching entry" : ts.length + " matching entries",
     ts.map((t) => [t.id, t.name]),
     state.id,
   );
@@ -217,9 +225,9 @@ function entry() {
     m.peak
       ? stats([
           ["Highest daily average", fmt(m.peak)],
-          ["Observed high", labs[m.index]],
-          ["Months to half-height", m.half ?? "Unresolved"],
-          ["Retention, months 4–6", pct(m.ret)],
+          ["Peak month", displayDate(labs[m.index])],
+          ["Months until views halved", m.half ?? "Unknown"],
+          ["Retention in months 4 to 6", pct(m.ret)],
         ])
       : ""
   }${m.edge ? '<p class="sub">The observed high falls at the edge of the available record.</p>' : ""}<details><summary>All lifecycle measures</summary>${
@@ -230,23 +238,23 @@ function entry() {
             ["Months from first observation to peak", m.monthsToPeak],
             ["Three-month growth into peak", pct(m.growth)],
             ["Peak share of 12 monthly rates", pct(m.concentration)],
-            ["Months at or above ¼ of peak in first 12", m.sustained ?? "—"],
+            ["Months at or above 25% of peak in year one", m.sustained ?? "Incomplete year"],
             [
               "Local revival candidates",
-              m.revival.map((j) => labs[j]).join(", ") || "None observed",
+              m.revival.map((j) => displayDate(labs[j])).join(", ") || "None observed",
             ],
-            ["Year-lag correlation", m.season?.toFixed(2) ?? "—"],
+            ["Year-lag correlation", m.season?.toFixed(2) ?? "Too few yearly pairs"],
             [
               "Volatility of monthly log change",
-              m.volatility?.toFixed(2) ?? "—",
+              m.volatility?.toFixed(2) ?? "Too few observations",
             ],
           ],
         )
       : "Insufficient observations."
   }<a href="docs/archive-method.html">Definitions and examples</a></details><details><summary>Read the monthly figures</summary>${table(
     ["Month", "Raw views", "Eligible daily average"],
-    labs.map((m, j) => [m, fmt(raw[j]), fmt(daily[j])]),
-  )}</details>${sources.length ? "<h2>Commercial record</h2>" + evidence(sources) : ""}<p><a href="${esc(t.url)}">Source response</a> · <a href="data/monthly.csv" download>Download the panel</a></p>`;
+    labs.map((m, j) => [m, fmt(raw[j]), raw[j] != null && daily[j] == null ? "Excluded after merger" : fmt(daily[j])]),
+  )}</details>${sources.length ? "<h2>Commercial record</h2>" + evidence(sources) : ""}<p><a href="${esc(t.url)}">Source response</a> · <a href="data/monthly.csv" download>Download monthly views (CSV)</a></p>`;
   connectPlots();
 }
 let checks, cohorts;
@@ -267,7 +275,7 @@ function poolComparison() {
         k + " months",
         "Added 26",
         c.added.n,
-        "—",
+        "Outside original sample",
         errorPct(c.added.three),
         errorPct(c.added.last),
       ],
@@ -322,7 +330,7 @@ function scoringExhibit() {
   return `<section class="robust"><span class="k">Sensitivity check</span><h2>Could one title change the result?</h2>
     <p>Remove one title’s forecast errors at a time, keeping all predictions fixed. Repeating last month’s reading still wins in every one of the 50 recalculations for each lookback.</p>
     ${table(["Lookback", "Titles where peers win", "Range after omitting one title", "Ranking flips?"], results)}
-    <p class="sub">The gap is peer error minus last-reading error in percentage points. Negative values favour peers. This checks the influence of each title on the score. The models were never retrained, and both windows use the same test period.</p>
+    <p class="sub">The gap tells you how much extra error the three matches added, in percentage points. A negative gap means they helped. I kept the forecasts fixed and changed only which results counted towards the score.</p>
     ${breakdown}</section>`;
 }
 
@@ -343,37 +351,27 @@ function twins() {
       norm = (v) => v.map((x) => (x * v.length) / v.reduce((a, b) => a + b, 0)),
       a = norm(slice(t, h.queryStart, h.queryEnd)),
       b = norm(slice(o, h.start, h.end));
-    info = `<h2>${t.name} &amp; ${o.name}</h2><p>Each line averages 1 within its own window. The largest monthly gap between the two curves is ${Math.max(...a.map((x, i) => Math.abs(x - b[i]))).toFixed(2)} average-level units.</p>${plot(
+    info = `<h2>${t.name} &amp; ${o.name}</h2><p>A value of 1 means the article’s usual daily readership over this period. At their furthest apart, the lines differ by ${(100 * Math.max(...a.map((x, i) => Math.abs(x - b[i])))).toFixed(1)} percentage points relative to their own averages.</p>${plot(
       a.map((_, i) => "Month " + (i + 1)),
       [
         { n: t.name, v: a },
         { n: o.name, v: b },
       ],
-      "Solid teal: " +
-        t.name +
-        " (" +
-        h.queryStart +
-        " to " +
-        h.queryEnd +
-        "). Dashed red: " +
-        o.name +
-        " (" +
-        h.start +
-        " to " +
-        h.end +
-        ").",
+      t.name + " appears in teal (" + displayDate(h.queryStart) + " to " +
+        displayDate(h.queryEnd) + "). The red line shows " + o.name + " (" +
+        displayDate(h.start) + " to " + displayDate(h.end) + ").",
     )}${table(
       ["Match", "Peer dates", "Distance"],
       m.map((v) => [
         topic(v.id).name,
-        v.start + " to " + v.end,
+        displayDate(v.start) + " to " + displayDate(v.end),
         v.distance.toFixed(3),
       ]),
     )}`;
   }
   return (
     head(
-      "The comparisons",
+      "Forecasts",
       "Can the past predict next month?",
       "Choose an article to see which histories most closely matched it. The test below checks whether those matches helped predict the next month of readership.",
     ) +
@@ -397,11 +395,11 @@ function twins() {
         ? select(
             "cut",
             "Information through",
-            Object.keys(tw.asOf).map((x) => [x, x]),
+            Object.keys(tw.asOf).map((x) => [x, displayDate(x)]),
             state.cut,
           )
         : select("window", "Whole window", windows, state.window)
-    }</div>${info}<section class="paper"><h2>Did the match help?</h2><p>For each lookback, we tested ${tw.backtest["6"].n} one-month forecasts from January 2023 to October 2025. Repeating the latest reading beat both alternatives shown here.</p>${table(
+    }</div>${info}<section class="paper"><h2>Did the match help?</h2><p>For each lookback, I tested ${tw.backtest["6"].n} one-month forecasts from January 2023 to October 2025. Repeating the latest reading beat both alternatives shown here.</p>${table(
       ["Lookback", "Three analogues", "Latest month", "Year-ago month"],
       ["6", "12"].map((k) => [
         k + " months",
@@ -424,14 +422,14 @@ async function replay() {
     title = head(
       "Buying decision · 5 June 2017",
       "How many spinners would you buy?",
-      "Your supplier wants a number. You have $600 in the till and one chance to order. Choose a quantity before you see what happened next.",
+      "You have $600 and one chance to place an order. Two reports from May give you a sense of what toy sellers were up against.",
     );
   const terms =
     '<p class="sub">You start with $600. Each toy costs $3 and sells for $8, with a $0.50 fee per retail sale. Marketing costs $60 if you order. Demand starts at 55 units and falls 25% each month. After month four, 30% of leftovers clear at $4.50 and the rest at $1.</p>';
   if (!state.sealed)
     return (
       title +
-      `<div class="split"><section><h2>The buying brief</h2><p>You buy for a small US toy shop. Here’s what a wholesaler and a retailer had reported by June 5.</p>${evidence(p.evidence)}</section><section><h2>What you can see</h2>${plot(p.months, [{ n: "Article views", v: p.views }], "Monthly article views through May 2017. January–March have no returned counts.")}<p class="sub">Views jumped from 210,404 in April to 2,313,025 in May. Counts come from a later historical extract.</p></section></div><div class="paper"><h2>Place your order</h2>${terms}${choices.map(([k, n, u, d]) => `<label class="radio"><input type="radio" name="decision" value="${k}" ${state.choice === k ? "checked" : ""}>${n} · ${u} units${u ? (d ? " in month two" : " immediately") : ""}</label>`).join("")}<div class="actions"><button id="seal" ${state.choice ? "" : "disabled"}>See what happened</button></div></div>`
+      `<div class="split"><section><h2>What other shops reported</h2><p>A wholesaler in Ohio and a shop in Michigan faced two different problems.</p>${evidence(p.evidence)}</section><section><h2>A surge in pageviews</h2>${plot(p.months, [{ n: "Article views", v: p.views }], "Monthly article views through May 2017. No counts were available for the first three months of 2017.")}<p class="sub">Views jumped from 210,404 in April to 2,313,025 in May. Counts come from a later historical extract.</p></section></div><div class="paper"><h2>Place your order</h2>${terms}${choices.map(([k, n, u, d]) => `<label class="radio"><input type="radio" name="decision" value="${k}" ${state.choice === k ? "checked" : ""}>${n} · ${u} units${u ? (d ? " in month two" : " immediately") : ""}</label>`).join("")}<div class="actions"><button id="seal" ${state.choice ? "" : "disabled"}>See what happened</button></div></div>`
     );
   const a = await get("outcome"),
     c = choices.find((x) => x[0] === state.choice);
@@ -451,13 +449,13 @@ async function replay() {
       call +
         " The receipt uses the shop’s hypothetical demand. The chart shows what actually happened to readership.",
     ) +
-    `<div class="split outcome"><section><h2>What happened next</h2>${plot(a.months, [{ n: "Views", v: a.views }], "Observed readership. The buying decision followed the May 2017 observation.")}${evidence(a.evidence)}</section><section><h2>Your hypothetical shop</h2>${shopOutcome(c[2], c[3])}<div class="actions"><a href="#lab/${c[2]}/0/${c[3]}">Inspect this order in the ledger</a><button id="again">Try again</button><a href="#orders">Test different delivery times</a></div></section></div>`
+    `<div class="split outcome"><section><h2>How quickly interest faded</h2>${plot(a.months, [{ n: "Views", v: a.views }], "Observed readership. The buying decision followed the May 2017 observation.")}${evidence(a.evidence)}</section><section><h2>Your hypothetical shop</h2>${shopOutcome(c[2], c[3])}<div class="actions"><a href="#lab/${c[2]}/0/${c[3]}">Inspect this order in the ledger</a><button id="again">Try again</button><a href="#orders">Test different delivery times</a></div></section></div>`
   );
 }
 function research() {
   return (
     head(
-      "Research desk",
+      "Research by Tannistha Kala",
       "Sources and methods",
       "Read the two-page analyst brief, check the calculations or download the underlying data.",
     ) +
@@ -476,7 +474,7 @@ function research() {
       )
       .join(
         "",
-      )}</section><section><h2>Data and code</h2><a class="chapter" href="https://github.com/tannistha-kala/hype-ledger/archive/refs/heads/main.zip"><h3>Source code, tests and data (ZIP)</h3></a><p>There are 5,617 observed topic-months. After excluding the affected air-fryer months, 5,585 are eligible for comparison.</p><div class="actions"><a class="btn" href="data/monthly.csv" download>Download the panel</a><a href="data/sources.json">Source register</a><a href="docs/dictionary.html">Data dictionary</a><a href="data/orders.csv">Inventory scenarios</a></div><div class="paper"><h2>About this edition</h2><p>Tannistha Kala’s independent, AI-assisted student project. The monthly records measure readership. A shop’s costs, demand and receipts are separate assumptions that you can change.</p></div><a href="media/credits.json">Photography credits</a> · <a href="media/font-credits.json">Type credits</a></section></div>`
+      )}</section><section><h2>Data and code</h2><a class="chapter" href="https://github.com/tannistha-kala/hype-ledger/archive/refs/heads/main.zip"><h3>Source code, tests and data (ZIP)</h3></a><p>I found 5,617 monthly records across 50 articles. A page merger made 32 months of air fryer data hard to compare, leaving 5,585 records for analysis.</p><div class="actions"><a class="btn" href="data/monthly.csv" download>Download monthly views (CSV)</a><a href="data/sources.json">Source register</a><a href="docs/dictionary.html">Data dictionary</a><a href="data/orders.csv">Inventory scenarios</a></div><div class="paper"><h2>Why I built Hype Ledger</h2><p>I wanted to know what a shopkeeper could learn from a sudden rush of attention online. Wikipedia tells me how many times people read about a toy. How many of them walked into a shop and paid for one?</p><p>That second number is missing. So I kept the shop’s sales assumptions separate. In the simulator, you can change demand without changing a single pageview.</p><p class="sub">An independent student project by Tannistha Kala, developed with AI assistance.</p></div><a href="media/credits.json">Photography credits</a> · <a href="media/font-credits.json">Type credits</a></section></div>`
   );
 }
 function decorateIntro(intro, route) {
@@ -484,7 +482,7 @@ function decorateIntro(intro, route) {
     const samples = ["spinner", "bubble", "crocs"];
     intro.classList.add("indexIntro");
     intro.innerHTML = `<div>${intro.innerHTML}</div>
-    <aside aria-label="Three sample histories"><div class="figureTitle"><span>Daily views, 2016–25</span><span>Retention</span></div>
+    <aside aria-label="Three sample histories"><div class="figureTitle"><span>Daily views from 2016 to 2025</span><span>Retention</span></div>
     ${samples.map((id, i) => strip(topic(id), i)).join("")}
     <p class="source-note">Each line uses its own peak. Retention shows the share left in months four to six.</p></aside>`;
   }
@@ -550,6 +548,8 @@ async function render() {
     clearTimeout(timer);
     main.removeAttribute("aria-busy");
     main.dataset.page = r || "home";
+    document.querySelector('meta[name="theme-color"]').content =
+      getComputedStyle(main).getPropertyValue("--press").trim();
     main.innerHTML = html;
     if (r === "archive") {
       entry();
@@ -655,7 +655,7 @@ function switchCase(rows) {
       "From FY2018 to FY2020, annual views of the Nintendo Switch article fell 25.9%. Over those same two years, Nintendo’s annual hardware sell-in rose about 39.7%.",
     ) +
     `<section class="split"><div><h2>Eight fiscal years, indexed to 2018</h2>
-    <p><strong style="color:#105f68">Pageviews (solid)</strong> &nbsp; <strong style="color:#b0371c">Hardware sell-in (dashed)</strong></p>${chart}</div>
+    <p><strong style="color:#005e60">Pageviews (solid)</strong> &nbsp; <strong style="color:#c41b34">Hardware sell-in (dashed)</strong></p>${chart}</div>
     <div class="paper"><div class="k">Retail implications</div><h2>Would you cut the order?</h2>
     <p>A buyer following the article alone would have seen two consecutive declines. In that time Nintendo increased annual hardware sales from roughly 15 million to 21 million units.</p>
     <p>In FY2024 the signals reversed. Readership rose while hardware sales fell. Before changing an order, I’d check local weekly receipts, stockouts and units sold per store. None of those appears in a pageview count.</p></div></section>
@@ -672,7 +672,7 @@ function switchCase(rows) {
         fmt(r.views),
         r.sell_in_m.toFixed(2),
         r.direction === "Opposite"
-          ? '<b style="color:#b0371c">Opposite</b>'
+          ? '<b style="color:#c41b34">Opposite</b>'
           : r.direction,
       ]),
     )}

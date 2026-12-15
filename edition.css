@@ -11,16 +11,6 @@
   gap: 2%;
   padding: clamp(36px, 3.6vw, 56px) 0 clamp(39px, 4vw, 60px);
 }
-.storyText .k {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-.storyText .k span {
-  width: 32px;
-  height: 1px;
-  background: currentColor;
-}
 .storyText h1 {
   font-weight: 530;
   font-size: clamp(68px, 7.08vw, 99px);
@@ -33,7 +23,6 @@
 .storyText h1 i {
   font-weight: 470;
   letter-spacing: -0.04em;
-  color: var(--red);
 }
 .standfirst {
   font-size: clamp(17px, 1.45vw, 21px);
@@ -81,23 +70,23 @@
   left: 43%;
   width: 46%;
   transform: rotate(10deg);
-  filter: drop-shadow(0 0.3cqw 0.25cqw #51321025)
-    drop-shadow(0.6cqw 1.4cqw 1cqw #62482222);
+  filter: drop-shadow(0 0.3cqw 0.25cqw #03093742)
+    drop-shadow(0.6cqw 1.4cqw 1cqw #03093744);
 }
 .ticket {
-  color: #28251f;
+  color: #161622;
   font:
     500 2.33cqw/1.55 Plex,
     monospace;
   padding: 5.1cqw 4cqw 4.2cqw;
   background: linear-gradient(
     95deg,
-    #ebe8df 0%,
-    #fffefa 10%,
-    #fffefa 46%,
-    #fbfaf4 75%,
-    #f3f0e7 98%,
-    #ede9de
+    #e0e0e4 0%,
+    #ffffff 10%,
+    #ffffff 46%,
+    #fafafa 75%,
+    #f1f1f5 98%,
+    #dddddf
   );
   mask:
     linear-gradient(black, black) center/calc(100% + 1px) calc(100% - 1.42cqw)
@@ -180,8 +169,8 @@
   top: 15%;
   width: 48.5%;
   transform: rotate(-38deg);
-  filter: drop-shadow(0 0.4cqw 0.25cqw #320f024a)
-    drop-shadow(0.7cqw 1.6cqw 1cqw #4014053b);
+  filter: drop-shadow(0 0.4cqw 0.25cqw #02051f80)
+    drop-shadow(0.7cqw 1.6cqw 1cqw #02051f66);
 }
 .spinner,
 .spinner:hover {
@@ -214,7 +203,7 @@
   display: grid;
   place-content: center;
   text-align: center;
-  color: #341c11;
+  color: #17162a;
   transform: rotate(15deg);
   filter: drop-shadow(1px 2px 1px #3b170e33);
 }
@@ -223,7 +212,7 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: #faca46;
+  background: #ffda24;
   clip-path: polygon(
     50% 100%,
     55.11% 95.31%,
@@ -479,36 +468,36 @@
   line-height: 1.48;
 }
 .darkSpread {
-  background: #361a1b;
+  background: #14132d;
   color: var(--bg);
-  box-shadow: 0 0 0 100vmax #361a1b;
+  box-shadow: 0 0 0 100vmax #14132d;
   clip-path: inset(0 -100vmax);
   grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.2fr);
 }
 .darkSpread .k {
-  color: #efc783;
+  color: #ffda24;
 }
 .darkSpread .positive {
-  color: #a3ddcf;
+  color: #5af2bc;
 }
 .darkSpread .negative {
-  color: #ffa994;
+  color: #ff9a88;
 }
 .darkSpread .actions a:not(.btn) {
-  text-decoration-color: #cdaea4;
+  text-decoration-color: #c8d2ee;
 }
 .darkSpread a:not(.btn):hover {
-  color: #ffd9a0;
+  color: #ffde4a;
 }
 .darkSpread .btn {
-  background: #fae1b3;
+  background: #ffda24;
   color: var(--wine);
 }
 .darkSpread .btn:hover {
   background: white;
 }
 .darkSpread .source-note {
-  color: #ddcec2;
+  color: #ced5f4;
 }
 .darkSpread .exhibit {
   background: var(--sheet);
@@ -559,31 +548,31 @@
   transform: translateY(-2px);
 }
 .cell.top {
-  background: #135550;
+  background: #004839;
   color: white;
 }
 .cell.high {
-  background: #237371;
+  background: #006651;
   color: white;
 }
 .cell.mid {
-  background: #abd3c5;
-  color: #183832;
+  background: #74deb6;
+  color: #06261d;
 }
 .cell.low {
-  background: #d4e6d6;
-  color: #183832;
+  background: #c3f5e1;
+  color: #06261d;
 }
 .cell.zero {
-  background: #efebe1;
+  background: #e2e9f4;
 }
 .cell.loss {
-  background: #f0b39c;
-  color: #631a11;
+  background: #ffaaa0;
+  color: #480014;
 }
 .cell.loss2 {
-  background: #a32c16;
-  color: #fff8ed;
+  background: #b41034;
+  color: #fff;
 }
 .dispatch {
   grid-template-columns: 1fr 1fr;
@@ -653,7 +642,7 @@
   font-variant-numeric: tabular-nums;
 }
 .score > div {
-  background: #e3dbcc;
+  background: #e1e5fa;
   height: 10px;
 }
 .score i {
@@ -671,7 +660,7 @@
 .atlas {
   margin-top: 25px;
   padding: 15px 20px 15px 18px;
-  background: #eee9dc;
+  background: #e9eeff;
   border: none;
   border-left: 3px solid var(--teal);
 }
@@ -717,8 +706,8 @@
   padding: 5px 0;
   font-size: 15px;
   gap: 0;
-  border-bottom: 1px solid #d7d1c2;
-  color: #2a231f;
+  border-bottom: 1px solid #c6cae0;
+  color: #17162a;
 }
 .stripe:hover,
 .stripe:focus-visible {
@@ -783,7 +772,7 @@
   grid-column: 1/-1;
 }
 #answer {
-  background: #e5ece1;
+  background: #dcf8ec;
   padding: 20px 22px;
   border-left: 3px solid var(--teal);
   margin: 22px 0;
@@ -1046,9 +1035,6 @@
   .storyText .k {
     font-size: 10.7px;
   }
-  .storyText .k span {
-    width: 25px;
-  }
   .byline {
     font-size: 13px;
   }
@@ -1265,7 +1251,7 @@
 }
 .plotValue {
   display: block;
-  background: #ede8db;
+  background: #e9efff;
   padding: 8px 11px;
   font: 500 13px/1.45 var(--mono);
   margin: 8px 0;
@@ -1282,7 +1268,7 @@
   background: var(--sheet);
   padding: 26px clamp(18px, 2.15vw, 34px);
   margin: 20px 0;
-  box-shadow: 0 4px 18px #4021100c;
+  box-shadow: 0 4px 18px #10112c17;
 }
 .statement:before,
 .statement:after {
@@ -1393,5 +1379,132 @@
 @media (max-width: 540px) {
   .outcome h2 {
     font-size: 30px;
+  }
+}
+
+/* Carry each section's colour through its navigation. */
+:root {
+  --press: #192fbd;
+  --pressText: #fff;
+  --spot: #ffdc2e;
+  --pressLink: var(--spot);
+  --seam: #ffffff55;
+}
+.shell:has(> main:is([data-page="orders"], [data-page="lab"])) {
+  --press: #14132d;
+}
+.shell:has(> main[data-page="twins"]) {
+  --press: #005048;
+}
+.shell:has(> main[data-page="research"]) {
+  --press: #a00e31;
+}
+.shell:has(> main[data-page="case"]) {
+  --press: var(--spot);
+  --pressText: var(--ink);
+  --pressLink: #192fbd;
+  --seam: #10132655;
+}
+.coverStory,
+.intro,
+.mast:has(nav) {
+  color: var(--pressText);
+  background: var(--press);
+  box-shadow: 0 0 0 100vmax var(--press);
+  clip-path: inset(0 -100vmax);
+  border-bottom: none;
+}
+.mast:has(nav) {
+  border-bottom: 1px solid var(--seam);
+}
+.mast .read {
+  border-radius: 0;
+}
+.mast:has(nav) img {
+  filter: brightness(0) invert(1);
+}
+.shell:has([data-page="case"]) .mast img {
+  filter: none;
+}
+.mast:has(nav) :is(a:hover, #menu:hover, a[aria-current]),
+.coverStory .k,
+.intro .k,
+.pen,
+.coverStory a:not(.btn):hover {
+  color: var(--pressLink);
+}
+.mast:has(nav) .read:hover {
+  background: transparent;
+}
+.mast:not(:has(nav)) {
+  border-bottom: 2px solid var(--press);
+}
+.mast.open nav {
+  border-color: var(--seam);
+}
+.coverStory .k {
+  font-size: 13px;
+  letter-spacing: .066em;
+}
+.coverStory .k, .intro .k {
+  font-weight: 500;
+}
+.storyText .byline span,
+.storyText a:not(.btn) {
+  color: inherit;
+}
+.byline span:before {
+  background: currentColor;
+}
+.storyText .btn {
+  background: var(--spot);
+  color: #0c122a;
+}
+.storyText .btn:hover {
+  background: white;
+}
+.storyText a.readlink {
+  text-decoration-color: currentColor;
+}
+:is(.coverStory, .intro, .darkSpread, .mast:has(nav)) :focus-visible {
+  outline-color: var(--pressLink);
+}
+.spread {
+  border: 0;
+}
+.intro .figureTitle, .intro .stripe, .intro .source-note {
+  color: var(--pressText);
+}
+.intro .stripe, .intro .figureTitle {
+  border-color: var(--seam);
+}
+.intro .stripe:hover, .intro .stripe:focus-visible {
+  background: #ffffff15;
+  color: var(--pressLink);
+}
+.intro .stripe svg {
+  color: var(--spot);
+}
+.intro .stripe svg path[stroke-opacity] {
+  stroke: var(--spot);
+}
+.intro .stripe svg > path:first-of-type {
+  stroke: var(--seam);
+}
+/* Preserve the red and blue controllers on the yellow page. */
+[data-page="case"] .marginArt {
+  mix-blend-mode: normal;
+  transform: translateY(-50%) rotate(-6deg);
+  clip-path: polygon(6.2% 20%, 6.9% 16%, 8.4% 12.8%, 10.6% 10%, 13% 8.8%, 15.8% 9%,
+    88% 25%, 91% 26.5%, 93.2% 29%, 95% 33%, 96% 38%, 93.4% 81%, 92.7% 85%,
+    91% 89%, 89% 91.5%, 86% 93%, 83% 93%, 11% 73.5%, 8.5% 72%, 6.4% 69.5%,
+    4.9% 66%, 4% 61%, 4.1% 57%);
+}
+@media (max-width: 780px) {
+  [data-page="case"] .marginArt {
+    transform: rotate(-6deg);
+  }
+  .coverStory .k {
+    font-size: 11.5px;
   }
 }

@@ -34,15 +34,15 @@
   box-sizing: border-box;
 }
 html {
-  --bg: #f7f4eb;
-  --sheet: #fffdf7;
-  --ink: #251f1b;
-  --rule: #bdb6a9;
-  --hair: #d7d1c4;
-  --muted: #635e54;
-  --red: #ae321d;
-  --teal: #095f63;
-  --wine: #391919;
+  --bg: #ffffff;
+  --sheet: #f2f5ff;
+  --ink: #101326;
+  --rule: #b4bcd5;
+  --hair: #d5dbeb;
+  --muted: #494f66;
+  --red: #ba2339;
+  --teal: #006554;
+  --wine: #101326;
   --serif: News, Georgia, serif;
   --mono: Plex, "Courier New", monospace;
   --gap: clamp(30px, 5vw, 82px);
@@ -97,8 +97,8 @@ a:hover,
   outline-offset: 4px;
 }
 ::selection {
-  background: #ffe1aa;
-  color: #31170e;
+  background: #ffe353;
+  color: #111329;
 }
 .mast,
 nav,
@@ -374,7 +374,7 @@ button,
     sans-serif;
   border: 0;
   background: var(--red);
-  color: #fffdf8;
+  color: #ffffff;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -391,7 +391,7 @@ button,
 }
 button:hover,
 .btn:hover {
-  background: #772310;
+  background: #8e1028;
   color: #fff;
 }
 button:disabled {
@@ -421,7 +421,7 @@ button:disabled {
 select {
   appearance: auto;
   background: var(--sheet);
-  border: 1px solid #958c7c;
+  border: 1px solid #828a9e;
   min-height: 43px;
   padding: 9px 11px;
   width: 100%;
@@ -456,7 +456,7 @@ input[type="range"] {
 .radio:has(:checked) {
   color: var(--red);
   font-weight: 650;
-  background: #fbf0e4;
+  background: #ffeff1;
 }
 .radio:hover {
   background: var(--bg);
@@ -534,7 +534,7 @@ thead th {
   font-size: 0.88rem;
 }
 tbody tr:hover {
-  background: #604f1710;
+  background: #1232a20c;
 }
 .note {
   margin: 18px 0;
