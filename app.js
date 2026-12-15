@@ -44,8 +44,8 @@ const topic = (id) => panel.topics.find((t) => t.id === id),
           "'": "&#39;",
         })[c],
     );
-const head = (k, n, d) =>
-  `<section class="intro"><div class="k">${k}</div><h1>${n}</h1><p class="lead">${d}</p></section>`;
+const head = (n, d) =>
+  `<section class="intro"><h1>${n}</h1><p class="lead">${d}</p></section>`;
 const select = (id, n, opts, chosen) =>
   `<label class="field">${n}<select id="${id}">${opts.map(([k, v]) => `<option value="${esc(k)}" ${chosen === k ? "selected" : ""}>${esc(v)}</option>`).join("")}</select></label>`;
 const table = (h, rows) =>
@@ -134,7 +134,7 @@ function plot(labels, series, caption) {
       return `<g class="point" data-value="${esc(label)} · ${values}"><path stroke="#252944" stroke-dasharray="4 3" d="M${x(i)} 15 V205"/>${series.map((s, k) => (s.v[i] == null ? "" : `<circle cx="${x(i)}" cy="${y(s.v[i])}" r="5" stroke="${colors[k]}" fill="#fff" stroke-width="2"/>`)).join("")}</g>`;
     })
     .join("");
-  return `<figure class="plot"><div class="plotFrame"><svg viewBox="-20 0 720 245" role="img" aria-label="${esc(caption)}"><g fill="#41485a" class="axes" font-size="14" font-family="DM,Arial">${axes}${ticks}</g>${paths}${hits}</svg>
+  return `<figure class="plot"><div class="plotFrame"><svg viewBox="-20 0 720 245" role="img" aria-label="${esc(caption)}"><g fill="#41485a" class="axes" font-size="14" font-family="Archivo,Arial">${axes}${ticks}</g>${paths}${hits}</svg>
   <input type="range" value="0" min="0" max="${labels.length - 1}" step="1" class="chartProbe" aria-label="Inspect a data point"></div>
   <output class="plotValue">Select a point to see its value.</output>
   <figcaption>${esc(caption)}</figcaption></figure>`;
@@ -169,9 +169,8 @@ function connectPlots() {
 function arch() {
   return (
     head(
-      "Reader interest from 2016 to 2025",
       "The attention archive",
-      "Track ten years of English Wikipedia readership across 50 articles. Compare the timing of their peaks and how much interest lasted.",
+      "Compare 50 English Wikipedia articles from 2016 to 2025. When did each one peak, and how much of that readership stuck around?",
     ) +
     atlas() +
     `<div class="fields"><label class="field">Search the archive<input id="search" type="search" placeholder="Try matcha" value="${esc(state.search)}"></label>${select(
@@ -213,7 +212,7 @@ function entry() {
     raw = t.raw.slice(i),
     m = metrics[t.id][state.period],
     sources = ev.filter((e) => e.topic === t.name);
-  box.innerHTML = `<div class="k">${esc(t.category)}</div><h2>${esc(t.name)}</h2><p>${esc(t.scope)} ${t.id === "switch" ? '<a href="#case">Compare hardware sales</a>' : t.id === "spinner" ? '<a href="#replay">Replay the June 2017 order</a>' : ""}</p><div class="fields">${select("period", "Observation window", windows, state.period)}${select(
+  box.innerHTML = `<div class="collectionName">${esc(t.category)}</div><h2>${esc(t.name)}</h2><p>${esc(t.scope)} ${t.id === "switch" ? '<a href="#case">Compare hardware sales</a>' : t.id === "spinner" ? '<a href="#replay">Replay the June 2017 order</a>' : ""}</p><div class="fields">${select("period", "Observation window", windows, state.period)}${select(
     "unit",
     "Chart measure",
     [
@@ -281,7 +280,7 @@ function poolComparison() {
       ],
     ];
   });
-  return `<section class="robust" id="pool-comparison"><span class="k">From 24 to 50</span>
+  return `<section class="robust" id="pool-comparison">
   <h2>Why did the result change?</h2>
   <p>First, keep the original 278 forecasts in each test and give the model more histories to choose from. With twelve months of input, its average error rose from ${errorPct(cohorts["12"].peers24)} to ${errorPct(cohorts["12"].peers50)}. It still beat the simple rule on those same cases.</p>
   <p>Then score the 311 forecasts for the new titles. Repeating last month’s figure worked better on this group by enough to reverse the overall result.</p>
@@ -327,7 +326,7 @@ function scoringExhibit() {
     <a href="data/backtest-${k}.csv" download>Download all ${k}-month forecasts</a></details>`,
     )
     .join("");
-  return `<section class="robust"><span class="k">Sensitivity check</span><h2>Could one title change the result?</h2>
+  return `<section class="robust"><h2>Could one title change the result?</h2>
     <p>Remove one title’s forecast errors at a time, keeping all predictions fixed. Repeating last month’s reading still wins in every one of the 50 recalculations for each lookback.</p>
     ${table(["Lookback", "Titles where peers win", "Range after omitting one title", "Ranking flips?"], results)}
     <p class="sub">The gap tells you how much extra error the three matches added, in percentage points. A negative gap means they helped. I kept the forecasts fixed and changed only which results counted towards the score.</p>
@@ -371,7 +370,6 @@ function twins() {
   }
   return (
     head(
-      "Forecasts",
       "Can the past predict next month?",
       "Choose an article to see which histories most closely matched it. The test below checks whether those matches helped predict the next month of readership.",
     ) +
@@ -420,9 +418,8 @@ const choices = [
 async function replay() {
   let p = await get("decision"),
     title = head(
-      "Buying decision · 5 June 2017",
       "How many spinners would you buy?",
-      "You have $600 and one chance to place an order. Two reports from May give you a sense of what toy sellers were up against.",
+      "It’s 5 June 2017. Your toy shop has $600 and one chance to place an order. Here’s what sellers reported in May.",
     );
   const terms =
     '<p class="sub">You start with $600. Each toy costs $3 and sells for $8, with a $0.50 fee per retail sale. Marketing costs $60 if you order. Demand starts at 55 units and falls 25% each month. After month four, 30% of leftovers clear at $4.50 and the rest at $1.</p>';
@@ -444,7 +441,6 @@ async function replay() {
       : `A ${priceLabel(Math.abs(result.profit))} ${result.profit > 0 ? "profit" : "loss"} after four months`;
   return (
     head(
-      "Buying game · Your result",
       headline,
       call +
         " The receipt uses the shop’s hypothetical demand. The chart shows what actually happened to readership.",
@@ -455,7 +451,6 @@ async function replay() {
 function research() {
   return (
     head(
-      "Research by Tannistha Kala",
       "Sources and methods",
       "Read the two-page analyst brief, check the calculations or download the underlying data.",
     ) +
@@ -474,7 +469,7 @@ function research() {
       )
       .join(
         "",
-      )}</section><section><h2>Data and code</h2><a class="chapter" href="https://github.com/tannistha-kala/hype-ledger/archive/refs/heads/main.zip"><h3>Source code, tests and data (ZIP)</h3></a><p>I found 5,617 monthly records across 50 articles. A page merger made 32 months of air fryer data hard to compare, leaving 5,585 records for analysis.</p><div class="actions"><a class="btn" href="data/monthly.csv" download>Download monthly views (CSV)</a><a href="data/sources.json">Source register</a><a href="docs/dictionary.html">Data dictionary</a><a href="data/orders.csv">Inventory scenarios</a></div><div class="paper"><h2>Why I built Hype Ledger</h2><p>I wanted to know what a shopkeeper could learn from a sudden rush of attention online. Wikipedia tells me how many times people read about a toy. How many of them walked into a shop and paid for one?</p><p>That second number is missing. So I kept the shop’s sales assumptions separate. In the simulator, you can change demand without changing a single pageview.</p><p class="sub">An independent student project by Tannistha Kala, developed with AI assistance.</p></div><a href="media/credits.json">Photography credits</a> · <a href="media/font-credits.json">Type credits</a></section></div>`
+      )}</section><section><h2>Data and code</h2><a class="chapter" href="https://github.com/tannistha-kala/hype-ledger/archive/refs/heads/main.zip"><h3>Source code, tests and data (ZIP)</h3></a><p>I found 5,617 monthly records across 50 articles. A page merger made 32 months of air fryer data hard to compare, leaving 5,585 records for analysis.</p><div class="actions"><a class="btn" href="data/monthly.csv" download>Download monthly views (CSV)</a><a href="data/sources.json">Source register</a><a href="docs/dictionary.html">Data dictionary</a><a href="data/orders.csv">Inventory scenarios</a></div><div class="paper"><h2>Why I built Hype Ledger</h2><p>I wanted to know what a shopkeeper could learn from a sudden rush of attention online. Wikipedia tells me how many times people read about a toy. How many of them walked into a shop and paid for one?</p><p>That second number is missing. So I kept the shop’s sales assumptions separate. In the simulator, you can change demand without changing a single pageview.</p></div><a href="media/credits.json">Photography credits</a> · <a href="media/font-credits.json">Type credits</a></section></div>`
   );
 }
 function decorateIntro(intro, route) {
@@ -650,13 +645,12 @@ function switchCase(rows) {
   );
   return (
     head(
-      "Commercial case study · Nintendo Switch",
       "Nintendo Switch sales and readership",
       "From FY2018 to FY2020, annual views of the Nintendo Switch article fell 25.9%. Over those same two years, Nintendo’s annual hardware sell-in rose about 39.7%.",
     ) +
     `<section class="split"><div><h2>Eight fiscal years, indexed to 2018</h2>
     <p><strong style="color:#005e60">Pageviews (solid)</strong> &nbsp; <strong style="color:#c41b34">Hardware sell-in (dashed)</strong></p>${chart}</div>
-    <div class="paper"><div class="k">Retail implications</div><h2>Would you cut the order?</h2>
+    <div class="paper"><h2>Would you cut the order?</h2>
     <p>A buyer following the article alone would have seen two consecutive declines. In that time Nintendo increased annual hardware sales from roughly 15 million to 21 million units.</p>
     <p>In FY2024 the signals reversed. Readership rose while hardware sales fell. Before changing an order, I’d check local weekly receipts, stockouts and units sold per store. None of those appears in a pageview count.</p></div></section>
     <section class="verdict"><h2>Three of seven annual changes went in opposite directions</h2>

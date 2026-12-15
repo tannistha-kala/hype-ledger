@@ -185,7 +185,7 @@
     );
   }
   function shopView() {
-    return `<section class="intro"><div class="k">The cash ledger</div>
+    return `<section class="intro">
       <h1>Inventory simulator</h1>
       <p class="lead">Change the order, delivery date or selling price to see how cash moves through the shop over four months.</p></section>
       <section class="split" aria-label="Launch simulator"><div>

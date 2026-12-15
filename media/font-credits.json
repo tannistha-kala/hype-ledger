@@ -1,67 +1,14 @@
 [
   {
-    "asset": "instrument-serif.woff2",
-    "original_title": "Instrument Serif",
-    "author": "Copyright 2022 The Instrument Serif Project Authors (https://github.com/Instrument/instrument-serif)",
+    "asset": "archivo.woff2",
+    "original_title": "Archivo",
+    "author": "Copyright 2020 The Archivo Project Authors (https://github.com/Omnibus-Type/Archivo)",
     "licence": "SIL Open Font License 1.1",
-    "licence_url": "https://raw.githubusercontent.com/google/fonts/main/ofl/instrumentserif/OFL.txt",
-    "source": "https://fonts.google.com/specimen/Instrument+Serif",
-    "original": "https://fonts.gstatic.com/s/instrumentserif/v5/jizBRFtNs2ka5fXjeivQ4LroWlx-6zUTjg.woff2",
-    "source_sha256": "5eb09b5ac0e28b67c2f041c8ba6d244604ca0c0980d65912ab2d47fed84ddc31",
-    "changes": "Original Latin-subset WOFF2 from Google Fonts."
-  },
-  {
-    "asset": "instrument-serif-italic.woff2",
-    "original_title": "Instrument Serif",
-    "author": "Copyright 2022 The Instrument Serif Project Authors (https://github.com/Instrument/instrument-serif)",
-    "licence": "SIL Open Font License 1.1",
-    "licence_url": "https://raw.githubusercontent.com/google/fonts/main/ofl/instrumentserif/OFL.txt",
-    "source": "https://fonts.google.com/specimen/Instrument+Serif",
-    "original": "https://fonts.gstatic.com/s/instrumentserif/v5/jizHRFtNs2ka5fXjeivQ4LroWlx-6zAjjH7M.woff2",
-    "source_sha256": "5a51946dfffa82972bc98745359c46761515641fda557c25116459a9f83da4a7",
-    "changes": "Original Latin-subset WOFF2 from Google Fonts."
-  },
-  {
-    "asset": "dm-sans.woff2",
-    "original_title": "DM Sans",
-    "author": "Copyright 2014 The DM Sans Project Authors (https://github.com/googlefonts/dm-fonts)",
-    "licence": "SIL Open Font License 1.1",
-    "licence_url": "https://raw.githubusercontent.com/google/fonts/main/ofl/dmsans/OFL.txt",
-    "source": "https://fonts.google.com/specimen/DM+Sans",
-    "original": "https://fonts.gstatic.com/s/dmsans/v17/rP2Yp2ywxg089UriI5-g4vlH9VoD8Cmcqbu0-K4.woff2",
-    "source_sha256": "9fea608a947e67020c33cad9a6fe3d60c54119dfb8cff87768a8117a15ed7543",
-    "changes": "Original Latin-subset WOFF2 from Google Fonts."
-  },
-  {
-    "asset": "title.woff2",
-    "original_title": "Barlow Condensed Bold",
-    "author": "The Barlow Project Authors",
-    "licence": "SIL Open Font License 1.1",
-    "source": "https://fontsource.org/fonts/barlow-condensed",
-    "source_sha256": "3787a5a419171630e6890cfa47c4da067474d005cd0ff8dc11ec090fdc3ee2b8",
-    "changes": "Latin subset, weight 700, served locally."
-  },
-  {
-    "asset": "newsreader.woff2",
-    "original_title": "newsreader",
-    "author": "Copyright 2020 The Newsreader Project Authors (http://github.com/productiontype/Newsreader) Newsreader-Italic[opsz,wght].ttf: Copyright 2020 The Newsreader Project Authors (http://github.com/productiontype/Newsreader)",
-    "licence": "SIL Open Font License 1.1",
-    "licence_url": "newsreader-OFL.txt",
-    "source": "https://fontsource.org/fonts/newsreader",
-    "original": "https://cdn.jsdelivr.net/npm/@fontsource-variable/newsreader@5.3.1/files/newsreader-latin-standard-normal.woff2",
-    "source_sha256": "6e4f2958c3a7c4a80acde4e5a679abe7e01bc1e30b92be3c7a8b696ef401d101",
-    "changes": "Unmodified Latin subset."
-  },
-  {
-    "asset": "newsreader-italic.woff2",
-    "original_title": "newsreader",
-    "author": "Copyright 2020 The Newsreader Project Authors (http://github.com/productiontype/Newsreader) Newsreader-Italic[opsz,wght].ttf: Copyright 2020 The Newsreader Project Authors (http://github.com/productiontype/Newsreader)",
-    "licence": "SIL Open Font License 1.1",
-    "licence_url": "newsreader-OFL.txt",
-    "source": "https://fontsource.org/fonts/newsreader",
-    "original": "https://cdn.jsdelivr.net/npm/@fontsource-variable/newsreader@5.3.1/files/newsreader-latin-standard-italic.woff2",
-    "source_sha256": "5dfcd10d24af8c82927ba57f7983dd997f7b200594c09c35a1b1ed9fc4597506",
-    "changes": "Unmodified Latin subset."
+    "licence_url": "archivo-OFL.txt",
+    "source": "https://github.com/Omnibus-Type/Archivo",
+    "original": "https://cdn.jsdelivr.net/npm/@fontsource-variable/archivo@5.3.1/files/archivo-latin-standard-normal.woff2",
+    "source_sha256": "e3a28eade21a900c7155a247757f4b2834c07bb7ef07ad7efa55cebaac1e8f5e",
+    "changes": "Unmodified Latin variable WOFF2 from Fontsource. The site uses its weight and width axes."
   },
   {
     "asset": "ibm-plex-mono.woff2",
@@ -72,17 +19,6 @@
     "source": "https://fontsource.org/fonts/ibm-plex-mono",
     "original": "https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono@5.3.2/files/ibm-plex-mono-latin-500-normal.woff2",
     "source_sha256": "6e618344335cc436ffd25deba4f4cb5a60ca6c3a4832e67f236ca43922f74eea",
-    "changes": "Unmodified Latin subset."
-  },
-  {
-    "asset": "caveat.woff2",
-    "original_title": "caveat",
-    "author": "Copyright 2014 The Caveat Project Authors (https://github.com/googlefonts/caveat)",
-    "licence": "SIL Open Font License 1.1",
-    "licence_url": "caveat-OFL.txt",
-    "source": "https://fontsource.org/fonts/caveat",
-    "original": "https://cdn.jsdelivr.net/npm/@fontsource/caveat@5.3.1/files/caveat-latin-600-normal.woff2",
-    "source_sha256": "d51e2283010e661d9f3dafdc9ff4b82b2ebcb2f7aa43ca48a105f5f68d46cc32",
     "changes": "Unmodified Latin subset."
   }
 ]
